@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de" data-bs-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Betreuer finden</title>
+  <meta name="description" content="Finde passende Betreuer für Deine Bachelorarbeit">
+  <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/sign-in.css" rel="stylesheet">
+  <script src="/bootstrap/js/color-modes.js"></script>
+  <link rel="icon" href="/bootstrap/images/bootstrap-logo.svg">
+</head>
+<body class="py-4 bg-body-tertiary">
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 px-3">
+  <a class="navbar-brand" href="/">Game of Advisors</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item"><a class="nav-link" href="/profiles/profilseite_student">Mein Profil</a></li>
+      <li class="nav-item"><a class="nav-link active" href="/matching">Betreuer finden</a></li>
+      <li class="nav-item"><a class="nav-link" href="/professoren">Alle Betreuer</a></li>
+    </ul>
+    <a href="/logout" class="btn btn-outline-secondary btn-sm">Abmelden</a>
+  </div>
+</nav>
+
+<div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+  <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+          id="bd-theme" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+          aria-label="Designmodus wechseln">
+    <svg class="bi my-1 theme-icon-active" aria-hidden="true"><use href="#circle-half"/></svg>
+    <span class="visually-hidden" id="bd-theme-text">Designmodus wechseln</span>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+    <li>
+      <button type="button" class="dropdown-item d-flex align-items-center"
+              data-bs-theme-value="light">
+        <img src="/bootstrap/images/sun-fill.svg" alt="Hellmodus" width="16" height="16">
+        &ensp; Hell
+        <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+      </button>
+    </li>
+    <li>
+      <button type="button" class="dropdown-item d-flex align-items-center"
+              data-bs-theme-value="dark">
+        <img src="/bootstrap/images/moon-stars-fill.svg" alt="Dunkelmodus" width="16" height="16">
+        &ensp; Dunkel
+        <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+      </button>
+    </li>
+    <li>
+      <button type="button" class="dropdown-item d-flex align-items-center active"
+              data-bs-theme-value="auto">
+        <img src="/bootstrap/images/circle-half.svg"
+             alt="Automatische Auswahl (Dunkel oder Hell)" width="16" height="16">
+        &ensp; Automatisch
+        <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+      </button>
+    </li>
+  </ul>
+</div>
+
+<main class="container-fluid ps-3 pe-4" style="max-width: 1400px;">
+
+  <h1>Passende Betreuer finden</h1>
+
+  <p>
+    Basierend auf Deinen Interessen und bestandenen Kursen werden hier passende Betreuer angezeigt.
+    Du kannst Deine Interessen auf Deiner
+    <a href="/profiles/profilseite_student">Profilseite</a> anpassen.
+  </p>
+
+  <section aria-labelledby="deine-interessen">
+    <h2 id="deine-interessen">Deine Interessen</h2>
+    <div th:if="${#sets.isEmpty(interessen)}" class="text-muted fst-italic">
+      Noch keine Interessen hinterlegt.
+      <a href="/profiles/profilseite_student">Jetzt Interessen hinzufügen</a>
+    </div>
+    <ul class="list-unstyled d-flex flex-wrap gap-2 mb-3" th:unless="${#sets.isEmpty(interessen)}">
+      <li th:each="interesse : ${interessen}">
+        <span class="badge bg-primary" th:text="${interesse}">Interesse</span>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="treffer">
+    <h2 id="treffer">
+      Gefundene Betreuer
+      (<span th:text="${matches != null ? matches.size() : 0}">0</span>)
+    </h2>
+
+    <div th:if="${matches == null or #lists.isEmpty(matches)}" class="alert alert-info" role="alert">
+      <p class="mb-0">
+        Keine passenden Betreuer gefunden. Das kann folgende Ursachen haben:
+      </p>
+      <ul class="mt-2 mb-0">
+        <li>Du hast noch keine Interessen auf Deinem Profil hinterlegt.</li>
+        <li>Noch keine Betreuer haben passende Fachgebiete oder Themen angelegt.</li>
+      </ul>
+      <p class="mt-2 mb-0">
+        Du kannst auch alle Betreuer <a href="/professoren">ohne Filter anzeigen</a>.
+      </p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"
+         th:unless="${matches == null or #lists.isEmpty(matches)}">
+      <div class="col" th:each="prof : ${matches}">
+        <article class="card h-100 shadow-sm border-success">
+          <div class="card-body">
+            <h3 class="card-title h5" th:text="${prof.firstName + ' ' + prof.name}">
+              Prof. Dr. Max Mustermann
+            </h3>
+
+            <p class="card-text text-muted small" th:if="${prof.emailAddress != null}"
+               th:text="${prof.emailAddress}">
+              email@example.de
+            </p>
+
+            <div th:if="${!prof.subjectTagValues.isEmpty()}" class="mb-2">
+              <strong class="small">Fachgebiete:</strong>
+              <div class="d-flex flex-wrap gap-1 mt-1">
+                <span class="badge bg-secondary"
+                      th:each="tag : ${prof.subjectTagValues}"
+                      th:text="${tag}">Tag</span>
+              </div>
+            </div>
+
+            <div th:if="${!prof.topicTitles.isEmpty()}" class="mb-2">
+              <strong class="small">Passende Themen:</strong>
+              <ul class="list-group list-group-flush mt-1">
+                <li class="list-group-item px-0 py-1 small border-0"
+                    th:each="title : ${prof.topicTitles}"
+                    th:text="${title}">
+                  Thema
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="mt-4">
+    <a href="/professoren" class="btn btn-outline-primary">
+      Alle Betreuer anzeigen
+    </a>
+    <a href="/profiles/profilseite_student" class="btn btn-outline-secondary ms-2">
+      Mein Profil
+    </a>
+  </div>
+
+</main>
+
+<script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

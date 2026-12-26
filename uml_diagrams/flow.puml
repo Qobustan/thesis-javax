@@ -1,0 +1,6 @@
+@startuml
+skinparam arrowColor #3366cc
+skinparam nodeStyle round
+"profiles/profilseite_student" --> "(unknown)" : /dokumentation/projektdokumentation_arc42.html
+"index" --> "(unknown)" : /dokumentation/projektdokumentation_arc42.html
+@enduml

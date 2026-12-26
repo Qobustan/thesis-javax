@@ -1,0 +1,321 @@
+@startuml
+
+!theme plain
+left to right direction
+skinparam linetype ortho
+
+class DataLogTool
+class Glass
+class OutlineViewer
+class PathWeaver
+class RobotBuilder
+class Shuffleboard
+class SysId
+class node65 as "accessors-smart"
+class node38 as "android-json"
+class annotations
+class node41 as "apiguardian-api"
+class archunit
+class node54 as "archunit-junit5"
+class node7 as "archunit-junit5-api"
+class asm
+class node88 as "assertj-core"
+class attoparser
+class awaitility
+class node82 as "byte-buddy"
+class node24 as "byte-buddy-agent"
+class node63 as "byte-buddy-agent"
+class classmate
+class node99 as "content-type"
+class gameofadvistors
+class hamcrest
+class node76 as "hibernate-validator"
+class node66 as "jackson-annotations"
+class node8 as "jackson-bom"
+class node57 as "jackson-core"
+class node43 as "jackson-databind"
+class node31 as "jackson-datatype-jdk8"
+class node91 as "jackson-datatype-jsr310"
+class node85 as "jackson-module-parameter-names"
+class node26 as "jakarta.activation-api"
+class node44 as "jakarta.annotation-api"
+class node36 as "jakarta.validation-api"
+class node105 as "jakarta.xml.bind-api"
+class node58 as "jboss-logging"
+class node15 as "jcip-annotations"
+class node34 as "json-path"
+class node80 as "json-smart"
+class jsonassert
+class jsoup
+class node68 as "jul-to-slf4j"
+class node84 as "junit-bom"
+class node78 as "junit-jupiter"
+class node100 as "junit-jupiter-api"
+class node103 as "junit-jupiter-params"
+class node53 as "junit-platform-commons"
+class node67 as "junit-platform-suite"
+class node81 as "junit-platform-suite-api"
+class node50 as "lang-tag"
+class node17 as "log4j-api"
+class node98 as "log4j-to-slf4j"
+class node74 as "logback-classic"
+class node22 as "logback-core"
+class node90 as "micrometer-commons"
+class node72 as "micrometer-observation"
+class node32 as "mockito-core"
+class node60 as "mockito-junit-jupiter"
+class node48 as "nimbus-jose-jwt"
+class node29 as "oauth2-oidc-sdk"
+class opentest4j
+class roboRIOTeamNumberSetter
+class node45 as "slf4j-api"
+class snakeyaml
+class node96 as "spring-aop"
+class node19 as "spring-beans"
+class node25 as "spring-boot"
+class node20 as "spring-boot-autoconfigure"
+class node27 as "spring-boot-configuration-processor"
+class node30 as "spring-boot-devtools"
+class node16 as "spring-boot-starter"
+class node52 as "spring-boot-starter-json"
+class node42 as "spring-boot-starter-logging"
+class node40 as "spring-boot-starter-oauth2-client"
+class node102 as "spring-boot-starter-test"
+class node37 as "spring-boot-starter-thymeleaf"
+class node87 as "spring-boot-starter-tomcat"
+class node39 as "spring-boot-starter-validation"
+class node6 as "spring-boot-starter-web"
+class node62 as "spring-boot-test"
+class node28 as "spring-boot-test-autoconfigure"
+class node70 as "spring-context"
+class node93 as "spring-core"
+class node5 as "spring-expression"
+class node64 as "spring-jcl"
+class node4 as "spring-security-config"
+class node35 as "spring-security-core"
+class node33 as "spring-security-crypto"
+class node14 as "spring-security-oauth2-client"
+class node77 as "spring-security-oauth2-core"
+class node95 as "spring-security-oauth2-jose"
+class node1 as "spring-security-test"
+class node86 as "spring-security-web"
+class node51 as "spring-test"
+class node56 as "spring-web"
+class node89 as "spring-webmvc"
+class thymeleaf
+class node71 as "thymeleaf-spring6"
+class node92 as "tomcat-embed-core"
+class node73 as "tomcat-embed-el"
+class node21 as "tomcat-embed-websocket"
+class unbescape
+class wpical
+class node18 as "xmlunit-core"
+
+node65                   -[#000082,plain]->  asm                     
+node54                   -[#000082,plain]->  node7                   
+node7                    -[#000082,plain]->  archunit                
+node88                   -[#000082,plain]->  node82                  
+awaitility               -[#000082,plain]->  hamcrest                
+gameofadvistors          -[#000082,plain]->  DataLogTool             
+gameofadvistors          -[#000082,plain]->  Glass                   
+gameofadvistors          -[#000082,plain]->  OutlineViewer           
+gameofadvistors          -[#000082,plain]->  PathWeaver              
+gameofadvistors          -[#000082,plain]->  RobotBuilder            
+gameofadvistors          -[#000082,plain]->  Shuffleboard            
+gameofadvistors          -[#000082,plain]->  SysId                   
+gameofadvistors          -[#000082,plain]->  annotations             
+gameofadvistors          -[#000082,plain]->  archunit                
+gameofadvistors          -[#000082,plain]->  node54                  
+gameofadvistors          -[#000082,plain]->  node24                  
+gameofadvistors          -[#000082,plain]->  jsoup                   
+gameofadvistors          -[#000082,plain]->  node67                  
+gameofadvistors          -[#000082,plain]->  node32                  
+gameofadvistors          -[#000082,plain]->  roboRIOTeamNumberSetter 
+gameofadvistors          -[#000082,plain]->  node27                  
+gameofadvistors          -[#000082,plain]->  node30                  
+gameofadvistors          -[#000082,plain]->  node16                  
+gameofadvistors          -[#000082,plain]->  node40                  
+gameofadvistors          -[#000082,plain]->  node102                 
+gameofadvistors          -[#000082,plain]->  node37                  
+gameofadvistors          -[#000082,plain]->  node87                  
+gameofadvistors          -[#000082,plain]->  node39                  
+gameofadvistors          -[#000082,plain]->  node6                   
+gameofadvistors          -[#000082,plain]->  node1                   
+gameofadvistors          -[#000082,plain]->  wpical                  
+node76                   -[#000082,plain]->  classmate               
+node76                   -[#000082,plain]->  node36                  
+node76                   -[#000082,plain]->  node58                  
+node66                   -[#000082,plain]->  node8                   
+node8                    -[#000082,plain]->  node66                  
+node8                    -[#000082,plain]->  node57                  
+node8                    -[#000082,plain]->  node43                  
+node8                    -[#000082,plain]->  node31                  
+node8                    -[#000082,plain]->  node91                  
+node8                    -[#000082,plain]->  node85                  
+node57                   -[#000082,plain]->  node8                   
+node43                   -[#000082,plain]->  node66                  
+node43                   -[#000082,plain]->  node8                   
+node43                   -[#000082,plain]->  node57                  
+node31                   -[#000082,plain]->  node8                   
+node31                   -[#000082,plain]->  node57                  
+node31                   -[#000082,plain]->  node43                  
+node91                   -[#000082,plain]->  node66                  
+node91                   -[#000082,plain]->  node8                   
+node91                   -[#000082,plain]->  node57                  
+node91                   -[#000082,plain]->  node43                  
+node85                   -[#000082,plain]->  node8                   
+node85                   -[#000082,plain]->  node57                  
+node85                   -[#000082,plain]->  node43                  
+node105                  -[#000082,plain]->  node26                  
+node80                   -[#000082,plain]->  node65                  
+jsonassert               -[#000082,plain]->  node38                  
+node68                   -[#000082,plain]->  node45                  
+node84                   -[#000082,plain]->  node78                  
+node84                   -[#000082,plain]->  node100                 
+node84                   -[#000082,plain]->  node103                 
+node84                   -[#000082,plain]->  node53                  
+node84                   -[#000082,plain]->  node67                  
+node84                   -[#000082,plain]->  node81                  
+node78                   -[#000082,plain]->  node84                  
+node78                   -[#000082,plain]->  node100                 
+node78                   -[#000082,plain]->  node103                 
+node100                  -[#000082,plain]->  node41                  
+node100                  -[#000082,plain]->  node84                  
+node100                  -[#000082,plain]->  node53                  
+node100                  -[#000082,plain]->  opentest4j              
+node103                  -[#000082,plain]->  node41                  
+node103                  -[#000082,plain]->  node84                  
+node103                  -[#000082,plain]->  node100                 
+node53                   -[#000082,plain]->  node41                  
+node53                   -[#000082,plain]->  node84                  
+node67                   -[#000082,plain]->  node84                  
+node67                   -[#000082,plain]->  node81                  
+node81                   -[#000082,plain]->  node41                  
+node81                   -[#000082,plain]->  node84                  
+node81                   -[#000082,plain]->  node53                  
+node98                   -[#000082,plain]->  node17                  
+node98                   -[#000082,plain]->  node45                  
+node74                   -[#000082,plain]->  node22                  
+node74                   -[#000082,plain]->  node45                  
+node72                   -[#000082,plain]->  node90                  
+node32                   -[#000082,plain]->  node82                  
+node32                   -[#000082,plain]->  node63                  
+node60                   -[#000082,plain]->  node32                  
+node48                   -[#000082,plain]->  node15                  
+node29                   -[#000082,plain]->  node99                  
+node29                   -[#000082,plain]->  node15                  
+node29                   -[#000082,plain]->  node80                  
+node29                   -[#000082,plain]->  node50                  
+node29                   -[#000082,plain]->  node48                  
+node96                   -[#000082,plain]->  node19                  
+node96                   -[#000082,plain]->  node93                  
+node19                   -[#000082,plain]->  node93                  
+node25                   -[#000082,plain]->  node70                  
+node25                   -[#000082,plain]->  node93                  
+node20                   -[#000082,plain]->  node25                  
+node30                   -[#000082,plain]->  node25                  
+node30                   -[#000082,plain]->  node20                  
+node16                   -[#000082,plain]->  node44                  
+node16                   -[#000082,plain]->  snakeyaml               
+node16                   -[#000082,plain]->  node25                  
+node16                   -[#000082,plain]->  node20                  
+node16                   -[#000082,plain]->  node42                  
+node16                   -[#000082,plain]->  node93                  
+node52                   -[#000082,plain]->  node43                  
+node52                   -[#000082,plain]->  node31                  
+node52                   -[#000082,plain]->  node91                  
+node52                   -[#000082,plain]->  node85                  
+node52                   -[#000082,plain]->  node16                  
+node52                   -[#000082,plain]->  node56                  
+node42                   -[#000082,plain]->  node68                  
+node42                   -[#000082,plain]->  node98                  
+node42                   -[#000082,plain]->  node74                  
+node40                   -[#000082,plain]->  node16                  
+node40                   -[#000082,plain]->  node4                   
+node40                   -[#000082,plain]->  node35                  
+node40                   -[#000082,plain]->  node14                  
+node40                   -[#000082,plain]->  node95                  
+node102                  -[#000082,plain]->  node88                  
+node102                  -[#000082,plain]->  awaitility              
+node102                  -[#000082,plain]->  hamcrest                
+node102                  -[#000082,plain]->  node105                 
+node102                  -[#000082,plain]->  node34                  
+node102                  -[#000082,plain]->  jsonassert              
+node102                  -[#000082,plain]->  node78                  
+node102                  -[#000082,plain]->  node32                  
+node102                  -[#000082,plain]->  node60                  
+node102                  -[#000082,plain]->  node62                  
+node102                  -[#000082,plain]->  node28                  
+node102                  -[#000082,plain]->  node51                  
+node102                  -[#000082,plain]->  node18                  
+node37                   -[#000082,plain]->  node16                  
+node37                   -[#000082,plain]->  node71                  
+node87                   -[#000082,plain]->  node44                  
+node87                   -[#000082,plain]->  node92                  
+node87                   -[#000082,plain]->  node73                  
+node87                   -[#000082,plain]->  node21                  
+node39                   -[#000082,plain]->  node76                  
+node39                   -[#000082,plain]->  node16                  
+node39                   -[#000082,plain]->  node73                  
+node6                    -[#000082,plain]->  node16                  
+node6                    -[#000082,plain]->  node52                  
+node6                    -[#000082,plain]->  node87                  
+node6                    -[#000082,plain]->  node56                  
+node6                    -[#000082,plain]->  node89                  
+node62                   -[#000082,plain]->  node51                  
+node28                   -[#000082,plain]->  node62                  
+node70                   -[#000082,plain]->  node72                  
+node70                   -[#000082,plain]->  node96                  
+node70                   -[#000082,plain]->  node19                  
+node70                   -[#000082,plain]->  node93                  
+node70                   -[#000082,plain]->  node5                   
+node93                   -[#000082,plain]->  node64                  
+node5                    -[#000082,plain]->  node93                  
+node4                    -[#000082,plain]->  node96                  
+node4                    -[#000082,plain]->  node19                  
+node4                    -[#000082,plain]->  node70                  
+node4                    -[#000082,plain]->  node93                  
+node4                    -[#000082,plain]->  node35                  
+node35                   -[#000082,plain]->  node72                  
+node35                   -[#000082,plain]->  node96                  
+node35                   -[#000082,plain]->  node19                  
+node35                   -[#000082,plain]->  node70                  
+node35                   -[#000082,plain]->  node93                  
+node35                   -[#000082,plain]->  node5                   
+node35                   -[#000082,plain]->  node33                  
+node14                   -[#000082,plain]->  node29                  
+node14                   -[#000082,plain]->  node93                  
+node14                   -[#000082,plain]->  node35                  
+node14                   -[#000082,plain]->  node77                  
+node14                   -[#000082,plain]->  node86                  
+node77                   -[#000082,plain]->  node93                  
+node77                   -[#000082,plain]->  node35                  
+node77                   -[#000082,plain]->  node56                  
+node95                   -[#000082,plain]->  node48                  
+node95                   -[#000082,plain]->  node93                  
+node95                   -[#000082,plain]->  node35                  
+node95                   -[#000082,plain]->  node77                  
+node1                    -[#000082,plain]->  node51                  
+node86                   -[#000082,plain]->  node96                  
+node86                   -[#000082,plain]->  node19                  
+node86                   -[#000082,plain]->  node70                  
+node86                   -[#000082,plain]->  node93                  
+node86                   -[#000082,plain]->  node5                   
+node86                   -[#000082,plain]->  node35                  
+node86                   -[#000082,plain]->  node56                  
+node56                   -[#000082,plain]->  node72                  
+node56                   -[#000082,plain]->  node19                  
+node56                   -[#000082,plain]->  node93                  
+node89                   -[#000082,plain]->  node96                  
+node89                   -[#000082,plain]->  node19                  
+node89                   -[#000082,plain]->  node70                  
+node89                   -[#000082,plain]->  node93                  
+node89                   -[#000082,plain]->  node5                   
+node89                   -[#000082,plain]->  node56                  
+thymeleaf                -[#000082,plain]->  attoparser              
+thymeleaf                -[#000082,plain]->  node45                  
+thymeleaf                -[#000082,plain]->  unbescape               
+node71                   -[#000082,plain]->  node45                  
+node71                   -[#000082,plain]->  thymeleaf               
+node21                   -[#000082,plain]->  node92                  
+@enduml

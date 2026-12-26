@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="/bootstrap/css/bootstrap.css" rel="stylesheet" />
+  <title>Fehlerseite - Game of Advisors</title>
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .error-container {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      padding: 3rem;
+      margin: 2rem auto;
+      max-width: 800px;
+    }
+    .error-icon {
+      font-size: 4rem;
+      color: #dc3545;
+    }
+    .btn-home {
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body class="d-flex align-items-center">
+  <div class="container">
+    <div class="error-container">
+      <div class="text-center mb-4">
+        <div class="error-icon">⚠️</div>
+        <h1 class="mt-3">Es ist leider ein Fehler aufgetreten!</h1>
+        <p class="lead text-muted">Diesbezüglich entschuldigen wir uns aufrichtig!</p>
+      </div>
+
+      <hr class="my-4">
+
+      <div class="row">
+        <div class="col-md-12">
+          <h3 class="h5 mb-3">
+            <span class="badge bg-primary">Für Besucher</span>
+          </h3>
+          <p>
+            Bitte kontaktieren Sie uns diesbezüglich, damit wir diesen Fehler zeitnah beheben können.
+            Versuchen Sie es gerne zu einem späteren Zeitpunkt erneut oder kehren Sie zur Startseite zurück.
+          </p>
+          <a href="/static" class="btn btn-primary btn-home">
+            🏠 Zurück zur Startseite
+          </a>
+        </div>
+      </div>
+
+      <hr class="my-4">
+
+      <div class="row">
+        <div class="col-md-12">
+          <h3 class="h5 mb-3">
+            <span class="badge bg-warning text-dark">Für Systemadministratoren</span>
+          </h3>
+          <div class="alert alert-warning" role="alert">
+            <strong>Debug-Modus aktivieren:</strong>
+            <p class="mb-0 mt-2">
+              Setzen Sie die Einstellung <code>server.error.whitelabel.enabled</code>
+              in der Datei <code>error_pages.properties</code> auf <code>false</code>,
+              um detaillierte Fehlerinformationen zu erhalten.
+            </p>
+          </div>
+
+          <div class="mt-3" th:if="${status}">
+            <p><strong>Fehlercode:</strong> <span th:text="${status}">500</span></p>
+          </div>
+          <div th:if="${error}">
+            <p><strong>Fehlertyp:</strong> <span th:text="${error}">Internal Server Error</span></p>
+          </div>
+          <div th:if="${message}">
+            <p><strong>Nachricht:</strong> <span th:text="${message}">Ein unerwarteter Fehler ist aufgetreten</span></p>
+          </div>
+          <div th:if="${timestamp}">
+            <p class="text-muted"><small><strong>Zeitstempel:</strong> <span th:text="${timestamp}"></span></small></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

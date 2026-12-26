@@ -1,0 +1,47 @@
+root = true
+
+# Standard für Quellcode-Dateien (Java, JS, CSS, SCSS, HTML)
+[*.{java,js,css,scss,html}]
+charset = utf-8
+indent_style = space
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Für YAML/JSON-Konfigurationsdateien
+[*.{yml,yaml,json}]
+charset = utf-8
+indent_size = 2
+indent_style = space
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Für Mustache-Templates (falls genutzt)
+[*.mustache]
+charset = utf-8
+indent_size = 2
+indent_style = space
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Für Java spezifisch: oft 4 Spaces statt 2 und max. Zeilenlänge
+[*.java]
+indent_size = 4
+indent_style = space
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 120
+
+# Für Python-Dateien
+[*.py]
+indent_style = space
+indent_size = 4
+max_line_length = 88
+
+# Für Shell-Skripte
+[*.sh]
+indent_style = space
+indent_size = 2

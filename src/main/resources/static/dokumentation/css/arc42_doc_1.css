@@ -1,0 +1,47 @@
+.dfn {
+    font-weight: bold;
+    color: #4B2E83;
+}
+
+.diagram-block {
+    background: #f9f9f9;
+    border: 2px dashed #bbb;
+    padding: 15px;
+    border-radius: 7px;
+    max-width: 800px;
+    overflow-x: auto;
+}
+
+.codeblock {
+    background: #f4f4f4;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    padding: 8px;
+    font-family: Droid Sans Mono, monospace;
+    font-size: 0.93em;
+}
+
+.glossary-term {
+    font-weight: bold;
+}
+
+.glossary-def {
+    color: #2a4f7a;
+}
+
+.stakeholder-matrix {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 0.96em;
+}
+
+.stakeholder-matrix th, .stakeholder-matrix td {
+    padding: 6px;
+    border: 1px solid #ccc;
+}
+
+.issue-link {
+    color: #388e3c;
+    text-decoration: underline;
+}

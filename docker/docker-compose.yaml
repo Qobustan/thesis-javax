@@ -1,0 +1,51 @@
+services:
+  database:
+    image: postgres:15-alpine
+    ports:
+      - "9997:5432"
+    environment:
+      - POSTGRES_DB=jdbc
+      # Dieses Tokel-Tupel muss man sich über GitHub -> Settings -> Developer settings -> OAuth 2[...] erzeugen lassen.
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d jdbc"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "9999:9999"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - FILE_UPLOAD_DIR=/app/uploads
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://database:5432/jdbc?sslmode=disable
+      # Dieses Token-Tupel muss man sich über GitHub -> Settings -> Developer settings -> OAuth Apps erzeugen lassen.
+      - CLIENT_ID=${CLIENT_ID}
+      - CLIENT_SECRET=${CLIENT_SECRET}
+    volumes:
+      # Mount external directory for persistent file storage
+      - upload_data:/app/uploads
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - app-network
+
+volumes:
+  postgres_data:
+  upload_data:
+
+networks:
+  app-network:
+    driver: bridge
+

@@ -1,0 +1,43 @@
+<html lang="de" data-bs-theme="auto">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="author" content="Yavuzâlp Dal">
+        <meta name="theme-color" content="#712cf9">
+        <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+        <link href="/css/sign-in.css" rel="stylesheet">
+        <script src="/bootstrap/js/color-modes.js"></script>
+        <link rel="icon" href="/bootstrap/images/bootstrap-logo.svg">
+        <title></title>
+    </head>
+    <body>
+        <table border="1" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Attribute-Name</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="var : ${#vars.getVariableNames()}">
+                    <td th:text="${var}"></td>
+                    <td th:text="${#vars.getVariable(var)}"></td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr>
+                    <td>param</td>
+                    <td th:text="${#vars.getVariable('param')}"></td>
+                </tr>
+                <tr>
+                    <td>session</td>
+                    <td th:text="${#vars.getVariable('session')}"></td>
+                </tr>
+                <tr>
+                    <td>application</td>
+                    <td th:text="${#vars.getVariable('application')}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

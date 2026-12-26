@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.12">
+<title> Thesis is coming! = Programmierpraktikum</title>
+<style>body {
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; 
+}
+</style>
+<link rel="stylesheet" href="../../css/style.css">
+<script src="../../js/main.js" defer></script>
+</head>
+
+  <body class="text-xl">
+    <header class="overflow-x-hidden overflow-y-auto ">
+    <div class="title-block">
+      <h1>
+        <span class="woche">Game of Advisors </span> 
+        <span class="tagline"> Thesis is coming!</span>
+      </h1>
+      </div>
+      <div class="origin-top scale-x-150 scale-y-50" aria-hidden="true">
+      <svg id="head-divide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4080 400"
+           preserveAspectRatio="none">
+          <rect id="bg" width="100%" height="100%" ></rect>
+          <path class="divider" opacity="0.2"
+                d="M4080,79.3V0L1179.4,0v79.3c0,0,694.9,437.4,1471.3,275.6 S3575.7-152.5,4080,79.3z"></path>
+          <path class="divider" opacity="0.2"
+                d="M2249,79.3V0L0,0l0,79.3c0,0,43.3,437.4,819.8,275.6S1744.7-152.5,2249,79.3z"></path>
+          <path class="divider" opacity="0.2"
+                d="M2631.6,49.8c0,0-596.3,547.3-1468.8,230.2S0,95.6,0,95.6L0,0l2631.6,0V49.8z"></path>
+          <path class="divider" opacity="0.2"
+                d="M4080,95.6c0,0-428.4,501.5-1208.9,184.4S1831,95.6,1831,95.6V0l2249,0V95.6z"></path>
+          <path class="divider" d="M4080,0v192.6c-392.4,177-703.2,95.6-1075-34.1c-214.6-74.8-508-126-839.1,6.1c-149.2,59.5-447.2,203.4-1026.2,10.8
+                      C313.2-99.5,0,95.6,0,95.6L0,0l2249,0L4080,0z"></path>
+      </svg>
+  </div>
+    </header>
+    <div class="lg:container mx-auto site-grid">
+    <nav>
+<div id="seitennavigation" >
+<div class="regulaer nav-hidden"><div id="toc" class="toc2">
+
+<ul class="sectlevel1">
+<li><a href="#_einleitung">Einleitung</a></li>
+<li><a href="#_funktionalit%C3%A4t">Funktionalität</a>
+<ul class="sectlevel2">
+<li><a href="#_personen_profile">Personen-Profile</a></li>
+<li><a href="#_browsen_und_filtern">Browsen und Filtern</a></li>
+<li><a href="#_matching">Matching</a></li>
+<li><a href="#_technische_umsetzung">Technische Umsetzung</a></li>
+<li><a href="#_userverwaltung">Userverwaltung</a></li>
+</ul>
+</li>
+<li><a href="#_bewertung_des_projekts">Bewertung des Projekts</a>
+<ul class="sectlevel2">
+<li><a href="#_ad%C3%A4quate_modellierung_der_gesch%C3%A4ftslogik">Adäquate Modellierung der Geschäftslogik</a></li>
+<li><a href="#_accessibility">Accessibility</a></li>
+<li><a href="#_architektur_und_struktur">Architektur und Struktur</a></li>
+<li><a href="#_authentifizierung_und_autorisierung">Authentifizierung und Autorisierung</a></li>
+<li><a href="#_betrieb">Betrieb</a></li>
+<li><a href="#_code">Code</a></li>
+<li><a href="#_dokumentationen">Dokumentationen</a></li>
+<li><a href="#_funktionalit%C3%A4t_2">Funktionalität</a></li>
+<li><a href="#_git">Git</a></li>
+<li><a href="#_korrektheit">Korrektheit</a></li>
+<li><a href="#_testing">Testing</a></li>
+</ul>
+</li>
+</ul>
+</div></div>
+</div>
+<div class="relative">
+
+<button class="nav-btn"
+aria-label="Navigation anzeigen bzw. schliessen" 
+aria-controls="seitennavigation" 
+aria-expanded="false" data-state="true">
+    <svg stroke="var(--nav-button-color)" fill="none" class="hamburger" viewBox="-10 -10 120 120" width="2.5rem">
+      <path class="line" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="m 20 40 h 60 a 1 1 0 0 1 0 20 h -60 a 1 1 0 0 1 0 -40 h 30 v 70">
+      </path>
+    </svg>
+  </button>
+  </div>
+</nav>
+    <main> 
+
+    <section class="">
+      <div class="section-content">
+      <div class="section-header">
+      <h2 id="_einleitung">Einleitung</h2>
+      
+      </div>
+      <div class="sectionbody">
+<div class="paragraph">
+<p>Ein Problem im Bachelor-Studium in der Informatik ist das Finden einer Person, die die Abschlussarbeit betreut. Zurzeit müssen Studierende verschiedene Betreuer:innen abklappern oder auf den einzelnen Arbeitsgruppenseiten nach möglichen Themen suchen.</p>
+</div>
+<div class="paragraph">
+<p>Es gibt zwar unter <a href="https://www.cs.hhu.de/studierende/abschlussarbeiten/" class="bare">https://www.cs.hhu.de/studierende/abschlussarbeiten/</a> eine Seite, auf der die einzelnen Seiten der Arbeitsgruppen verlinkt sind, das löst das Problem aber noch nicht besonders elegant.</p>
+</div>
+<div class="paragraph">
+<p>Unsere Plattform soll Studierenden eine effiziente Möglichkeit geben, eine passende Betreuung und möglicherweise sogar ein passendes Thema für ihre Abschlussarbeit zu finden. Ziel ist es, sowohl Studierende als auch Betreuende zu entlasten.</p>
+</div>
+
+    <div class="paragraph admonition note">
+     
+Der Name wurde von ChatGPT vorgeschlagen.
+
+    </div>
+    
+</div>
+      </div>
+      </section>
+
+    <section class="">
+      <div class="section-content">
+      <div class="section-header">
+      <h2 id="_funktionalität">Funktionalität</h2>
+      <a href="#top" class="toplink">(nach oben)</a>
+      </div>
+      <div class="sectionbody">
+<div class="paragraph">
+<p>Die Anwendung soll primär Studierenden helfen, mögliche Betreuer:innen für die Arbeit zu identifizieren. Das kann über eine Suche bzw. ein Matching passieren oder über ein Browsing von Betreuer:innen-Profilen.</p>
+</div>
+<div class="paragraph">
+<p>Wie genau der Prozess der Anfertigung einer Abschlussarbeit abläuft, hängt von der betreuenden Person ab. In einigen Arbeitsgruppen treffen sich beispielsweise die Studierenden wöchentlich, um ihre Ergebnisse vorzutragen. Andere Betreuer:innen treffen sich mit ihren Studierenden individuell.</p>
+</div>
+<div class="paragraph">
+<p>Auch der Prozess der Themenfindung ist sehr unterschiedlich. Es gibt Betreuer:innen, die sehr konkrete Themenvorschläge veröffentlichen, während andere erwarten, dass die Studierenden sich selber mögliche Themen überlegen. In den meisten Fällen findet noch eine Anpassung der Themen statt und in vielen Fällen wird ein Exposé verfasst, welches die Rahmenbedingungen der zu schreibenden Arbeit festhält. Es gibt Betreuer:innen, die für Themenvorschläge schon ein Exposé haben wollen.</p>
+</div>
+<div class="sect2">
+<h3 id="_personen_profile">Personen-Profile</h3>
+<div class="paragraph">
+<p>Jede:r Betreuer:in hat eine eigene Profilseite, auf der Informationen abgelegt werden können. Ein Teil dieser Informationen ist bei allen Profilen gleich. Dazu zählen zum Beispiel Name, Kontaktinformationen und Fachgebiete der Person in Form von Tags (z.B. <code>funktionale Programmierung</code>, <code>Spring</code>, <code>Formale Methoden</code>, etc.)</p>
+</div>
+<div class="paragraph">
+<p>Zusätzlich können Dateien hochgeladen werden. Das könnte zum Beispiel eine Exposé-Vorlage oder ein Betreuungsleitfaden sein.</p>
+</div>
+<div class="sect3">
+<h4 id="_informationsdateien">Informationsdateien</h4>
+<div class="paragraph">
+<p>Jede Datei, die abgelegt wird, muss zusätzlich zur Datei folgende Meta-Informationen haben:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Von wem wurde die Datei hochgeladen?</p>
+</li>
+<li>
+<p>Wann wurde die Datei hochgeladen?</p>
+</li>
+<li>
+<p>Ein Titel, der als Link zur Datei dient</p>
+</li>
+<li>
+<p>Ein (optionaler) beschreibender Text</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Titel und Beschreibung werden beim Hochladen festgelegt, die beiden anderen Informationen werden vom System automatisch generiert.</p>
+</div>
+<div class="paragraph">
+<p>Die Dateien, die Betreuer:innen ablegen können sind entweder ZIP-Dateien, PDF-Dateien oder Markdown-Dateien. Die Überprüfung der Datei-Erweiterung reicht aus, eine inhaltliche Prüfung, ob es sich um gültige Dateien handelt, ist nicht notwendig.</p>
+</div>
+<div class="paragraph">
+<p>PDF- und ZIP-Dateien werden als downloadbarer Link gerendert, die Markdown-Dateien müssen beim Anklicken direkt als HTML angezeigt werden.</p>
+</div>
+<div class="paragraph">
+<p>Wir wollen den Betreuer:innen erlauben in den Markdown-Dateien HTML zu verwenden, die Nutzung des <code>&lt;script&gt;</code>-Tags muss aber verhindert werden.</p>
+</div>
+<div class="paragraph">
+<p>Die Dateien sollen im Dateisystem abgelegt werden, die Wahl des Dateinamens übernimmt das System so, dass keine Konflikte auftreten. Die maximal Dateigröße soll 10 MB sein.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_links">Links</h4>
+<div class="paragraph">
+<p>Neben den Dateien soll es auch möglich sein, Links im Profil bereitzustellen. Ein Link muss immer aus einer URL und einem anzuzeigenden Text bestehen.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_themen">Themen</h4>
+<div class="paragraph">
+<p>Neben den allgemeinen Informationen soll auf der Profilseite auch eine Liste von möglichen Themen für Abschlussarbeiten aufgelistet werden.</p>
+</div>
+<div class="paragraph">
+<p>Jedes Thema muss immer einen Titel haben. Es soll außerdem eine Möglichkeit geben, eine genauere Beschreibung direkt anzugeben. Die Beschreibung soll im Markdown-Format erfolgen und als HTML gerendert angezeigt werden. Die Beschreibung darf leer sein, der Titel aber nicht.</p>
+</div>
+<div class="paragraph">
+<p>Ein Thema kann zusätzlich Anforderungen über besuchte Veranstaltungen aufstellen, also zum Beispiel könnte ein Thema "Entwicklung eines Parsergenerators in Rust" erfordern, dass die Veranstaltung "Compilerbau" besucht wurde. Diese Informationen werden für das Matching benötigt.</p>
+</div>
+<div class="paragraph">
+<p>Darüber hinaus können einem Thema optional (genau wie im Profil) mehrere Dateien und Links sowie mehrere Fachgebiete (in unserem Beispiel könnten das <code>Compilerbau</code> und <code>Rust</code> sein) zugeordnet werden.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_browsen_und_filtern">Browsen und Filtern</h3>
+<div class="paragraph">
+<p>Studierende sollen die Profile aller gelisteten Personen anschauen können. Außerdem sollen sie die Möglichkeit haben, alle Themenvorschläge in einer Gesamtübersicht anzuschauen. Die Themen und Personen sollen auch nach Interessen gefiltert werden können.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_matching">Matching</h3>
+<div class="paragraph">
+<p>Das Matching soll Themen und Betreuer:innen suchen, die mit den Voraussetzungen eines Studierenden kompatibel sind. Die Studierenden müssen angeben, welche Veranstaltungen sie bestanden haben und welche Interessensgebiete sie haben. Die Anwendung soll dann aus den Personen und Themen mögliche Matches heraussuchen und nach Übereinstimmung sortiert anzeigen.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_technische_umsetzung">Technische Umsetzung</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Die Anwendung wird als Webanwendung in Java mithilfe des Spring-Frameworks umgesetzt.</p>
+</li>
+<li>
+<p>Die genaue Datenbanktechnologie, die verwendet werden muss, wird erst später bekannt gegeben.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Warum wird es nicht sofort bekannt gegeben?</summary>
+<div class="content">
+<div class="paragraph">
+<p>Sie sollen auf keinen Fall mit der Modellierung der Persistenz starten. Typischerweise ist das Modell der Daten zu stark an die Datenbank gekoppelt, wenn mit der Datenbankschicht begonnen wird.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_userverwaltung">Userverwaltung</h3>
+<div class="paragraph">
+<p>Die Authentifizierung erfolgt über GitHub, die Autorisierung sieht drei Rollen vor: <code>Studierende</code>, <code>Betreuende</code> und <code>Admin</code>.</p>
+</div>
+<div class="paragraph">
+<p>Die Rolle <code>Admin</code> kann aus einer Konfigurationsdatei beim Start der Anwendung gelesen werden und muss <strong>nicht</strong> aus einer Datenbank geladen werden. Das Hinzufügen einer neuen Person mit <code>Admin</code>-Rolle soll keine Neukompilation von Java-Dateien der Anwendung erfordern, ein Neustart mit geänderter Konfigurationsdatei ist aber ok.</p>
+</div>
+<div class="paragraph">
+<p>Die Rolle <code>Betreuende</code> wird von Personen mit <code>Admin</code>-Rechten vergeben und darf <strong>keinen</strong> Neustart der Anwendung erfordern. <code>Studierende</code> müssen sich nur mit Github einloggen, um die Informationen zu lesen.</p>
+</div>
+</div>
+</div>
+      </div>
+      </section>
+
+    <section class="">
+      <div class="section-content">
+      <div class="section-header">
+      <h2 id="_bewertung_des_projekts">Bewertung des Projekts</h2>
+      <a href="#top" class="toplink">(nach oben)</a>
+      </div>
+      <div class="sectionbody">
+<div class="paragraph">
+<p>Die folgenden Themenbereiche werden in dem Fragebogen zur Selbsteinschätzung abgedeckt sein:</p>
+</div>
+<div class="sect2">
+<h3 id="_adäquate_modellierung_der_geschäftslogik">Adäquate Modellierung der Geschäftslogik</h3>
+<div class="paragraph">
+<p>Mit adäquater Modellierung ist gemeint, dass Sie die Fachdomäne der Anwendung sinnvoll in Code überführen. Dazu gehört eine passende Zerlegung in Aggregate und ein sinnvoller interner Aufbau der Aggregate.</p>
+</div>
+<div class="paragraph">
+<p>Grundsätzlich wollen wir kleine Aggregate, die Erfahrung aus der Vergangenheit hat aber gezeigt, dass Studierende im Praktikum die Aggregate tendenziell eher zu klein als zu groß geschnitten haben. Hier ist es wichtig, eine Balance zu finden. Eine ganz brauchbare Heuristik ist es, sich die Services anzuschauen, die die Aggregate verwenden. Wenn wir meistens dieselben Aggregate zusammen laden, dann ist es sinnvoll, darüber nachzudenken, ob es nicht vielleicht doch nur ein Aggregat sein sollte.</p>
+</div>
+<div class="paragraph">
+<p>Sie sollten auch darüber nachdenken, welche Objekte Entitäten sein müssen und welche Objekte als Wert modelliert werden können. Ein weiterer Punkt, den Sie beachten sollten, ist, ob Sie sinnvolle Datenstrukturen verwenden, wenn es um den Transfer von Daten zwischen Schichten oder Komponenten geht.
+Wenn Sie beispielsweise ein Formular mit 20 Textfeldern haben, die Felder im Controller einzeln als Strings entgegennehmen und dann eine Service-Methode mit 20 String-Parametern aufrufen, dann ist das sicherlich nicht die beste Lösung.</p>
+</div>
+<div class="paragraph">
+<p>Sie sollten auch „primitive Obsession“ im Blick behalten, also die Verwendung von primitiven Datentypen, wo ein Fachobjekt besser verwendet werden sollte. Ein typisches Beispiel wäre die Verwendung eines Integers für eine Postleitzahl. Postleitzahlen haben eine ganze Reihe von sehr spezifischen Eigenschaften, die (zumindest innerhalb der Geschäftslogik) auch im Typ gut ausdrückbar sind.</p>
+</div>
+<div class="paragraph">
+<p>Auch bei Strukturen, die gleichartige Objekte zusammenfassen (also z. B. Arrays, Listen, Sets, Maps, Stacks, Queues, &#8230;&#8203;) sollten Sie auf eine passende Verwendung von Fachtypen achten.</p>
+</div>
+<div class="paragraph">
+<p>Wenn Sie eine Datenstruktur haben, in die häufig Elemente eingefügt werden, sollten Sie zum Beispiel eine Liste und kein Array verwenden. Wenn Sie an unterschiedlichen Stellen ähnliche Operationen auf einem Datentyp ausführen, dann wird es Zeit, über einen eigenen Datentyp nachzudenken, der diese höherwertigen Abstraktionen bereitstellt. Verwenden Sie an mehreren Stellen eine Liste von <code>Person</code>-Objekten und extrahieren dort jeweils die Namen, dann ist es sinnvoll einen eigenen Datentypen zu schreiben, der zum Beispiel eine Methode <code>List&lt;String&gt; namen()</code> bereitstellt.</p>
+</div>
+<div class="sect3">
+<h4 id="_überprüfungen">Überprüfungen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Controller-Methoden sind nicht überladen mit Parametern, die aus einem Formular stammen. Bei mehr als zwei oder drei Parametern sollte ein Parameter-Objekt in Betracht gezogen werden. Controller haben keine Logik, die in die Geschäftslogik gehört.</p>
+</li>
+<li>
+<p>Die Aggregate haben eine sinnvolle Größe.</p>
+</li>
+<li>
+<p>Wo es sinnvoll geht, werden fachliche Objekte verwendet</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_accessibility">Accessibility</h3>
+<div class="paragraph">
+<p>Ihre Anwendung muss barrierefrei bedienbar sein. Achten Sie darauf, dass die Anwendung mit Einschränkungen der Sehfähigkeit (z.B. Störungen der Farbwahrnehmung, unscharfes Sehen) bedienbar ist. Die Anwendung muss auch mit einem Screenreader und folglich auch <strong>mit der Tastatur bedienbar</strong> sein. Sie können sich an dem in dem Video <a href="https://youtu.be/cOmehxAU_4s">How I do an accessibility check</a> von Rob Dodson vorgestellten Prozess orientieren.</p>
+</div>
+<div class="sect3">
+<h4 id="_überprüfungen_2">Überprüfungen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Grafiken haben immer ein <code>alt</code>-Attribut. Wenn die Grafik aus rein optische Gründen existiert, muss das <code>alt</code>-Attribut vorhanden, aber leer sein.</p>
+</li>
+<li>
+<p>HTML wird gemäß der Semantik der einzelnen Tags (<code>table</code>, <code>ol</code>, <code>ul</code>, etc.) verwendet. Dazu gehört auch die korrekte Verwendung von Headern.</p>
+</li>
+<li>
+<p>Die Anwendung kann ohne Maus verwendet werden.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_architektur_und_struktur">Architektur und Struktur</h3>
+<div class="paragraph">
+<p>Die Anwendung soll eine korrekte Onion-Architektur umsetzen und Sie müssen die Einhaltung des Musters auch durch geeignete Maßnahmen (ArchUnit und/oder Gradle-Submodule) sicherstellen und nachweisen. Sie müssen sinnvolle Regeln für Ihre Anwendung festlegen und diese Regeln auch automatisiert überprüfen.</p>
+</div>
+<div class="paragraph">
+<p>Wenn Ihre Anwendung nicht entsprechend des ausgewählten Architekturmusters strukturiert ist, werden wir das bemängeln. Das Gleiche gilt, wenn Sie nicht durch Submodule und geeignete ArchUnit-Regeln sicherstellen, dass auch künftig Verletzungen des Musters nicht versehentlich passieren.</p>
+</div>
+<div class="sect3">
+<h4 id="_überprüfungen_3">Überprüfungen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Es sind Maßnahmen zur Sicherstellung der Onion-Architektur umgesetzt.</p>
+</li>
+<li>
+<p>Alle Klassen sind in die richtigen Schichten eingeordnet, insbesondere sind die inneren Schichten der Geschäftslogik (also Domain Model, Domain-Services und Application-Service-Schicht) nicht von Adaptern (oder Spring Data) abhängig.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_authentifizierung_und_autorisierung">Authentifizierung und Autorisierung</h3>
+<div class="paragraph">
+<p>Die Anwendung muss drei Zugriffsebenen (Organisator:innen, Korrektor:innen und Studierende) umsetzen. Zur Authentifizierung wird GitHub OAuth verwendet.</p>
+</div>
+<div class="sect3">
+<h4 id="_überprüfungen_4">Überprüfungen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Es darf auf keinen Fall möglich sein, ohne passende Berechtigung auf Ressourcen zuzugreifen.</p>
+</li>
+<li>
+<p>Sie müssen auch sicherstellen, dass das bei künftigen Änderungen im System nicht versehentlich der Zugriff für unberechtigte Personen eingeführt wird. ArchUnit und eine entsprechende Struktur Ihres Systems können Ihnen hier helfen.</p>
+</li>
+<li>
+<p>Keine Passwörter bzw. Secrets sind jemals in der Git-Historie eingecheckt gewesen. Sollten zu irgendeinem Zeitpunkt Geheimnisse im Repository eingecheckt worden sein, dann müssen Sie die Git-Historie reparieren!</p>
+</li>
+<li>
+<p>Parameter, die in die Anwendung kommen, müssen auf ihre Gültigkeit überprüft werden. Es darf nicht möglich sein JavaScript in die Anwendung einzuschleusen.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_betrieb">Betrieb</h3>
+<div class="paragraph">
+<p>Die Anwendung muss sinnvoll für das Deployment auf einem Server vorbereitet sein.</p>
+</div>
+<div class="sect3">
+<h4 id="_überprüfungen_5">Überprüfungen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Die Anwendung muss ein Docker-Compose-File enthalten und mit <code>./gradlew bootJar</code> fehlerfrei gebaut werden.</p>
+</li>
+<li>
+<p>Mit <code>docker compose up</code> kann die Anwendung aus dem Terminal heraus gestartet werden.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_code">Code</h3>
+<div class="paragraph">
+<p>Der Code muss einheitlich formatiert sein und den in Java üblichen Regeln gehorchen. Es ist klug, den Styleguide als Standard in Ihrer IDE einzustellen und ein Werkzeug (wie z. B. CheckStyle) zur Kontrolle in den Build-Prozess einzubauen.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Der Code muss einem festen Formatierungs-Styleguide (<a href="https://google.github.io/styleguide/javaguide.html">Google</a>, <a href="https://www.oracle.com/java/technologies/javase/codeconventions-contents.html">Oracle</a> oder einem eigenen, <strong>einheitlichen</strong> Guide) genügen.</p>
+</li>
+<li>
+<p>Die üblichen Java-Konventionen (z. B. Schreibweisen von Konstanten, Variablen, Methoden, Typen, &#8230;&#8203;) werden auf jeden Fall eingehalten.</p>
+</li>
+<li>
+<p>Zu jeder Meldung, die SpotBugs produziert (wenn die Annotationen zur Unterdrückung ausgeschaltet sind), müssen Sie erklären können, warum die Meldung in Ihrem Fall keine Rolle spielt.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_dokumentationen">Dokumentationen</h3>
+<div class="paragraph">
+<p>Die Anwendung muss dokumentiert sein und es wird das <code>arc42</code> Template verwendet.</p>
+</div>
+<div class="sect3">
+<h4 id="_überprüfungen_6">Überprüfungen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Die Dokumentationen sind hinreichend vollständig, aber auch kurz und verständlich. Dazu gehört, dass Sie zumindest einmal eine Rechtschreibprüfung laufen lassen.</p>
+</li>
+<li>
+<p>Die Dokumentation enthält eine Kontextabgrenzung inklusive eines Kontextabgrenzungsdiagramms.</p>
+</li>
+<li>
+<p>Sie enthält eine Level-1-Bausteinsicht und es gibt eine textuelle Erläuterung der einzelnen Bausteine.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_funktionalität_2">Funktionalität</h3>
+<div class="paragraph">
+<p>Das System muss die oben beschriebenen Funktionen umsetzen.</p>
+</div>
+<div class="paragraph">
+<p>Die Überprüfung im Fragebogen erfolgt in Form von ausgewählten Szenarien.</p>
+</div>
+<div class="sect3">
+<h4 id="_überprüfungen_7">Überprüfungen</h4>
+<div class="paragraph">
+<p>Hier ist ein sehr einfaches Beispielszenario, dass Sie ausprobieren können:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Eine Person mit der Rolle <code>Admin</code> legt die Betreuerin <code>Karla Turing</code> an</p>
+</li>
+<li>
+<p><code>Karla Turing</code> lädt Ihren Betreuungsleitfaden als Markdown Datei hoch und ergänzt ihr Profil mit den Tags <code>Compilerbau</code> und <code>Formale Methoden</code>.</p>
+</li>
+<li>
+<p>Der Student <code>Peter von Neumann</code> sucht nach Themen zum Compilerbau und findet zwar keine konkreten Themen, aber zumindest die Betreuerin <code>Karla Turing</code></p>
+</li>
+<li>
+<p><code>Peter von Neumann</code> kann im Profil von <code>Karla Turing</code> den Betreuungsleitfaden anschauen. Der Leitfaden wird als HTML angezeigt und muss nicht heruntergeladen werden.</p>
+</li>
+</ol>
+</div>
+
+    <div class="paragraph admonition important">
+     
+Ihre Anwendung darf nicht auf diesen einen Anwendungsfall beschränkt sein!
+
+    </div>
+    
+</div>
+</div>
+<div class="sect2">
+<h3 id="_git">Git</h3>
+<div class="paragraph">
+<p>Ihre Commits müssen sinnvoll aufgeteilt sein. Jeder Commit muss eine Einheit darstellen. Mischen Sie keine unterschiedlichen Aspekte der Arbeit miteinander. Sie sollten bei der Bewertung in der Lage sein, einen beliebigen Commit rauszupicken und zu verstehen, was dort umgesetzt wurde. Der Commit muss eine hilfreiche (aber kompakte) Beschreibung + Message haben und soll genau einen Arbeitsschritt umsetzen.</p>
+</div>
+
+    <div class="paragraph admonition important">
+     
+Starten Sie immer mit einer passenden <code>.gitignore</code> Datei und achten Sie darauf, was Sie committen!
+
+    </div>
+    
+<div class="paragraph">
+<p>Wenn Sie beispielsweise einen Fehler reparieren, dann muss der Commit den Test, der den Fehler demonstriert und den Code, der den Fehler repariert, enthalten. Wenn Sie ein Feature umsetzen, dann muss der Commit die Tests für das Feature und den Code enthalten.</p>
+</div>
+
+    <div class="paragraph admonition tip">
+     
+Achten Sie darauf, dass Sie eine gute Commit-Message schreiben. Dann folgt daraus meistens, dass die Commits auch nicht zu groß werden.
+
+    </div>
+    
+<div class="sect3">
+<h4 id="_überprüfungen_8">Überprüfungen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Alle Commits müssen den Regeln entsprechend strukturiert sein.</p>
+</li>
+<li>
+<p>Kein Commit darf die Datenbank-Daten enthalten. Diese Daten müssen komplett entfernt sein. Sie können dazu Werkzeuge wie <a href="https://rtyley.github.io/bfg-repo-cleaner/">BFG</a> verwenden.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_korrektheit">Korrektheit</h3>
+<div class="paragraph">
+<p>Die Anwendung muss auch im nebenläufigen Kontext korrekt funktionieren. Sie sollten sich die Frage stellen, was passiert, wenn mehrere Benutzer:innen gleichzeitig auf Inhalte zugreifen. Besonders wichtig sind schreibende Zugriffe. Achten Sie unbedingt auf konkurrierende Zugriffe. Vermeiden Sie es, falls es möglich ist, Zustand auf der Serverseite zu halten.</p>
+</div>
+<div class="paragraph">
+<p>Achten Sie auch auf die korrekte Verwendung von Entwurfsmustern.</p>
+</div>
+<div class="sect3">
+<h4 id="_überprüfungen_9">Überprüfungen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Es darf keine Race-Conditions oder Lost Updates geben, auch wenn zum Beispiel ein:e Betreuer:in in mehr als einem Browser-Tab Änderungen durchführt. <strong>Auch wenn die Wahrscheinlichkeit für eine Kollision nur sehr gering ist, ist das ein Problem!</strong></p>
+</li>
+<li>
+<p>Probleme müssen angezeigt werden, es darf keine Änderung stillschweigend verlorengehen.</p>
+</li>
+<li>
+<p>Die Aggregate sind korrekt umgesetzt. Zugriffe auf Inhalte von Aggregaten sind nur über die Root-Entity möglich. Alles, was aus dem Aggregat herausgegeben wird, darf die Konsistenz des Aggregates niemals kompromittieren.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_testing">Testing</h3>
+<div class="paragraph">
+<p>Sie müssen Ihren Code <strong>sinnvoll</strong> testen. Es wird eine Mischung aus Integrations- und Unit-Tests erforderlich sein. Überlegen Sie sich vorher, wie Sie an das Testing herangehen. Die Tests müssen vernünftig strukturiert werden und jeweils einen Aspekt testen.</p>
+</div>
+<div class="paragraph">
+<p>Alle Tests müssen auch wirklich etwas testen, also eine passende Assertion haben, die auch fehlschlagen kann, falls im Code ein Fehler ist.</p>
+</div>
+<div class="paragraph">
+<p>Ihre Tests sollten auf Lesbarkeit optimiert sein und sich am Leser der Tests orientieren, die herausfinden wollen, wie mit den einzelnen Komponenten der Software interagiert werden soll. Achten Sie darauf, dass Sie Verhalten und nach Möglichkeit nicht zu viele Implementierungsdetails testen. Achten Sie darauf, die Kopplung zwischen Tests und Code gering zu halten. Wenn ihre Tests aufgrund der zu starken Kopplung an Implementierungsdetails des Produktivcodes dazu führen, dass Sie den Code nicht mehr einfach ändern können, ohne zu viele Tests zu brechen, dann ist das ein Problem.</p>
+</div>
+<div class="paragraph">
+<p>Eine Testabdeckungsanalyse (vielleicht sogar mithilfe von PITest) kann helfen, herauszufinden, ob Sie noch Lücken in den Tests haben. Aber Sie sollten hier auf der Hut sein. Die Analyse prüft nur, dass Code beim Test ausgeführt wird, nicht, ob auch etwas Sinnvolles getestet wird. Es ist kontraproduktiv, Zeit auf das Erreichen von 100 % zu verschwenden. Wenn Sie sich zum Beispiel durch die IDE für eine Entität Code für die <code>equals</code> und <code>hashcode</code> Methoden <strong>automatisch</strong> erzeugen lassen, ist weder notwendig noch sinnvoll, dafür Tests zu schreiben.</p>
+</div>
+
+    <div class="paragraph admonition warning">
+     
+Verschwenden Sie keine Zeit für unsinnige Tests!
+
+    </div>
+    
+<div class="sect3">
+<h4 id="_überprüfungen_10">Überprüfungen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Die Anwendung hat eine vernünftige Testabdeckung, Werte zwischen 80 und 90 % sind gute Anzeichen. Die Tests haben immer eine sinnvolle Assertion.</p>
+</li>
+<li>
+<p>Die Tests haben einen möglichst kleinen Kontext. Tests, die ohne Mocks geschrieben werden können, verwenden keine Mocks. Tests, die als Unit-Tests geschrieben werden können, benutzen keine Spring-Dependencies und Tests, die mit einem Spring Testslice (z.B. <code>@MockMvcTest</code>) auskommen können, benutzen nicht den kompletten Anwendungskontext über <code>@SpringBootTest</code>.</p>
+</li>
+<li>
+<p>Es ist für jeden Test unmittelbar offensichtlich, was dort getestet wird. Die Tests sind nach AAA strukturiert, möglichst klein gehalten und haben keine komplexe (nicht-lineare) Logik. Jeder Test ist so benannt (oder mit einer <code>@DisplayName</code> Annotation versehen), dass es ohne Lesen des Codes klar ist, was geprüft wird. Die Namen dürfen auf keinen Fall falsch sein!</p>
+</li>
+<li>
+<p>Die Tests sind möglichst gut vom Code entkoppelt über Builder, Object-Mothers und/oder Factories. Lackmus-Test: Ein Hinzufügen oder Entfernen eines Konstruktor-Parameters bewirkt nicht, dass allzu viele Stellen geändert werden müssen.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+      </div>
+      </section>
+    </main>
+    </div>
+  </body>
+
+</html>

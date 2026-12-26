@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content="Asciidoctor 2.0.18">
+  <title>arc42 Projektdokumentation: thesis-javax</title>
+  <link rel="stylesheet" href="css/css.css">
+  <link href="css/arc42_doc.css" media="screen" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <link href="css/arc42_doc_1.css" rel="stylesheet" />
+  <link href="css/alert.css" rel="stylesheet" />
+</head>
+
+<body class="book toc2 toc-left">
+<div id="header">
+  <h1>
+    <span class="image"><img src="images/arc42-logo.png" alt="arc42"></span>
+    Projektdokumentation: thesis-javax
+  </h1>
+  <div class="details">
+    <span id="revnumber">version 9.0-DE,</span>
+    <span id="revdate">Februar 2026</span>
+    <br><span id="revremark">(basiert auf der AsciiDoc Version & erweitert nach Best-Practice - Aktualisiert 12.02.2026)</span>
+  </div>
+  <div id="toc" class="toc2">
+    <div id="toctitle">Inhaltsverzeichnis</div>
+    <ul class="sectlevel1">
+      <li><a href="#section-introduction-and-goals">1. Einführung und Ziele</a>
+        <ul class="sectlevel2">
+          <li><a href="#_aufgabenstellung">1.1. Aufgabenstellung</a></li>
+          <li><a href="#_qualitätsziele">1.2. Qualitätsziele</a></li>
+          <li><a href="#_stakeholder">1.3. Stakeholder</a></li>
+          <li><a href="#_stakeholder-matrix">1.4. Stakeholder-Qualitätsziele-Matrix</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-architecture-constraints">2. Randbedingungen</a></li>
+      <li><a href="#section-context-and-scope">3. Kontextabgrenzung & Systemkontext</a>
+        <ul class="sectlevel2">
+          <li><a href="#_fachlicher_kontext">3.1. Fachlicher Kontext</a></li>
+          <li><a href="#_technischer_kontext">3.2. Technischer Kontext</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-solution-strategy">4. Lösungsstrategie</a></li>
+      <li><a href="#section-design-decisions">5. Architekturentscheidungen & Alternativen</a></li>
+      <li><a href="#section-building-block-view">6. Bausteinsicht</a>
+        <ul class="sectlevel2">
+          <li><a href="#_whitebox_gesamtsystem">6.1. Whitebox Gesamtsystem</a></li>
+          <li><a href="#_onion_architecture_overview">6.2. Onion-Architektur Übersicht</a></li>
+          <li><a href="#_datenfluss">6.3. Datenfluss (Request → Response)</a></li>
+          <li><a href="#_komponentenrelationen">6.4. Vollständige Komponentenrelationskarte</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-concepts">9. Querschnittliche Konzepte</a>
+        <ul class="sectlevel2">
+          <li><a href="#_konzept_sicherheit">9.1. Sicherheit</a></li>
+          <li><a href="#_konzept_responsive">9.2. Responsives Design & Accessibility</a></li>
+          <li><a href="#_konzept_test">9.3. Teststrategie inkl. Tools</a></li>
+          <li><a href="#_konzept_logging_monitoring">9.4. Logging & Monitoring</a></li>
+          <li><a href="#_konzept_dokumentation">9.5. Dokumentation & Pflege</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-quality-scenarios">10. Qualitätsanforderungen</a>
+        <ul class="sectlevel2">
+          <li><a href="#_quality_matrix">10.1. Übersicht & Messbarkeit</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-glossary">12. Glossar & Quellen</a></li>
+    </ul>
+  </div>
+</div>
+<div id="content">
+
+  <!-- ==================================================== -->
+  <!-- 1. Einleitung und Ziele -->
+  <!-- ==================================================== -->
+  <div class="sect1">
+    <h2 id="section-introduction-and-goals">1. Einführung und Ziele</h2>
+    <div class="sectionbody">
+      <div class="sect2">
+        <h3 id="_aufgabenstellung">1.1. Aufgabenstellung</h3>
+        <p>
+          <strong>thesis-javax</strong> ist eine modulare Webanwendung (entwickelt im Rahmen des ProPra2 WS25/26,
+          <a href="https://github.com/hhu-propra2-ws25/thesis-javax">GitHub Classroom Repo</a>), die die Digitalisierung, Einreichung und Verwaltung von <b>Abschlussarbeiten</b> für Studenten und Professoren der HHU Düsseldorf unterstützt.
+        </p>
+        <p>
+          Zentrale Prozessschritte:
+        <ul>
+          <li>Digitale Einreichung von Abschlussarbeiten (sowie Exposés und Themenvorsch&auml;gen)</li>
+          <li>(F&uuml;r die Zukunft:) Statusverfolgung und Feedbackprozesse </li>
+          <li> Vermittlung zwischen den Professoren und den Studenten </li>
+        </ul>
+        <p>Ziele: Erhöhte Effizienz, Datensicherheit, Nachvollziehbarkeit und Benutzerzufriedenheit.</p>
+      </div>
+      <div class="sect2">
+        <h3 id="_qualitätsziele">1.2. Qualitätsziele</h3>
+        <ul>
+          <li>Wartbarkeit (<span class="dfn">Modularität</span>, saubere Schnittstellen, klare Paketstruktur, automatische Formatierung/Checks)</li>
+          <li>Usability (intuitive UX, responsive Oberflächen, Self-Explainability)</li>
+          <li>Sicherheit (Datenschutz, Authentifizierung, (sichere) Kommunikation & Speicherung)</li>
+          <li>Zuverlässigkeit (Robuste Fehlerbehandlung, Stabilität bei hoher Last)</li>
+          <li>Nachvollziehbarkeit (Logging, Monitoring, Benachrichtigung bei Fehlern)</li>
+          <li>Testbarkeit & Dokumentation (automatisierte Tests, arc42, README, Javadoc, Code-Kommentare)</li>
+        </ul>
+        <div class="alert">
+          <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span> Die sichere Kommunikation ist hier nicht eingebettet; die Transportversicherung ist w&auml;hrend der Installation auf dem Server zwingend
+          zu ber&uuml;cksichtigen!
+        </div>
+      </div>
+      <div class="sect2">
+        <div class="alert">
+          <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span> KRITISCHER WARNHINWEIS F&Uuml;R JURISTEN:
+          <p></p>
+          ES HANDELT SICH HIERBEI UM EINE TECHNISCHE DOKUMENTATION; DIE ALS JURISTISCH NICHT VERBINDLICH ERACHTET ZU WERDEN HAT!
+        </div>
+        <h3 id="_stakeholder">1.3. Stakeholder</h3>
+        <table class="tableblock frame-all grid-all stretch">
+          <thead>
+          <tr>
+            <th>Rolle</th>
+            <th>Kontakt</th>
+            <th>Erwartungshaltung</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>Studenten</td>
+            <td>Email/Uni-Kennung</td>
+            <td>Einfache Einreichung und Transparenz über den Status. Datenschutz.</td>
+          </tr>
+          <tr>
+            <td>Professoren</td>
+            <td>Email/Uni-Kennung</td>
+            <td>Schnelle Übersicht, effiziente Bearbeitung/Bewertung, Prozesse ohne Papierkram.</td>
+          </tr>
+          <tr>
+            <td>Administratoren</td>
+            <td>Systemadministrator</td>
+            <td>Stabiler, sicherer Betrieb. Nachvollziehbarkeit und einfache Wartung. Logging/Monitoring.</td>
+          </tr>
+          <tr>
+            <td>Dozenten/Betreuer</td>
+            <td>Email/Uni-Kennung</td>
+            <td>Review-, Feedback- und Statusfunktionen, automatisierte Erinnerungen.</td>
+          </tr>
+          <tr>
+            <td>Entwicklerteam</td>
+            <td>GitHub, Email</td>
+            <td>Erweiterbarer, dokumentierter, und fehlerrobuster Code.</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sect2">
+        <h3 id="_stakeholder-matrix">1.4. Stakeholder-Qualitätsziele-Matrix</h3>
+        <table class="stakeholder-matrix">
+          <thead>
+          <tr>
+            <th>Stakeholder</th>
+            <th>Qualit&auml;tsziel</th>
+            <th>Anforderung / Zielmetriken</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>Studenten</td>
+            <td>Usability, Datenschutz, Zuverlässigkeit</td>
+            <td>Einreichung; Statusaktualisierung nach Backend-Änderung; Keine Weitergabe von Daten an Dritte</td>
+          </tr>
+          <tr>
+            <td>Professoren</td>
+            <td>Usability, Nachvollziehbarkeit, Sicherheit</td>
+            <td>Alle Bewertungen historisch protokolliert; Zugriff per OAuth; Übersicht über offene Arbeitsvorgänge</td>
+          </tr>
+          <tr>
+            <td>Administratoren</td>
+            <td>Wartbarkeit, Monitoring, Sicherheit</td>
+            <td>Systemausfall m&ouml;glichst vermeiden; Sicherheit durch Spring-Security</td>
+          </tr>
+          <tr>
+            <td>Entwicklerteam</td>
+            <td>Testbarkeit, Dokumentation</td>
+            <td>Code Coverage m&ouml;glichst >85%; arc42 und API-Doku aktuell zur letzten Release; Review für alle PRs</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- 2. Randbedingungen -->
+  <!-- ==================================================== -->
+  <div class="sect1">
+    <h2 id="section-architecture-constraints">2. Randbedingungen</h2>
+    <div class="sectionbody">
+      <ul>
+        <li>Source- und Projektdaten sind offen unter Versionskontrolle (GitHub)</li>
+        <li>Technologien laut Repo-Analyse:
+          <ul>
+            <li>Frontend: <span class="dfn">SCSS</span>, <span class="dfn">CSS</span>, <span class="dfn">JavaScript</span>, <span class="dfn">HTML</span> </li>
+            <li>Backend: <span class="dfn">Java</span>, <span class="dfn">(Tanzu-)Spring Web</span></li>
+            <li>Persistenz: <span class="dfn">Spring Data JDBC</span> (nicht JPA) – für explizite, transparente Datenbankzugriffe</li>
+          </ul>
+        </li>
+        <li>Backend: Java 25</li>
+        <li>Frontend: Kompatibel mit m&ouml;glichst aktuellen Desktop-/Mobile-Browsern</li>
+        <li>DB: SQL-basiert, ggf. mit variablen Vorgaben</li>
+        <li>Security: HTTP(S), möglichst No-Tracking/möglichst wenige Cookies und nur für Session</li>
+        <li>Automation: CI/CD (GitHub Actions), Shell-Skripte für Wiederholbarkeit + Geschwindigkeit</li>
+        <li>Blick in die Zukunft: Logging/Monitoring via File/Stdout + Monitoring-Lösung (z.B. Prometheus oder vielleicht auf Grafana; Details unten)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- 3. Kontextabgrenzung & Systemkontext -->
+  <!-- ==================================================== -->
+  <div class="sect1">
+    <h2 id="section-context-and-scope">3. Kontextabgrenzung & Systemkontext</h2>
+    <div class="sectionbody">
+      <div class="sect2">
+        <h3 id="_fachlicher_kontext">3.1. Fachlicher Kontext</h3>
+        <p>
+          <strong>Hauptprozesse:</strong>
+        <ul>
+          <li class="dfn">Thesis-Einreichung</li>
+          <li>Status-Workflow: Gutachten, Freigabe</li>
+          <li>Authentifizierung: GitHub OAuth</li>
+        </ul>
+        <p>
+          <b>Wesentl. Domänenobjekte:</b> Administratoren, Studenten, Professoren.
+        </p>
+      </div>
+      <div class="sect2">
+        <h3 id="_technischer_kontext">3.2. Technischer Kontext</h3>
+        <ul>
+          <li>Clients: Browser (Safari; Chrome, Firefox, Edge), Desktop/Tablets/Mobile</li>
+          <li>Frontend: HTML, CSS/SCSS, JavaScript, Thymeleaf</li>
+          <li>Backend: Java-Webserver ((Tanzu-)Spring(damit Tomcat/Servlets transitiv), DB-Connector</li>
+          <li>DB: SQL; Migration durch eine Datenbank/Persistenzschicht</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- 4. Lösungsstrategie -->
+  <!-- ==================================================== -->
+  <div class="sect1">
+    <h2 id="section-solution-strategy">4. Lösungsstrategie</h2>
+    <div class="sectionbody">
+      <ul>
+        <li><dfn>Onion Architecture</dfn> (auch bekannt als "Hexagonal Architecture" / "Ports and Adapters"):
+          <p>Die Abhängigkeiten zeigen <strong>immer nach innen</strong> – der Domain-Kern hat keine Abhängigkeiten zu Framework-Code.</p>
+          <ol>
+            <li><strong>Domain Layer</strong> (Kern): Entities, Value Objects, Domain Services – <em>keine Framework-Abhängigkeiten!</em></li>
+            <li><strong>Application Layer</strong>: Use Cases, Application Services, Port-Interfaces (für Dependency Inversion)</li>
+            <li><strong>Adapter Layer</strong>: 
+              <ul>
+                <li>Inbound (Web): Controller, REST-Endpoints</li>
+                <li>Outbound (Persistence): Repository-Implementierungen mit Spring Data JDBC</li>
+              </ul>
+            </li>
+            <li><strong>Config Layer</strong>: Spring-Konfiguration, Security, Dependency Injection Wiring</li>
+          </ol>
+        </li>
+        <li><strong>Persistenz-Strategie:</strong> Spring Data JDBC (nicht JPA!) – explizit, ohne Magie, Aggregate Roots klar definiert.</li>
+        <li>Build/Deploy/Tests halb-automatisiert.</li>
+        <li>Rollout- und Testphasen mit partiellem Issue-Tracking (vorwiegend durch einer <strong> lokalen </strong> Version von Qodana sowie dem Dependabot (von GitHub bereitgestellt) und der vorliegenden Dokumentation im Repository.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- 5. Architekturentscheidungen & Alternativen -->
+  <!-- ==================================================== -->
+  <div class="sect1">
+    <h2 id="section-design-decisions">5. Architekturentscheidungen & Alternativen</h2>
+    <div class="sectionbody">
+      <ul>
+        <li><span class="dfn">Java Backend:</span> Wartbarkeit, Skalierbarkeit, Security (Spring Security)</li>
+        <li><span class="dfn">SCSS/CSS:</span> Flexibles, responsives Frontend, variable Styles</li>
+        <li><span class="dfn">CI/CD mit GitHub Actions:</span> Automatisierte, nachvollziehbare Commits</li>
+        <li><span class="dfn">Logging/Monitoring:</span> Zuk&uuml;nftig bspw. Prometheus </li>
+        <li><span class="dfn">Testabdeckung:</span> Pflicht für alle Features </li>
+        <li><span class="dfn">Onion Architecture mit Spring Data JDBC:</span> 
+          Klare Trennung zwischen Domain-Logik und Infrastruktur. 
+          Spring Data JDBC wurde JPA vorgezogen, da:
+          <ul>
+            <li>Kein Lazy Loading / keine Proxies – explizites Laden</li>
+            <li>Aggregate Roots werden immer komplett geladen/gespeichert</li>
+            <li>Das DB-Schema liegt unter unserer Kontrolle</li>
+            <li>Einfacher zu testen und zu verstehen</li>
+          </ul>
+        </li>
+        <li><span class="dfn">Datenbank CASCADE DELETE:</span>
+          Foreign Key Constraints mit <code>ON DELETE CASCADE</code> für Aggregate-owned Collections.
+          <ul>
+            <li>Spiegelt DDD-Aggregat-Besitzverhältnisse wider</li>
+            <li>Bietet Datenbank-Integritäts-Sicherheitsnetz</li>
+            <li>Spring Data JDBC behandelt Löschung bereits im Code</li>
+            <li>CASCADE schützt zusätzlich vor direkten DB-Modifikationen</li>
+            <li>📄 <a href="database_cascade_analysis.html" target="_blank">Ausführliche CASCADE DELETE Analyse</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- 6. Bausteinsicht -->
+  <!-- ==================================================== -->
+  <div class="sect1">
+    <h2 id="section-building-block-view">6. Bausteinsicht</h2>
+    <div class="sectionbody">
+      <div class="sect2">
+        <h3 id="_whitebox_gesamtsystem">6.1. Whitebox Gesamtsystem</h3>
+        <p>
+          <b>Hauptbausteine:</b>
+        <ol>
+          <li>Frontend: <b>HTML</b>, <b>SCSS/CSS</b>, <b>JavaScript</b>, Komponenten (Formulare, Dashboard, Validierungen)</li>
+          <li>Backend: <b>Java</b>, REST-Controller, Model, Service, Repository</li>
+        </ol>
+      </div>
+
+      <div class="sect2">
+        <h3 id="_onion_architecture_overview">6.2. Onion-Architektur Übersicht</h3>
+        
+        <p>Die folgende Darstellung zeigt die konzentrischen Schichten unserer Onion-Architektur:</p>
+        
+        <!-- ASCII Art Diagram for compatibility -->
+        <pre style="font-family: monospace; background: #f5f5f5; padding: 20px; border-radius: 8px; overflow-x: auto;">
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           ADAPTER LAYER (außen)                             │
+│  ┌───────────────────────────────────────────────────────────────────────┐  │
+│  │                        adapter/in/web/                                │  │
+│  │   login/{LoginController, LoginManagerController, ErrorController}    │  │
+│  │   student/StudentController, professor/ProfessorController,           │  │
+│  │   administrator/{AdminController, AdminTaskController},               │  │
+│  │   UnknownController, UploadedFilesController                          │  │
+│  │   + dto/StudentRegistrationDto                                        │  │
+│  └───────────────────────────────────────────────────────────────────────┘  │
+│  ┌───────────────────────────────────────────────────────────────────────┐  │
+│  │                     adapter/out/persistence/ + filestorage/          │  │
+│  │   StudentRepositoryAdapter, ProfessorRepositoryAdapter,               │  │
+│  │   AdministratorRepositoryAdapter, FileStorageAdapter                  │  │
+│  │   + JDBC Entities, Mapper                                             │  │
+│  └───────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+│    ┌─────────────────────────────────────────────────────────────────┐      │
+│    │                    APPLICATION LAYER                            │      │
+│    │  ┌───────────────────────────────────────────────────────────┐  │      │
+│    │  │                 application/service/                      │  │      │
+│    │  │   StudentApplicationService, ProfessorApplicationService, │  │      │
+│    │  │   AdministratorApplicationService, UserRolesAppService    │  │      │
+│    │  └───────────────────────────────────────────────────────────┘  │      │
+│    │  ┌───────────────────────────────────────────────────────────┐  │      │
+│    │  │                application/ports/out/                     │  │      │
+│    │  │   StudentRepository, ProfessorRepository,                 │  │      │
+│    │  │   AdministratorRepository (Interfaces)                    │  │      │
+│    │  └───────────────────────────────────────────────────────────┘  │      │
+│    │                                                                 │      │
+│    │      ┌─────────────────────────────────────────────────┐        │      │
+│    │      │              DOMAIN LAYER (Kern)                │        │      │
+│    │      │  ┌─────────────────────────────────────────┐    │        │      │
+│    │      │  │           domain/model/                 │    │        │      │
+│    │      │  │                                         │    │        │      │
+│    │      │  │  Student Aggregate:                     │    │        │      │
+│    │      │  │    • Student, Name, Tag, Interests      │    │        │      │
+│    │      │  │    • CompletedCourse                    │    │        │      │
+│    │      │  │                                         │    │        │      │
+│    │      │  │  Professor Aggregate:                   │    │        │      │
+│    │      │  │    • Professor, ProfessorView           │    │        │      │
+│    │      │  │    • Email, WebLink, Topic, ...         │    │        │      │
+│    │      │  │                                         │    │        │      │
+│    │      │  │  Administrator Aggregate:               │    │        │      │
+│    │      │  │    • Administrator, AdministratorView   │    │        │      │
+│    │      │  │                                         │    │        │      │
+│    │      │  │  ⚠️ KEINE Spring-Annotationen hier!    │    │        │      │
+│    │      │  └─────────────────────────────────────────┘    │        │      │
+│    │      └─────────────────────────────────────────────────┘        │      │
+│    └─────────────────────────────────────────────────────────────────┘      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      CROSS-CUTTING CONCERNS                                  │
+│  • config/ - Spring-Konfiguration (Security, Data)                          │
+│  • boot/ - Application Bootstrap (Main-Klasse)                              │
+│  • authentification/ - Security & Login (Legacy/Transitional)               │
+│  • error/ - Error Handling                                                  │
+│  • shared/ - Logging Aspects                                                │
+│  • shared_resources/, general_annotations_production/ - Annotationen        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+                    Abhängigkeiten zeigen IMMER nach innen →
+        </pre>
+
+        <h4>Paketstruktur (Vollständig)</h4>
+        <pre style="font-family: monospace; background: #f5f5f5; padding: 20px; border-radius: 8px;">
+de.hhu.javax.gameofadvistors/
+├── domain/                          # 🧅 KERN - Keine Framework-Abhängigkeiten!
+│   └── model/
+│       ├── student/
+│       │   ├── Student.java         # Aggregate Root
+│       │   ├── Name.java            # Value Object
+│       │   ├── Tag.java             # Value Object
+│       │   ├── Interests.java       # Value Object
+│       │   └── CompletedCourse.java # Value Object
+│       ├── professor/
+│       │   ├── Professor.java       # Aggregate Root
+│       │   ├── ProfessorView.java   # View Interface
+│       │   ├── AlleProfessoren.java # Collection
+│       │   ├── Email.java           # Value Object
+│       │   ├── WebLink.java         # Value Object
+│       │   ├── Topic.java           # Value Object
+│       │   ├── SubjectTag.java      # Value Object
+│       │   └── InformationFile.java # Value Object
+│       └── administrator/
+│           ├── Administrator.java   # Aggregate Root
+│           └── AdministratorView.java # View Interface
+│
+├── application/                     # Use Cases &amp; Ports
+│   ├── ports/out/                   # Output-Port-Interfaces
+│   │   ├── StudentRepository.java
+│   │   ├── ProfessorRepository.java
+│   │   ├── AdministratorRepository.java
+│   │   └── FileStoragePort.java     # Port für Datei-Uploads
+│   └── service/
+│       ├── StudentApplicationService.java
+│       ├── ProfessorApplicationService.java
+│       ├── AdministratorApplicationService.java
+│       └── UserRolesApplicationService.java
+│
+├── adapter/                         # Framework-spezifischer Code
+│   ├── in/web/                      # Web-Controller (Inbound-Adapter)
+│   │   ├── UnknownController.java   # Unbekannte Benutzer
+│   │   ├── UploadedFilesController.java # Datei-Upload (/upload)
+│   │   ├── administrator/
+│   │   │   ├── AdminController.java     # Admin-Profil (/profiles/profilseite_admin)
+│   │   │   └── AdminTaskController.java # Admin-Aktionen (/administrator/giveProfessorRole)
+│   │   ├── login/
+│   │   │   ├── LoginController.java     # Post-Login-Routing (/post_login)
+│   │   │   ├── LoginManagerController.java
+│   │   │   └── ErrorController.java
+│   │   ├── professor/
+│   │   │   └── ProfessorController.java # Profil, Registrierung, CRUD
+│   │   ├── student/
+│   │   │   └── StudentController.java   # Profil, Registrierung, Matching
+│   │   └── dto/
+│   │       └── StudentRegistrationDto.java
+│   └── out/
+│       ├── filestorage/
+│       │   └── FileStorageAdapter.java  # Datei-Speicherung (implements FileStoragePort)
+│       └── persistence/             # Spring Data JDBC (Outbound-Adapter)
+│           ├── administrator/
+│           │   └── AdministratorRepositoryAdapter.java
+│           ├── professor/
+│           │   ├── ProfessorEntity.java
+│           │   ├── ProfessorJdbcRepository.java
+│           │   ├── ProfessorMapper.java
+│           │   └── ProfessorRepositoryAdapter.java
+│           └── student/
+│               ├── StudentEntity.java
+│               ├── StudentJdbcRepository.java
+│               ├── StudentMapper.java
+│               └── StudentRepositoryAdapter.java
+│
+├── architecture/                    # Architekturdokumentation (C4/Structurizr)
+│   ├── StructurizrWorkspace.java    # C4-Modell-Definition
+│   └── StructurizrExporter.java     # PlantUML-Export
+│
+├── authentification/                # Authentifizierung &amp; Sicherheit
+│   ├── logger/
+│   │   └── LoginHistoryLogger.java
+│   └── security/
+│       ├── AppUserService.java      # OAuth2-Benutzerdienst (Rollenzuweisung)
+│       └── ManagedAuthorities.java  # Rollenkonstanten
+│
+├── boot/                            # Application Bootstrap
+│   ├── GameOfAdvistorsApplication.java
+│   ├── ServletInitializer.java
+│   ├── FlowGenerator.java
+│   └── annotations/
+│       └── SpringBootApplicationDictionary.java
+│
+├── config/                          # Spring-Konfiguration
+│   ├── SecurityConfig.java          # Spring Security (FilterChain, OAuth2)
+│   ├── SecurityConfigManager.java
+│   ├── SecurityConfigManagerTestAccess.java
+│   ├── JdbcConfiguration.java       # JDBC-Namingsstrategie (snake_case)
+│   └── DataConfig.java
+│
+├── db_persistence/                  # Veraltete DB-Konfiguration (@Deprecated)
+│   └── annotations/
+│       └── DeprecatedConfiguration.java
+│
+├── general_annotations_production/  # Produktionsannotationen
+│   ├── External.java
+│   ├── ForIDE.java
+│   ├── InactiveBean.java
+│   ├── MayBeNull.java
+│   └── ProductiveExample.java
+│
+├── shared/                          # Querschnittliche Infrastruktur
+│   └── mainintenance/
+│       └── LoggingAspect.java       # AOP-Logging
+│
+└── shared_resources/                # Gemeinsame Ressourcen &amp; Annotationen
+    ├── annotation_processors/
+    │   └── OnlyInterfaceProcessor.java  # Compile-Zeit-Prüfung
+    └── annotations/
+        ├── LazyBean.java
+        ├── LazyResource.java
+        ├── Legacy.java
+        ├── SemiDocumented.java
+        ├── ToBeClarified.java
+        ├── UnmappedController.java
+        └── arch_unit_annotations/
+            ├── AggregateRoot.java
+            ├── AggregateMember.java
+            └── AggregateMemberObjectInterface.java
+        </pre>
+      </div>
+
+      <div class="sect2">
+        <h3 id="_datenfluss">6.3. Datenfluss (Request → Response)</h3>
+        
+        <pre style="font-family: monospace; background: #f5f5f5; padding: 20px; border-radius: 8px; overflow-x: auto;">
+┌──────────┐     ┌────────────────┐     ┌─────────────────────┐     ┌──────────────┐
+│  Browser │────▶│   Controller   │────▶│  Application Service│────▶│  Repository  │
+│          │     │ (adapter/in)   │     │   (application/)    │     │  (Interface) │
+└──────────┘     └────────────────┘     └─────────────────────┘     └──────────────┘
+                                                                            │
+     ┌──────────────────────────────────────────────────────────────────────┘
+     │
+     ▼
+┌──────────────────┐     ┌─────────────────┐     ┌──────────────┐
+│ RepositoryImpl   │────▶│  Spring Data    │────▶│   Database   │
+│ (adapter/out)    │     │     JDBC        │     │  (PostgreSQL)│
+└──────────────────┘     └─────────────────┘     └──────────────┘
+
+
+Beispiel: Student laden
+
+1. Browser       → GET /profiles/profilseite_student
+2. Controller    → studentService.loadStudent(id)
+3. AppService    → studentRepository.findById(id)  [Interface!]
+4. RepoImpl      → springDataRepo.findById(id)     [Spring Data JDBC]
+5. Database      → SELECT * FROM student WHERE id = ?
+6. RepoImpl      → entity.toDomain()               [Mapping zu Domain-Objekt]
+7. AppService    → return Student
+8. Controller    → model.addAttribute("student", student)
+9. Browser       ← HTML (Thymeleaf rendered)
+
+
+Registrierungsfluss (Login → Registrierung oder Profil)
+
+1. Browser       → OAuth2-Login (GitHub)
+2. AppUserService→ loadUser(): Rolle bestimmen
+                   - Administrator: via Properties-Datei
+                   - Professor:     in DB vorhanden → ROLE_PROFESSOR
+                   - Student:       in DB vorhanden → ROLE_STUDENT
+                   - Neuer Nutzer:  noch nicht in DB → ROLE_STUDENT
+3. LoginController /post_login:
+                   ROLE_STUDENT + in DB  → /profiles/profilseite_student
+                   ROLE_STUDENT + neu    → /registrierung/registrierung_student
+                   ROLE_PROFESSOR + in DB→ /profiles/profilseite_professor
+                   ROLE_PROFESSOR + neu  → /registrierung/registrierung_professor
+                   ROLE_ADMIN            → /profiles/profilseite_admin
+4. Registrierung → POST /post_first_login_student (oder _professor)
+                   Daten in DB speichern → Weiterleitung zum Profil
+5. Direktzugriff → /registrierung/registrierung_student prüft selbst:
+                   bereits in DB → Redirect zur Profilseite (kein erneutes Registrieren)
+        </pre>
+      </div>
+
+      <!-- ================================================== -->
+      <!-- 6.4 Vollständige Komponentenrelationskarte          -->
+      <!-- ================================================== -->
+      <div class="sect2">
+        <h3 id="_komponentenrelationen">6.4. Vollständige Komponentenrelationskarte</h3>
+        <p>
+          Die folgende Karte zeigt alle Verbindungen zwischen HTML-Templates, Controllern,
+          Application Services, Port-Interfaces, Outbound-Adaptern und der Datenbank —
+          geordnet nach Aufrufpfad.
+        </p>
+
+        <!-- ═══════════════ HTML FLOW DIAGRAM (EXHAUSTIVE) ═══════════════ -->
+        <div style="overflow-x:auto; margin:20px 0; font-family:monospace; font-size:12px;">
+
+          <!-- ─── helper style shortcuts (inline, no external sheet needed) ─── -->
+
+          <!-- ── ROW 1: EXTERNAL IN ── -->
+          <div style="display:flex;align-items:stretch;">
+            <div style="background:#1a237e;color:#fff;font-weight:bold;padding:8px 12px;min-width:180px;display:flex;align-items:center;border-radius:6px 0 0 0;">🌐 EXTERN&nbsp;IN</div>
+            <div style="background:#283593;color:#e8eaf6;padding:8px 12px;flex:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-radius:0 6px 0 0;">
+              <span style="background:#3949ab;border:1px solid #7986cb;padding:3px 10px;border-radius:4px;">Browser</span>
+              <span style="background:#3949ab;border:1px solid #7986cb;padding:3px 10px;border-radius:4px;">GitHub&nbsp;OAuth2&nbsp;(extern)</span>
+            </div>
+          </div>
+          <div style="display:flex;"><div style="min-width:180px;background:#ddd;"></div><div style="flex:1;text-align:center;color:#555;padding:1px 0;font-size:15px;background:#f9f9f9;">↕&nbsp;HTTP(S) / OAuth2</div></div>
+
+          <!-- ── ROW 2: HTML TEMPLATES ── -->
+          <div style="display:flex;align-items:stretch;">
+            <div style="background:#1b5e20;color:#fff;font-weight:bold;padding:8px 12px;min-width:180px;display:flex;flex-direction:column;justify-content:center;">📄&nbsp;TEMPLATES<br><span style="font-weight:normal;font-size:10px;">src/…/resources/templates/</span></div>
+            <div style="background:#f1f8e9;border-top:2px solid #66bb6a;padding:8px 12px;flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <b style="font-size:10px;color:#333;">PUBLIC</b>
+                <span style="background:#c8e6c9;border:1px solid #4caf50;padding:2px 7px;border-radius:3px;">index.html</span>
+                <span style="background:#c8e6c9;border:1px solid #4caf50;padding:2px 7px;border-radius:3px;">error.html</span>
+                <span style="background:#c8e6c9;border:1px solid #4caf50;padding:2px 7px;border-radius:3px;">thymeleaf_debug.html</span>
+                <span style="background:#c8e6c9;border:1px solid #4caf50;padding:2px 7px;border-radius:3px;font-style:italic;">dark_mode_template.html&nbsp;[Fragment]</span>
+                <span style="background:#c8e6c9;border:1px solid #4caf50;padding:2px 7px;border-radius:3px;font-style:italic;">meta_template.html&nbsp;[Fragment]</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <b style="font-size:10px;color:#333;">ROLE_STUDENT</b>
+                <span style="background:#bbdefb;border:1px solid #1976d2;padding:2px 7px;border-radius:3px;">profiles/profilseite_student.html</span>
+                <span style="background:#bbdefb;border:1px solid #1976d2;padding:2px 7px;border-radius:3px;">registrierung/registrierung_student.html</span>
+                <span style="background:#bbdefb;border:1px solid #1976d2;padding:2px 7px;border-radius:3px;">student/matching.html</span>
+                <span style="background:#bbdefb;border:1px solid #1976d2;padding:2px 7px;border-radius:3px;">professoren/alle_professoren.html&nbsp;[public+student]</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <b style="font-size:10px;color:#333;">ROLE_PROFESSOR</b>
+                <span style="background:#fff9c4;border:1px solid #f9a825;padding:2px 7px;border-radius:3px;">profiles/profilseite_professor.html</span>
+                <span style="background:#fff9c4;border:1px solid #f9a825;padding:2px 7px;border-radius:3px;">registrierung/registrierung_professor.html</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <b style="font-size:10px;color:#333;">ROLE_ADMIN</b>
+                <span style="background:#fce4ec;border:1px solid #e91e63;padding:2px 7px;border-radius:3px;">profiles/profilseite_admin.html</span>
+                <span style="background:#fce4ec;border:1px solid #e91e63;padding:2px 7px;border-radius:3px;">registrierung/registrierung_administrator.html</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;"><div style="min-width:180px;background:#ddd;"></div><div style="flex:1;text-align:center;color:#555;padding:1px 0;font-size:15px;background:#f9f9f9;">↕&nbsp;rendert / leitet weiter zu</div></div>
+
+          <!-- ── ROW 3: ADAPTER/IN/WEB ── -->
+          <div style="display:flex;align-items:stretch;">
+            <div style="background:#bf360c;color:#fff;font-weight:bold;padding:8px 12px;min-width:180px;display:flex;flex-direction:column;justify-content:center;">🎮&nbsp;ADAPTER/IN/WEB<br><span style="font-weight:normal;font-size:10px;">adapter/in/web/</span></div>
+            <div style="background:#fbe9e7;border-top:2px solid #ff7043;padding:8px 12px;flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:220px;">
+                <b style="font-size:10px;color:#333;">login/</b>
+                <span style="background:#ffccbc;border:1px solid #ff7043;padding:2px 7px;border-radius:3px;">LoginController</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET&nbsp;/post_login</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">POST /post_first_login_student</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">POST /post_first_login_professor</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">POST /post_first_login_administrator</span>
+                <span style="background:#ffccbc;border:1px solid #ff7043;padding:2px 7px;border-radius:3px;margin-top:3px;">ErrorController&nbsp;(@RestController)</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /error_known</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /error_unknown</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /error_dos_ddos_overload</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /not_registered</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:220px;">
+                <b style="font-size:10px;color:#333;">student/</b>
+                <span style="background:#bbdefb;border:1px solid #1976d2;padding:2px 7px;border-radius:3px;">StudentController</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /profiles/profilseite_student</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /registrierung/registrierung_student</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /matching</span>
+                <b style="font-size:10px;color:#333;margin-top:6px;">(root)/</b>
+                <span style="background:#ffccbc;border:1px solid #ff7043;padding:2px 7px;border-radius:3px;">UnknownController</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /profiles/profilseite_unknown</span>
+                <span style="background:#ffccbc;border:1px solid #ff7043;padding:2px 7px;border-radius:3px;margin-top:3px;">UploadedFilesController&nbsp;(@RestController)</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">POST /upload</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:260px;">
+                <b style="font-size:10px;color:#333;">professor/</b>
+                <span style="background:#fff9c4;border:1px solid #f9a825;padding:2px 7px;border-radius:3px;">ProfessorController</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /profiles/profilseite_professor</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /registrierung/registrierung_professor</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /professoren</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">POST /professor/addFachgebiet&nbsp;|&nbsp;removeFachgebiet</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">POST /professor/addSchwerpunkt&nbsp;|&nbsp;removeSchwerpunkt</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">POST /professor/addTopic&nbsp;|&nbsp;removeTopic</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">POST /professor/addLink&nbsp;|&nbsp;removeLink</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">POST /professor/uploadCv</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:220px;">
+                <b style="font-size:10px;color:#333;">administrator/</b>
+                <span style="background:#fce4ec;border:1px solid #e91e63;padding:2px 7px;border-radius:3px;">AdminController</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /profiles/profilseite_admin</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">GET /registrierung/registrierung_administrator</span>
+                <span style="background:#fce4ec;border:1px solid #e91e63;padding:2px 7px;border-radius:3px;margin-top:3px;">AdminTaskController</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">POST /administrator/giveProfessorRole</span>
+                <b style="font-size:10px;color:#333;margin-top:6px;">dto/</b>
+                <span style="background:#f3e5f5;border:1px solid #9c27b0;padding:2px 7px;border-radius:3px;">StudentRegistrationDto</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">firstname, lastname, unikennung, interessen</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;"><div style="min-width:180px;background:#ddd;"></div><div style="flex:1;text-align:center;color:#555;padding:1px 0;font-size:15px;background:#f9f9f9;">↕&nbsp;alle Requests gefiltert durch SecurityFilterChain</div></div>
+
+          <!-- ── ROW 4: SECURITY ── -->
+          <div style="display:flex;align-items:stretch;">
+            <div style="background:#880e4f;color:#fff;font-weight:bold;padding:8px 12px;min-width:180px;display:flex;flex-direction:column;justify-content:center;">🔒&nbsp;SECURITY<br><span style="font-weight:normal;font-size:10px;">config/ + authentification/security/</span></div>
+            <div style="background:#fce4ec;border-top:2px solid #ad1457;padding:8px 12px;flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:340px;">
+                <span style="background:#f8bbd0;border:1px solid #ad1457;padding:2px 7px;border-radius:3px;font-weight:bold;">SecurityConfig&nbsp;extends&nbsp;SecurityConfigManager</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">@Configuration @EnableWebSecurity non-sealed</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">SecurityFilterChain: permitAll → /, /registrierung/**, /professoren, /dokumentation/**</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">authenticated: alles übrige</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">oauth2Login.defaultSuccessUrl("/post_login")</span>
+                <span style="background:#f8bbd0;border:1px solid #ad1457;padding:2px 7px;border-radius:3px;margin-top:4px;">SecurityConfigManager</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">Basisklasse mit gemeinsamer Konfigurationslogik</span>
+                <span style="background:#f8bbd0;border:1px solid #ad1457;padding:2px 7px;border-radius:3px;margin-top:4px;">SecurityConfigManagerTestAccess</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">Test-Unterklasse für Zugriff auf geschützte Config-Methoden</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:340px;">
+                <span style="background:#f8bbd0;border:1px solid #ad1457;padding:2px 7px;border-radius:3px;font-weight:bold;">AppUserService&nbsp;(OAuth2UserService)</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">loadUser(OAuth2UserRequest) → OAuth2User</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">1. Admin?&nbsp;&nbsp;&nbsp;→ AdministratorApplicationService.findByLogin() + findById()</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">2. Prof.?&nbsp;&nbsp;&nbsp;→ ProfessorApplicationService.loadProfessor(id)</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">3. Student? → StudentApplicationService.loadStudent(id)</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">4. Neu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ROLE_STUDENT (kein DB-Eintrag angelegt)</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">setzt GrantedAuthority (ROLE_ADMIN / ROLE_PROFESSOR / ROLE_STUDENT / ROLE_UNKNOWN)</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;"><div style="min-width:180px;background:#ddd;"></div><div style="flex:1;text-align:center;color:#555;padding:1px 0;font-size:15px;background:#f9f9f9;">↕&nbsp;orchestriert Anwendungslogik</div></div>
+
+          <!-- ── ROW 5: APPLICATION SERVICES ── -->
+          <div style="display:flex;align-items:stretch;">
+            <div style="background:#4a148c;color:#fff;font-weight:bold;padding:8px 12px;min-width:180px;display:flex;flex-direction:column;justify-content:center;">⚙️&nbsp;APPLICATION<br>SERVICES<br><span style="font-weight:normal;font-size:10px;">application/service/</span></div>
+            <div style="background:#f3e5f5;border-top:2px solid #7b1fa2;padding:8px 12px;flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:230px;">
+                <span style="background:#e1bee7;border:1px solid #7b1fa2;padding:2px 7px;border-radius:3px;font-weight:bold;">StudentApplicationService</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">loadStudent(id): Optional&lt;Student&gt;</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">createStudent(fn, ln): Student</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">createStudentFromRegistration(fn,ln,uk,interests): Student</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:280px;">
+                <span style="background:#e1bee7;border:1px solid #7b1fa2;padding:2px 7px;border-radius:3px;font-weight:bold;">ProfessorApplicationService</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">loadProfessor(id) / findAllProfessors()</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">assignProfessorRole(githubId): Professor</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">addSubjectTag / removeSubjectTag</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">addTopic / removeTopic</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">addProfileLink / removeProfileLink</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">addProfileFile(id,title,desc,file,uploader,type)</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">findMatchingProfessors(interests,courses)</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">→ uses StudentApplicationService internally (assignRole)</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:250px;">
+                <span style="background:#e1bee7;border:1px solid #7b1fa2;padding:2px 7px;border-radius:3px;font-weight:bold;">AdministratorApplicationService</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">findByLogin(login): Optional&lt;AdministratorView&gt;</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">findById(id): Optional&lt;AdministratorView&gt;</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">findAll() / isEmpty()</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">existiertMitLogin(login) / existiertMitId(id)</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:230px;">
+                <span style="background:#e1bee7;border:1px solid #7b1fa2;padding:2px 7px;border-radius:3px;font-weight:bold;">UserRolesApplicationService</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">[static] checkIfAdminIfFirstLogin(authorities)</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">[static] finalCheckIfUnknown(authorities)</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">(called from LoginController for admin+unknown)</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;"><div style="min-width:180px;background:#ddd;"></div><div style="flex:1;text-align:center;color:#555;padding:1px 0;font-size:15px;background:#f9f9f9;">↕&nbsp;erzeugt / verarbeitet Domain-Objekte</div></div>
+
+          <!-- ── ROW 6: DOMAIN MODEL ── -->
+          <div style="display:flex;align-items:stretch;">
+            <div style="background:#004d40;color:#fff;font-weight:bold;padding:8px 12px;min-width:180px;display:flex;flex-direction:column;justify-content:center;">🧅&nbsp;DOMAIN MODEL<br><span style="font-weight:normal;font-size:10px;">domain/model/&nbsp;(kein Spring!)</span></div>
+            <div style="background:#e0f2f1;border-top:2px solid #00897b;padding:8px 12px;flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:220px;">
+                <b style="font-size:10px;color:#333;">student/&nbsp;— Aggregate Root: Student</b>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;font-weight:bold;">Student&nbsp;[@AggregateRoot]</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">createStudent / createFromRegistration / reconstructFromPersistence</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">getId / getVorname / getNachname / getInterestValues / getCompletedCourseNames</span>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;">Name&nbsp;[record]</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">firstName, lastName</span>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;">Tag&nbsp;[record]</span>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;">Interests</span>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;">CompletedCourse&nbsp;[record]</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:260px;">
+                <b style="font-size:10px;color:#333;">professor/&nbsp;— Aggregate Root: Professor</b>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;font-weight:bold;">Professor&nbsp;[@AggregateRoot] impl. ProfessorView</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">createNewProfessor / createProfessorWithDetails / reconstructFromPersistence</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">with{Added,Removed}{SubjectTag,Topic,ProfileLink,ProfileFile}</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">findMatchingTopics / getEmailAddress / getSubjectTagValues / getTopicTitles</span>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;">ProfessorView&nbsp;[interface]</span>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;">AlleProfessoren</span>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;">Email&nbsp;[record,&nbsp;validates&nbsp;format]</span>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;">SubjectTag&nbsp;[record]</span>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;">Topic,&nbsp;WebLink,&nbsp;InformationFile</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:200px;">
+                <b style="font-size:10px;color:#333;">administrator/</b>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;font-weight:bold;">Administrator</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">id, login, name, email</span>
+                <span style="background:#b2dfdb;border:1px solid #00897b;padding:2px 7px;border-radius:3px;">AdministratorView&nbsp;[interface]</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">getId / getLogin / getName / getEmail</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;"><div style="min-width:180px;background:#ddd;"></div><div style="flex:1;text-align:center;color:#555;padding:1px 0;font-size:15px;background:#f9f9f9;">↕&nbsp;via Port-Interfaces (Dependency Inversion — Onion-Prinzip)</div></div>
+
+          <!-- ── ROW 7: APPLICATION PORTS/OUT ── -->
+          <div style="display:flex;align-items:stretch;">
+            <div style="background:#1565c0;color:#fff;font-weight:bold;padding:8px 12px;min-width:180px;display:flex;flex-direction:column;justify-content:center;">🔌&nbsp;PORTS/OUT<br><span style="font-weight:normal;font-size:10px;">application/ports/out/</span></div>
+            <div style="background:#e3f2fd;border-top:2px solid #1976d2;padding:8px 12px;flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <span style="background:#bbdefb;border:1px solid #1976d2;padding:2px 7px;border-radius:3px;font-style:italic;">«interface» StudentRepository</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">findById / save / existsById</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <span style="background:#bbdefb;border:1px solid #1976d2;padding:2px 7px;border-radius:3px;font-style:italic;">«interface» ProfessorRepository</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">findById / findAll / save / insert / existsById / deleteById</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <span style="background:#bbdefb;border:1px solid #1976d2;padding:2px 7px;border-radius:3px;font-style:italic;">«interface» AdministratorRepository</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">findByLogin / findById / findAll / isEmpty</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <span style="background:#bbdefb;border:1px solid #1976d2;padding:2px 7px;border-radius:3px;font-style:italic;">«interface» FileStoragePort</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">storeFile(MultipartFile)</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">storeFile(MultipartFile, targetFileName)</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;"><div style="min-width:180px;background:#ddd;"></div><div style="flex:1;text-align:center;color:#555;padding:1px 0;font-size:15px;background:#f9f9f9;">↕&nbsp;implementiert durch</div></div>
+
+          <!-- ── ROW 8: ADAPTER/OUT ── -->
+          <div style="display:flex;align-items:stretch;">
+            <div style="background:#37474f;color:#fff;font-weight:bold;padding:8px 12px;min-width:180px;display:flex;flex-direction:column;justify-content:center;">🗄️&nbsp;ADAPTER/OUT<br><span style="font-weight:normal;font-size:10px;">adapter/out/</span></div>
+            <div style="background:#eceff1;border-top:2px solid #546e7a;padding:8px 12px;flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:240px;">
+                <b style="font-size:10px;color:#333;">persistence/student/</b>
+                <span style="background:#cfd8dc;border:1px solid #546e7a;padding:2px 7px;border-radius:3px;">StudentRepositoryAdapter&nbsp;impl.&nbsp;StudentRepository</span>
+                <span style="background:#cfd8dc;border:1px solid #546e7a;padding:2px 7px;border-radius:3px;">StudentJdbcRepository&nbsp;extends&nbsp;CrudRepository</span>
+                <span style="background:#cfd8dc;border:1px solid #546e7a;padding:2px 7px;border-radius:3px;">StudentMapper&nbsp;(Entity&nbsp;↔&nbsp;Domain)</span>
+                <span style="background:#cfd8dc;border:1px solid #546e7a;padding:2px 7px;border-radius:3px;">StudentEntity&nbsp;(@Table&nbsp;"student")</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">id, firstName, lastName, interests[], completedCourses[]</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:280px;">
+                <b style="font-size:10px;color:#333;">persistence/professor/</b>
+                <span style="background:#cfd8dc;border:1px solid #546e7a;padding:2px 7px;border-radius:3px;">ProfessorRepositoryAdapter&nbsp;impl.&nbsp;ProfessorRepository</span>
+                <span style="background:#cfd8dc;border:1px solid #546e7a;padding:2px 7px;border-radius:3px;">ProfessorJdbcRepository&nbsp;extends&nbsp;CrudRepository</span>
+                <span style="background:#cfd8dc;border:1px solid #546e7a;padding:2px 7px;border-radius:3px;">ProfessorMapper&nbsp;(Entity&nbsp;↔&nbsp;Domain)</span>
+                <span style="background:#cfd8dc;border:1px solid #546e7a;padding:2px 7px;border-radius:3px;">ProfessorEntity&nbsp;(@Table&nbsp;"professor")</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">+ PersistenceInformationFile, PersistenceWebLink, PersistenceTopic</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">uses JdbcAggregateTemplate for insert()</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:240px;">
+                <b style="font-size:10px;color:#333;">persistence/administrator/</b>
+                <span style="background:#cfd8dc;border:1px solid #546e7a;padding:2px 7px;border-radius:3px;">AdministratorRepositoryAdapter&nbsp;impl.&nbsp;AdministratorRepository</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">liest administrator_config.properties</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">(kein Spring Data JDBC / kein DB-Zugriff)</span>
+                <b style="font-size:10px;color:#333;margin-top:6px;">filestorage/</b>
+                <span style="background:#cfd8dc;border:1px solid #546e7a;padding:2px 7px;border-radius:3px;">FileStorageAdapter&nbsp;impl.&nbsp;FileStoragePort</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">@ConfigurationProperties(prefix="file.upload")</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">speichert in /app/uploads/ (konfigurierbar)</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;"><div style="min-width:180px;background:#ddd;"></div><div style="flex:1;text-align:center;color:#555;padding:1px 0;font-size:15px;background:#f9f9f9;">↕&nbsp;Spring Data JDBC / Dateisystem</div></div>
+
+          <!-- ── ROW 9: EXTERNAL OUT ── -->
+          <div style="display:flex;align-items:stretch;">
+            <div style="background:#212121;color:#fff;font-weight:bold;padding:8px 12px;min-width:180px;display:flex;flex-direction:column;justify-content:center;border-radius:0 0 0 6px;">💾&nbsp;EXTERN&nbsp;OUT<br><span style="font-weight:normal;font-size:10px;">DB · Filesystem · Config</span></div>
+            <div style="background:#f5f5f5;border-top:2px solid #616161;padding:8px 12px;flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;border-radius:0 0 6px 0;">
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:235px;">
+                <span style="background:#e0e0e0;border:1px solid #757575;padding:2px 7px;border-radius:3px;font-weight:bold;">PostgreSQL:&nbsp;student</span>
+                <span style="font-size:10px;color:#555;padding-left:4px;">id&nbsp;BIGINT&nbsp;PK&nbsp;(GitHub-User-ID),&nbsp;first_name,&nbsp;last_name</span>
+                <span style="font-size:10px;color:#555;padding-left:4px;">interests_array&nbsp;TEXT[],&nbsp;completed_courses_array&nbsp;TEXT[]</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:300px;">
+                <span style="background:#e0e0e0;border:1px solid #757575;padding:2px 7px;border-radius:3px;font-weight:bold;">PostgreSQL:&nbsp;professor&nbsp;+&nbsp;5&nbsp;child&nbsp;tables</span>
+                <span style="font-size:10px;color:#555;padding-left:4px;">id&nbsp;BIGINT&nbsp;PK,&nbsp;first_name,&nbsp;name,&nbsp;email_address&nbsp;(nullable)</span>
+                <span style="font-size:10px;color:#555;padding-left:4px;">subject_tags_array&nbsp;TEXT[]</span>
+                <span style="font-size:10px;color:#555;padding-left:4px;">→&nbsp;professor_profile_files&nbsp;(FK,&nbsp;CASCADE)</span>
+                <span style="font-size:10px;color:#555;padding-left:4px;">→&nbsp;professor_profile_links&nbsp;(FK,&nbsp;CASCADE)</span>
+                <span style="font-size:10px;color:#555;padding-left:4px;">→&nbsp;professor_topics&nbsp;(FK,&nbsp;CASCADE)</span>
+                <span style="font-size:10px;color:#555;padding-left:12px;">→&nbsp;professor_topics_files&nbsp;(FK,&nbsp;CASCADE)</span>
+                <span style="font-size:10px;color:#555;padding-left:12px;">→&nbsp;professor_topics_links&nbsp;(FK,&nbsp;CASCADE)</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:200px;">
+                <span style="background:#e0e0e0;border:1px solid #757575;padding:2px 7px;border-radius:3px;font-weight:bold;">administrator_config.properties</span>
+                <span style="font-size:10px;color:#555;padding-left:4px;">administrator.admins.{n}.id</span>
+                <span style="font-size:10px;color:#555;padding-left:4px;">administrator.admins.{n}.login</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">(kein Datenbank-Eintrag)</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:175px;">
+                <span style="background:#e0e0e0;border:1px solid #757575;padding:2px 7px;border-radius:3px;font-weight:bold;">Dateisystem</span>
+                <span style="font-size:10px;color:#555;padding-left:4px;">/app/uploads/&nbsp;(Docker-Volume)</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">konfigurierbar:&nbsp;file.upload.directory</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end main diagram -->
+
+        <!-- ─── CROSS-CUTTING CONCERNS ─── -->
+        <h4 style="margin-top:24px;color:#444;">Querschnittliche Komponenten (Cross-Cutting Concerns)</h4>
+        <div style="overflow-x:auto; margin:8px 0; font-family:monospace; font-size:12px;">
+          <div style="display:flex;align-items:stretch;">
+            <div style="background:#e65100;color:#fff;font-weight:bold;padding:8px 12px;min-width:180px;display:flex;flex-direction:column;justify-content:center;border-radius:6px 0 0 6px;">🔧&nbsp;CONFIG&nbsp;&amp;&nbsp;BOOT<br><span style="font-weight:normal;font-size:10px;">config/ + boot/</span></div>
+            <div style="background:#fff3e0;border:1px solid #ff9800;padding:8px 12px;flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:210px;">
+                <b style="font-size:10px;">config/</b>
+                <span style="background:#ffe0b2;border:1px solid #f57c00;padding:2px 7px;border-radius:3px;">DataConfig</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">@Configuration, DataSource-Setup</span>
+                <span style="background:#ffe0b2;border:1px solid #f57c00;padding:2px 7px;border-radius:3px;">JdbcConfiguration</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">NamingStrategy: snake_case lowercase für Tabellen/Spalten</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:230px;">
+                <b style="font-size:10px;">boot/</b>
+                <span style="background:#ffe0b2;border:1px solid #f57c00;padding:2px 7px;border-radius:3px;">GameOfAdvistorsApplication</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">@SpringBootApplication, main()</span>
+                <span style="background:#ffe0b2;border:1px solid #f57c00;padding:2px 7px;border-radius:3px;">ServletInitializer</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">SpringBootServletInitializer für WAR-Deployment</span>
+                <span style="background:#ffe0b2;border:1px solid #f57c00;padding:2px 7px;border-radius:3px;">SpringBootApplicationDictionary</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">@interface — Annotation-Alias für @SpringBootApplication</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;margin-top:6px;align-items:stretch;">
+            <div style="background:#558b2f;color:#fff;font-weight:bold;padding:8px 12px;min-width:180px;display:flex;flex-direction:column;justify-content:center;border-radius:6px 0 0 6px;">🛠️&nbsp;SHARED&nbsp;&amp;&nbsp;ARCH<br><span style="font-weight:normal;font-size:10px;">shared/ + shared_resources/ + architecture/</span></div>
+            <div style="background:#f1f8e9;border:1px solid #7cb342;padding:8px 12px;flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:230px;">
+                <b style="font-size:10px;">shared/mainintenance/</b>
+                <span style="background:#dcedc8;border:1px solid #7cb342;padding:2px 7px;border-radius:3px;">LoggingAspect&nbsp;(@Aspect&nbsp;@Component)</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">AOP: loggt alle Controller-Aufrufe (Around-Advice)</span>
+                <b style="font-size:10px;margin-top:6px;">architecture/</b>
+                <span style="background:#dcedc8;border:1px solid #7cb342;padding:2px 7px;border-radius:3px;">StructurizrWorkspace</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">C4-Modell-Definition (System Context + Container)</span>
+                <span style="background:#dcedc8;border:1px solid #7cb342;padding:2px 7px;border-radius:3px;">StructurizrExporter</span>
+                <span style="font-size:10px;color:#666;padding-left:4px;">PlantUML-Export der C4-Diagramme</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:230px;">
+                <b style="font-size:10px;">shared_resources/annotations/</b>
+                <span style="background:#dcedc8;border:1px solid #7cb342;padding:2px 7px;border-radius:3px;">LazyBean, LazyResource, Legacy, SemiDocumented, ToBeClarified, UnmappedController</span>
+                <b style="font-size:10px;margin-top:3px;">shared_resources/annotations/arch_unit_annotations/</b>
+                <span style="background:#dcedc8;border:1px solid #7cb342;padding:2px 7px;border-radius:3px;">AggregateRoot, AggregateMember, AggregateMemberObjectInterface</span>
+                <b style="font-size:10px;margin-top:3px;">shared_resources/annotation_processors/</b>
+                <span style="background:#dcedc8;border:1px solid #7cb342;padding:2px 7px;border-radius:3px;">OnlyInterfaceProcessor&nbsp;(Compile-Zeit-Validator)</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:230px;">
+                <b style="font-size:10px;">general_annotations_production/</b>
+                <span style="background:#dcedc8;border:1px solid #7cb342;padding:2px 7px;border-radius:3px;">External, ForIDE, InactiveBean, MayBeNull, ProductiveExample</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── LEGACY / DEPRECATED ─── -->
+        <h4 style="margin-top:24px;color:#888;">⚠️ Legacy- und Deprecated-Komponenten (separat)</h4>
+        <div style="overflow-x:auto; margin:8px 0; font-family:monospace; font-size:12px;">
+          <div style="display:flex;align-items:stretch;">
+            <div style="background:#757575;color:#fff;font-weight:bold;padding:8px 12px;min-width:180px;display:flex;flex-direction:column;justify-content:center;border-radius:6px 0 0 6px;">🗂️&nbsp;LEGACY&nbsp;/&nbsp;DEPRECATED<br><span style="font-weight:normal;font-size:10px;">nicht aktiv im Hauptfluss</span></div>
+            <div style="background:#fafafa;border:1px solid #bdbdbd;padding:8px 12px;flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;border-radius:0 6px 6px 0;">
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:260px;">
+                <b style="font-size:10px;color:#555;">adapter/in/web/login/&nbsp;[@Legacy]</b>
+                <span style="background:#e0e0e0;border:1px dashed #9e9e9e;padding:2px 7px;border-radius:3px;color:#757575;text-decoration:line-through;">LoginManagerController</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">@Legacy(forRemoval=false) — GET /login_failed, /login_successed</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">+ inaktive InMemoryUserDetailsService-Methoden (@InactiveBean)</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:260px;">
+                <b style="font-size:10px;color:#555;">boot/&nbsp;[@Legacy]</b>
+                <span style="background:#e0e0e0;border:1px dashed #9e9e9e;padding:2px 7px;border-radius:3px;color:#757575;text-decoration:line-through;">FlowGenerator</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">@Legacy — analysiert Controller-Mappings zur Laufzeit</span>
+                <b style="font-size:10px;color:#555;margin-top:4px;">authentification/register/</b>
+                <span style="background:#e0e0e0;border:1px dashed #9e9e9e;padding:2px 7px;border-radius:3px;color:#757575;text-decoration:line-through;">PreaggregateStudent</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">Alter Registrierungsansatz vor Onion-Refactoring</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:260px;">
+                <b style="font-size:10px;color:#555;">authentification/logger/</b>
+                <span style="background:#e0e0e0;border:1px dashed #9e9e9e;padding:2px 7px;border-radius:3px;color:#757575;text-decoration:line-through;">LoginHistoryLogger.checkIfFirstLogin()</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">IGNORE_FIRST_LOGIN=true macht First-Login-Prüfung inaktiv</span>
+                <b style="font-size:10px;color:#555;margin-top:4px;">application/service/&nbsp;[bypassed]</b>
+                <span style="background:#e0e0e0;border:1px dashed #9e9e9e;padding:2px 7px;border-radius:3px;color:#757575;text-decoration:line-through;">UserRolesApplicationService.checkIfStudentIfFirstLogin()</span>
+                <span style="background:#e0e0e0;border:1px dashed #9e9e9e;padding:2px 7px;border-radius:3px;color:#757575;text-decoration:line-through;">UserRolesApplicationService.checkIfProfessorIfFirstLogin()</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">nicht mehr von LoginController aufgerufen</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:260px;">
+                <b style="font-size:10px;color:#555;">authentification/security/&nbsp;[@Deprecated]</b>
+                <span style="background:#e0e0e0;border:1px dashed #9e9e9e;padding:2px 7px;border-radius:3px;color:#757575;text-decoration:line-through;">AppUserService.autoCreateStudentForUnknownUser()</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">@Deprecated(forRemoval=true) — Auto-Erstellung ersetzt durch Registrierungsseite</span>
+                <b style="font-size:10px;color:#555;margin-top:4px;">db_persistence/&nbsp;[@Deprecated]</b>
+                <span style="background:#e0e0e0;border:1px dashed #9e9e9e;padding:2px 7px;border-radius:3px;color:#757575;text-decoration:line-through;">db_persistence/DataConfig</span>
+                <span style="background:#e0e0e0;border:1px dashed #9e9e9e;padding:2px 7px;border-radius:3px;color:#757575;text-decoration:line-through;">db_persistence/annotations/DeprecatedConfiguration</span>
+                <span style="font-size:10px;color:#999;padding-left:4px;">Ersetzt durch config/DataConfig + config/JdbcConfiguration</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:11px;color:#888;margin-top:8px;">
+          ↕ im Hauptfluss = Abhängigkeitsrichtung immer nach innen (Onion-Prinzip).
+          Gestrichelte Rahmen = nicht aktiv im produktiven Request-Fluss.
+          Detaillierte Aufrufketten: Textdiagramm unten.
+        </p>
+
+        <p style="font-size:12px;color:#777;margin-top:8px;">
+          ↕ Pfeile = Abhängigkeitsrichtung (immer nach innen — Onion-Prinzip).
+          Detaillierte Aufrufketten siehe Textdiagramm unten.
+        </p>
+
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   KOMPONENTENRELATIONSKARTE — Templates · Controller · Services · Adapters · DB                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+ÖFFENTLICHE SEITEN  (permitAll — kein Login erforderlich)
+──────────────────────────────────────────────────────────────────────────────────────────────────
+  Browser
+    └── GET /                      → index.html  (statisch)
+    └── GET /professoren           → ProfessorController.browseProfessoren()
+                                         ├── ProfessorApplicationService.findAllProfessors()
+                                         │        └── ProfessorRepository (Interface)
+                                         │               └── ProfessorRepositoryAdapter
+                                         │                      └── ProfessorJdbcRepository
+                                         │                             └── DB: professor
+                                         └── templates: professoren/alle_professoren.html
+    └── GET /dokumentation/**      → statische HTML-Dokumente  (arc42, cascade-analyse)
+
+──────────────────────────────────────────────────────────────────────────────────────────────────
+AUTHENTIFIZIERUNG  (OAuth2 / GitHub)
+──────────────────────────────────────────────────────────────────────────────────────────────────
+  Browser
+    └── GET /login                 → Weiterleitung zu GitHub OAuth2  (extern)
+         └── OAuth2 Callback       → AppUserService.loadUser()
+                                         ├── AdministratorApplicationService.findByLogin()
+                                         │        └── AdministratorRepositoryAdapter
+                                         │               └── administrator_config.properties  (kein DB)
+                                         ├── ProfessorApplicationService.loadProfessor(id)
+                                         │        └── ProfessorRepository → ProfessorRepositoryAdapter
+                                         │               └── ProfessorJdbcRepository → DB: professor
+                                         └── StudentApplicationService.loadStudent(id)
+                                                  └── StudentRepository → StudentRepositoryAdapter
+                                                         └── StudentJdbcRepository → DB: student
+                                         → Rollenzuweisung: ROLE_ADMIN / ROLE_PROFESSOR / ROLE_STUDENT
+         └── GET /post_login            → LoginController.postLogin()
+                                              ├── ROLE_STUDENT + in DB  → forward: /profiles/profilseite_student
+                                              ├── ROLE_STUDENT + neu    → forward: /registrierung/registrierung_student
+                                              ├── ROLE_PROFESSOR + in DB→ forward: /profiles/profilseite_professor
+                                              ├── ROLE_PROFESSOR + neu  → forward: /registrierung/registrierung_professor
+                                              └── ROLE_ADMIN            → forward: /profiles/profilseite_admin
+
+──────────────────────────────────────────────────────────────────────────────────────────────────
+STUDENT-BEREICH  [ROLE_STUDENT]                            StudentController
+──────────────────────────────────────────────────────────────────────────────────────────────────
+  Browser
+    └── GET  /registrierung/registrierung_student
+               └── StudentController.registrierung_seite_student()
+                        ├── StudentApplicationService.loadStudent(id)  → DB: student  (SELECT)
+                        ├── in DB? → redirect: /profiles/profilseite_student
+                        └── neu?   → templates: registrierung/registrierung_student.html
+
+    └── POST /post_first_login_student
+               └── LoginController.postFirstLoginStudent()
+                        ├── StudentApplicationService.createStudentFromRegistration(fn, ln, uk, interests)
+                        │        └── StudentRepository → StudentRepositoryAdapter
+                        │               └── StudentJdbcRepository → DB: student  (INSERT)
+                        └── redirect: /profiles/profilseite_student
+
+    └── GET  /profiles/profilseite_student
+               └── StudentController.profiles_profilseite_student()
+                        ├── StudentApplicationService.loadStudent(id)  → DB: student  (SELECT)
+                        └── templates: profiles/profilseite_student.html
+
+    └── GET  /matching
+               └── StudentController.matching()
+                        ├── StudentApplicationService.loadStudent(id)        → DB: student
+                        ├── ProfessorApplicationService.findMatchingProfessors(interests, courses)
+                        │        └── ProfessorRepository → ProfessorRepositoryAdapter
+                        │               └── ProfessorJdbcRepository → DB: professor, professor_topics
+                        └── templates: student/matching.html
+
+──────────────────────────────────────────────────────────────────────────────────────────────────
+PROFESSOR-BEREICH  [ROLE_PROFESSOR]                        ProfessorController
+──────────────────────────────────────────────────────────────────────────────────────────────────
+  Browser
+    └── GET  /registrierung/registrierung_professor
+               └── ProfessorController.registrierung_seite_professor()
+                        ├── ProfessorApplicationService.loadProfessor(id)  → DB: professor  (SELECT)
+                        ├── in DB? → redirect: /profiles/profilseite_professor
+                        └── neu?   → templates: registrierung/registrierung_professor.html
+
+    └── POST /post_first_login_professor
+               └── LoginController.postFirstLoginProfessor()
+                        └── redirect: /profiles/profilseite_professor
+
+    └── GET  /profiles/profilseite_professor
+               └── ProfessorController.profiles_profilseite_professor()
+                        ├── ProfessorApplicationService.loadProfessor(id)  → DB: professor  (SELECT)
+                        └── templates: profiles/profilseite_professor.html
+
+    └── POST /professor/addFachgebiet  |  /professor/removeFachgebiet
+               └── ProfessorController.addFachgebiet() / removeFachgebiet()
+                        └── ProfessorApplicationService.addSubjectTag() / removeSubjectTag()
+                                 └── ProfessorRepositoryAdapter → DB: professor  (UPDATE subject_tags_array)
+
+    └── POST /professor/addSchwerpunkt  |  /professor/removeSchwerpunkt
+               └── ProfessorController.addSchwerpunkt() / removeSchwerpunkt()
+                        └── ProfessorApplicationService.addSubjectTag() / removeSubjectTag()
+                                 └── ProfessorRepositoryAdapter → DB: professor  (UPDATE subject_tags_array)
+
+    └── POST /professor/addTopic  |  /professor/removeTopic
+               └── ProfessorController.addTopic() / removeTopic()
+                        └── ProfessorApplicationService.addTopic() / removeTopic()
+                                 └── ProfessorRepositoryAdapter → DB: professor_topics  (INSERT/DELETE)
+
+    └── POST /professor/addLink  |  /professor/removeLink
+               └── ProfessorController.addLink() / removeLink()
+                        └── ProfessorApplicationService.addProfileLink() / removeProfileLink()
+                                 └── ProfessorRepositoryAdapter → DB: professor_profile_links  (INSERT/DELETE)
+
+    └── POST /professor/uploadCv
+               └── ProfessorController.uploadCv()
+                        ├── FileStoragePort.storeFile(file, storedName)
+                        │        └── FileStorageAdapter → Dateisystem: /app/uploads/
+                        └── ProfessorApplicationService.addProfileFile(id, title, desc, name, uploader, type)
+                                 └── ProfessorRepositoryAdapter → DB: professor_profile_files  (INSERT)
+
+    └── POST /upload
+               └── UploadedFilesController.annehmen()
+                        └── FileStoragePort.storeFile(multipartFile)
+                                 └── FileStorageAdapter → Dateisystem: /app/uploads/
+
+──────────────────────────────────────────────────────────────────────────────────────────────────
+ADMINISTRATOR-BEREICH  [ROLE_ADMIN]         AdminController · AdminTaskController
+──────────────────────────────────────────────────────────────────────────────────────────────────
+  Browser
+    └── GET  /registrierung/registrierung_administrator
+               └── AdminController.registrierung_administrator()
+                        └── templates: registrierung/registrierung_administrator.html
+
+    └── GET  /profiles/profilseite_admin
+               └── AdminController.profiles_profilseite_admin()
+                        ├── AdministratorApplicationService.findByLogin(login)
+                        │        └── AdministratorRepositoryAdapter → administrator_config.properties
+                        └── templates: profiles/profilseite_admin.html
+
+    └── POST /administrator/giveProfessorRole
+               └── AdminTaskController.giveProfessorRole(betreuerID)
+                        └── ProfessorApplicationService.assignProfessorRole(githubId)
+                                 ├── StudentApplicationService.loadStudent(id) → DB: student  (SELECT)
+                                 └── ProfessorRepositoryAdapter.insert(professor)
+                                          └── JdbcAggregateTemplate → DB: professor  (INSERT)
+                                 └── redirect: /profiles/profilseite_admin
+
+──────────────────────────────────────────────────────────────────────────────────────────────────
+DATENBANKSCHEMA  (PostgreSQL — Flyway V1)
+──────────────────────────────────────────────────────────────────────────────────────────────────
+  student
+  ├── id                         BIGINT  PK  (GitHub-User-ID)
+  ├── first_name                 VARCHAR(100)  NOT NULL
+  ├── last_name                  VARCHAR(100)  NOT NULL
+  ├── interests_array            TEXT[]  DEFAULT '{}'
+  └── completed_courses_array    TEXT[]  DEFAULT '{}'
+
+  professor
+  ├── id                         BIGINT  PK  (GitHub-User-ID)
+  ├── first_name                 VARCHAR(100)  NOT NULL
+  ├── name                       VARCHAR(100)  NOT NULL
+  ├── email_address              VARCHAR(255)  nullable
+  ├── subject_tags_array         TEXT[]  DEFAULT '{}'
+  ├── professor_profile_files    (child, FK → professor.id  ON DELETE CASCADE)
+  │   └── professor, title, description, file_name, uploader, upload_date, file_type
+  ├── professor_profile_links    (child, FK → professor.id  ON DELETE CASCADE)
+  │   └── professor, url, display_text
+  └── professor_topics           (child, FK → professor.id  ON DELETE CASCADE)
+      ├── id, professor, title, description
+      ├── required_courses_array[], subject_tags_array[]
+      ├── professor_topics_files  (child, FK → professor_topics.id  ON DELETE CASCADE)
+      │   └── professor_topic, title, description, file_name, uploader, upload_date, file_type
+      └── professor_topics_links  (child, FK → professor_topics.id  ON DELETE CASCADE)
+          └── professor_topic, url, display_text
+
+──────────────────────────────────────────────────────────────────────────────────────────────────
+TEMPLATE ↔ ENDPOINT REFERENZTABELLE
+──────────────────────────────────────────────────────────────────────────────────────────────────
+  Template                                   Endpoint                              Controller
+  ─────────────────────────────────────────────────────────────────────────────────────────────
+  index.html                                 GET /                                 (statisch)
+  professoren/alle_professoren.html          GET /professoren                      ProfessorController
+  registrierung/registrierung_student.html   GET /registrierung/..._student        StudentController
+  registrierung/registrierung_professor.html GET /registrierung/..._professor      ProfessorController
+  registrierung/registrierung_admin.html     GET /registrierung/..._administrator  AdminController
+  profiles/profilseite_student.html          GET /profiles/profilseite_student     StudentController
+  profiles/profilseite_professor.html        GET /profiles/profilseite_professor   ProfessorController
+  profiles/profilseite_admin.html            GET /profiles/profilseite_admin       AdminController
+  student/matching.html                      GET /matching                         StudentController
+  error.html                                 Fehlerseite (Spring)                  (auto)
+  thymeleaf_debug.html                       Debug-Template                        (direkt)
+  thymeleaf_optical_templates/               Wiederverwendbare UI-Fragmente        (Fragment)
+    dark_mode_template.html
+    meta_template.html
+        </pre>
+      </div>
+
+
+<div class="sect2">
+  <h3 id="_infrastruktur_details">8.1. Infrastrukturübersicht</h3>
+  <ul>
+    <li>Server: Tomcat, Java 25, Ubuntu 22 LTS, Docker-Support</li>
+    <li>DB: Zugriff &uuml;ber die vorgegebene Schnittstelle </li>
+    <li>Netz: Zugriff in Zukunft strikt per HTTPS; Monitoring/Logging nach außen nur lesend</li>
+    <li>Zuk&uuml;nftiges Monitoring: Prometheus</li>
+  </ul>
+</div>
+</div>
+</div>
+
+<!-- ==================================================== -->
+<!-- 9. Querschnittliche Konzepte -->
+<!-- ==================================================== -->
+<div class="sect1">
+  <h2 id="section-concepts">9. Querschnittliche Konzepte</h2>
+  <div class="sectionbody">
+    <div class="sect2">
+      <h3 id="_konzept_sicherheit">9.1. Sicherheit</h3>
+      <ul>
+        <li>HTTPS, TLS/SSL, CSP-Header</li>
+        <li>Passwort-Hashes mit bcrypt</li>
+        <li>Validierung/Encoding bei allen Formularen (Server und Client)</li>
+        <li>Sessionverwaltung serverseitig</li>
+        <li>(Allgemein wird der Zustand unsererseits m&ouml;glichst auf der Serverseite gehalten.) </li>
+      </ul>
+    </div>
+    <div class="sect2">
+      <h3 id="_konzept_responsive">9.2. Responsives Design & Accessibility</h3>
+      <ul>
+        <li>Mobile-first per SCSS, Breakpoints für alle Generationsgrößen</li>
+        <li>Screenreader-Optimierung (Tab-Reihenfolge, hohe Kontraste)</li>
+        <li>Test mit Lighthouse und Accessibility Tools</li>
+      </ul>
+    </div>
+    <div class="sect2">
+      <h3 id="_konzept_test">9.3. Teststrategie inkl. Tools</h3>
+      <ul>
+        <li>Unit-Tests (JUnit für Java)</li>
+        <li>Arch-Unit sowie Integrationstests</li>
+      </ul>
+    </div>
+    <div class="sect2">
+      <h3 id="_konzept_logging_monitoring">9.4. Logging & Monitoring</h3>
+      <ul>
+        <li>In Zukunft ein Monitoring mit bspw. Prometheus </li>
+        <li>Alerting bei Fehlern ab Severity high & regelmäßiges Health-Reporting</li>
+      </ul>
+    </div>
+    <div class="sect2">
+      <h3 id="_konzept_dokumentation">9.5. Dokumentation & Pflege</h3>
+      <ul>
+        <li><span class="dfn">arc42</span>-Template für Architektur, <span class="dfn">README</span> für Entwickler & User</li>
+        <li>API-Doku per arc42-Template</li>
+        <li>Release-Notes, Changelog, Verknüpfung zu Issue Tracker (<a class="issue-link" href="https://github.com/hhu-propra2-ws25/thesis-javax/issues">GitHub Issues</a>)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================================================== -->
+<!-- 10. Qualitätsanforderungen -->
+<!-- ==================================================== -->
+<div class="sect1">
+  <h2 id="section-quality-scenarios">10. Qualitätsanforderungen</h2>
+  <div class="sectionbody">
+    <div class="sect2">
+      <h3 id="_quality_matrix">10.1. Übersicht & Messbarkeit</h3>
+      <table class="stakeholder-matrix">
+        <thead>
+        <tr>
+          <th>Qualitätsziel</th>
+          <th>Messbare Kriterien</th>
+          <th>Test-/Validierungsmethode</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>Performanceuntersuchung</td>
+          <td>Konkreter: In Zukunft ein Lasttest beispielsweise mit JMeter</td>
+        </tr>
+        <tr>
+          <td>Sicherheit</td>
+          <td>Schutz von XSS/CSRF/SQL-Injection</td>
+        </tr>
+        <tr>
+          <td>Wartbarkeit (langfristige Ziele)</td>
+          <td>Code Coverage >85%, Dokumentationsquote 100%</td>
+        </tr>
+        <tr>
+          <td>Barrierefreiheit (langfristige Ziele)</td>
+          <td>Screenreader-Test besteht, Accessibility-Score >90%</td>
+          <td>Lighthouse, manuelles Testing</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- 12. Glossar & Quellen -->
+  <!-- ==================================================== -->
+  <div class="sect1">
+    <h2 id="section-glossary">12. Glossar & Quellen</h2>
+    <div class="sectionbody">
+      <table class="tableblock frame-all grid-all stretch">
+        <thead>
+        <tr>
+          <th class="glossary-term">Begriff</th>
+          <th class="glossary-def">Definition</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><dfn>arc42</dfn></td>
+          <td>Strukturiertes Template zur Architektur-Dokumentation von Software und Systemen.
+            <br><a href="https://arc42.org">https://arc42.org</a></td>
+        </tr>
+        <tr>
+          <td><dfn>SCSS</dfn></td>
+          <td>Präprozessor für CSS mit Variablen, Verschachtelungen und Mixins – für maintainable Stylesheets.</td>
+        </tr>
+        <tr>
+          <td><dfn>Java</dfn></td>
+          <td>Objektorientierte Programmiersprache für Server-Logik und Enterprise-Backend.</td>
+        </tr>
+        <tr>
+          <td><dfn>In Zukunft: Beispielsweise Prometheus oder vielleicht auch Grafana</dfn></td>
+          <td>Tools für Echtzeit-Monitoring von Applikationen und Infrastruktur.</td>
+        </tr>
+        <tr>
+          <td><dfn>Issue Tracker</dfn></td>
+          <td>GitHub Issues und Pull Requests für strukturierte Verwaltung von Aufgaben und Bugs.</td>
+        </tr>
+        <tr>
+          <td><dfn>Onion Architecture</dfn></td>
+          <td>Architekturmuster mit konzentrischen Schichten, bei dem Abhängigkeiten immer nach innen zeigen. Der Domain-Kern ist frei von Framework-Abhängigkeiten.
+            <br><a href="https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/">Jeffrey Palermo - The Onion Architecture</a></td>
+        </tr>
+        <tr>
+          <td><dfn>Spring Data JDBC</dfn></td>
+          <td>Leichtgewichtige Alternative zu JPA/Hibernate. Kein Lazy Loading, keine Proxies, explizites Mapping. Ideal für Domain-Driven Design mit Aggregates.
+            <br><a href="https://spring.io/projects/spring-data-jdbc">https://spring.io/projects/spring-data-jdbc</a></td>
+        </tr>
+        <tr>
+          <td><dfn>Aggregate Root</dfn></td>
+          <td>Zentrales Objekt eines Aggregats in DDD. Wird immer komplett geladen und gespeichert. Beispiel: Student mit seinen Kursen und Interessen.</td>
+        </tr>
+        <tr>
+          <td><dfn>Port (Architektur)</dfn></td>
+          <td>Interface, das die Grenze zwischen Application Layer und Außenwelt definiert. "Inbound Ports" für eingehende Anfragen, "Outbound Ports" für Datenbankzugriffe.</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <section>
+    <h4>Verwendete Quellen, Frameworks und Drittsysteme</h4>
+    <ul>
+      <li><a href="https://arc42.org" target="_blank" rel="noopener">arc42-Dokumentationstemplate</a> – für die Strukturierung dieser Architekturunterlage</li>
+      <li><a href="https://spring.io" target="_blank" rel="noopener">Spring Boot Framework</a> – nur sofern tatsächlich produktiv verwendet</li>
+      <li><a href="https://developer.mozilla.org/de/" target="_blank" rel="noopener">MDN Web Docs</a> – als Standardreferenz für HTML, CSS, JS</li>
+      <li>Stellenweise Inspiration aus <a href="https://getbootstrap.com/docs/" target="_blank" rel="noopener">Bootstrap</a>- und <a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a>-Beispielen</li>
+      <li>Kleinere Snippets und Beispiele aus öffentlich zugänglichen GitHub-Repositories (Details siehe Commit-Verlauf)</li>
+      <li>(Optional) Eigene Legacy-/Testskripte aus der frühen Entwicklung – <span style="color:#a33">diese finden im produktiven System keine Anwendung mehr.</span></li>
+    </ul>
+
+    <h5>Hinweise zur Persistenz und Modellierung</h5>
+    <ul>
+      <li>Die fachliche Domänenmodellierung wurde <em>unabhängig</em> von einer bestimmten Persistenzlösung (z.B. SQL, ORM) entworfen.</li>
+      <li>Ein Mapping auf die gewählte Persistenztechnologie erfolgte explizit erst nach Abschluss des Domänenmodells ("Persistence-ignorance-Prinzip").</li>
+      <li><strong>Achtung:</strong> Die frühzeitige Kopplung des Modells an eine konkrete Datenbankstruktur wurde vermieden, um technische Schulden zu verhindern.</li>
+      <li>Python- und andere Hilfsskripte wurden im Projektverlauf für Experimente und Tests eingesetzt, aber werden im Produktivsystem nicht verarbeitet.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h4>Externe Quellen &amp; Links</h4>
+    <ul>
+      <li><a href="https://arc42.org" target="_blank" rel="noopener">arc42 Template</a></li>
+      <li><a href="https://spring.io" target="_blank" rel="noopener">Spring Boot Framework</a></li>
+      <li><a href="https://developer.mozilla.org/de/" target="_blank" rel="noopener">MDN Web Docs (HTML, CSS, JS)</a></li>
+    </ul>
+
+    <h5>Weitere verwendete oder inspirierende Codequellen und Materialien:</h5>
+    <ul>
+      <li>
+        Teile aus dem <a href="https://getbootstrap.com/docs/">Bootstrap-Quellcode und Beispielen</a>
+      </li>
+      <li>
+        Verschiedene Beispiele von <a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a> sowie Links aus den Wochenblättern der Lehrveranstaltung
+      </li>
+      <li>
+        <a href="https://github.com/wpilibsuite/allwpilib" target="_blank" rel="noopener">WPILib</a>
+      </li>
+      <li>
+        <a href="https://eslint.org/docs/latest/" target="_blank" rel="noopener">ESLint Dokumentation</a>
+      </li>
+      <li>
+        <a href="https://stylelint.io/user-guide/" target="_blank" rel="noopener">Stylelint Dokumentation</a>
+      </li>
+      <li>
+        <a href="https://site.mockito.org/" target="_blank" rel="noopener">Mockito Dokumentation</a>
+      </li>
+      <li>
+        <a href="/robots_txt" target="_blank" rel="noopener">Offizielle robots.txt von Google</a>
+      </li>
+      <li>
+        Formatierungseinstellungen inspiriert durch das
+        <a href="https://github.com/penpot/penpot" target="_blank" rel="noopener">Penpot-Repository</a>
+      </li>
+      <li>
+        Verschiedene öffentlich zugängliche Repositories auf GitHub (siehe Versionsverlauf im Repository)
+      </li>
+      <li>
+        Wiederverwendung und Inspiration durch eigene Repositories (privat und öffentlich) von Yavuzâlp, darunter Projekte aus dem Master-Seminar „Angewandte Statistik“
+        <br>
+        <small>Hinweis: Commits wurden zeitweise versehentlich mit <code>@</code> annotiert; dies wurde später inspiriert oder übernommen.</small>
+      </li>
+    </ul>
+  </section>
+  <div id="footer">
+    <div id="footer-text">
+      Version 9.0-DE
+      <br> Last updated 2025-12-28 04:59:59 UTC
+    </div>
+  </div>
+</div>
+</div>
+</body>
+</html>

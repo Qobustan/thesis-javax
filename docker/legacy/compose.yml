@@ -1,0 +1,8 @@
+version: "3.1"
+services:
+  application:
+    # Konfiguration der Anwendung
+    environment:
+      # Dieses Tokel-Tupel muss man sich über GitHub -> Settings -> Developer settings -> OAuth 2[...] erzeugen lassen.
+      - "CLIENT_ID=${CLIENT_ID}"
+      - "CLIENT_SECRET=${CLIENT_SECRET}"

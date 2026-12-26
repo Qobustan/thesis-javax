@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Registrierung (Student)</title>
+
+    <meta name="author" content="Yavuzâlp Dal">
+    <meta name="theme-color" content="#712cf9">
+
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/sign-in.css" rel="stylesheet">
+
+    <script src="/bootstrap/js/color-modes.js"></script>
+
+    <link rel="icon" href="/bootstrap/images/bootstrap-logo.svg">
+</head>
+<body class="d-flex align-items-center py-4 bg-body-tertiary">
+<main class="form-signin w-100 m-auto" style="max-width: 999px;">
+    <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+        <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center" id="bd-theme" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Designmodus wechseln">
+            <svg class="bi my-1 theme-icon-active" aria-hidden="true"><use href="#circle-half"/></svg>
+            <span class="visually-hidden" id="bd-theme-text">Designmodus wechseln</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+            <li>
+                <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light">
+                    <img src="/bootstrap/images/sun-fill.svg" alt="Hellmodus" width="16" height="16">
+                    &ensp;
+                    Hell
+                    <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+                </button>
+            </li>
+            <li>
+                <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark">
+                    <img src="/bootstrap/images/moon-stars-fill.svg" alt="Dunkelmodus" width="16" height="16">
+                    &ensp;
+                    Dunkel
+                    <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+                </button>
+            </li>
+            <li>
+                <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto">
+                    <img src="/bootstrap/images/circle-half.svg" alt="Automatische Auswahl (Dunkel oder Hell)" width="16" height="16">
+                    &ensp;
+                    Automatisch
+                    <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+                </button>
+            </li>
+        </ul>
+    </div>
+    <form action="/post_first_login_student" method="post" id="login_form"> å<input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+        <h1 class="h3 mb-3 fw-normal text-center">Registrierung (Student)</h1>
+        <div>
+            <label for="firstname">Vorname:</label>
+            <input type="text" id="firstname" name="firstname" required>
+        </div>
+        <div>
+            <label for="lastname">Nachname:</label>
+            <input type="text" id="lastname" name="lastname" required>
+        </div>
+        <div>
+            <label for="unikennung">Unikennung:</label>
+            <input type="text" id="unikennung" name="unikennung" required>
+        </div>
+        <div>
+            <label for="password">Passwort:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <br>
+        <fieldset>
+            <legend>Bereits bestandene Pflichtmodule </legend>
+            <p>
+                (Sie k&ouml;nnen sich jederzeit anmelden; jedoch beachten Sie bitte, dass sie insgesamt mindestens
+                120 Kreditpunkte ben&ouml;tigen, um die Bachelorarbeit schreiben zu d&uuml;rfen.)
+            </p>
+            <p>
+                (Bitte beachten Sie: Die klassischen Mathematikmodule sind inhaltlich nicht exakt deckungsgleich; die
+                Darstellung hier soll folglich keine Aussage bez&uuml;glich der Inhalte treffen...)
+            </p>
+            <div>
+                <input type="checkbox" id="modul1" name="interessen" value="Modul1">
+                <label for="modul1">Mathematik für Informatiker 1; Lineare Algebra 1</label>
+            </div>
+            <div>
+                <input type="checkbox" id="modul2" name="interessen" value="Modul2">
+                <label for="modul2">Mathematik für Informatiker 2; Analysis 1</label>
+            </div>
+            <div>
+                <input type="checkbox" id="modul3" name="interessen" value="Modul3">
+                <label for="modul3">Mathematik für Informatiker 3; Stochastik / Numerik 1 </label>
+            </div>
+            <div>
+                <input type="checkbox" id="modul4" name="interessen" value="Modul4">
+                <label for="modul4">Programmierung</label>
+            </div>
+            <div>
+                <input type="checkbox" id="modul5" name="interessen" value="Modul5">
+                <label for="modul5">Programmierpraktikum 1</label>
+            </div>
+            <div>
+                <input type="checkbox" id="modul6" name="interessen" value="Modul6">
+                <label for="modul6">Programmierpraktikum 2</label>
+            </div>
+            <div>
+                <input type="checkbox" id="modul7" name="interessen" value="Modul7">
+                <label for="modul7">Rechnerarchitektur</label>
+            </div>
+            <div>
+                <input type="checkbox" id="modul8" name="interessen" value="Modul8">
+                <label for="modul8">Datenbanken: Eine Einf&uuml;hrung</label>
+            </div>
+            <div>
+                <input type="checkbox" id="modul9" name="interessen" value="Modul9">
+                <label for="modul9">Grundlagen der Computernetzwerke</label>
+            </div>
+            <div>
+                <input type="checkbox" id="modul10" name="interessen" value="Modul10">
+                <label for="modul10">Algorithmen und Datenstrukturen</label>
+            </div>
+            <div>
+                <input type="checkbox" id="modul11" name="interessen" value="Modul11">
+                <label for="modul11">Data Science</label>
+            </div>
+            <div>
+                <input type="checkbox" id="modul12" name="interessen" value="Modul12">
+                <label for="modul12">Theoretische Informatik</label>
+            </div>
+        </fieldset>
+        <br>
+        <div>
+            <label for="schwerpunkt">Mein Schwerpunkt liegt auf:</label>
+            <input type="text" id="schwerpunkt" name="schwerpunkt" size="100">
+        </div>
+        <br>
+        <div>
+            <input type="submit" value="Registrieren">
+        </div>
+    </form>
+</main>
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

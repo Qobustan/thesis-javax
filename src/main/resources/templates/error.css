@@ -1,0 +1,19 @@
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.error-container {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  padding: 3rem;
+  margin: 2rem auto;
+  max-width: 800px;
+}
+.error-icon {
+  font-size: 4rem;
+  color: #dc3545;
+}
+.btn-home {
+  margin-top: 2rem;
+}

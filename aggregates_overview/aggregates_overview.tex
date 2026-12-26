@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\geometry{margin=20mm}
+
+\lstset{
+	language=Java,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{blue}\bfseries,
+	commentstyle=\color{gray}\itshape,
+	stringstyle=\color{red},
+	breaklines=true,
+	frame=single,
+	numbers=left,
+	numberstyle=\tiny,
+	captionpos=b
+}
+
+\title{Übersicht über Aggregate und zugehörigen Quellcode}
+\author{Projekt: thesis-javax}
+\date{\today}
+
+\begin{document}
+	\maketitle
+	\tableofcontents
+	\bigskip
+	
+	\section{Einleitung}
+	Dieses Dokument enthält die im Repository ermittelten Aggregate (Domain) und zeigt die zugehörigen Java‑Quelltexte inline. Die Quellen stammen aus dem Repository; Permalinks sind in den separaten Datei‑Blöcken aufgeführt.
+	
+	\section{Professor (Aggregate)}
+	\subsection{Beschreibung}
+	Professor repräsentiert einen Betreuer/Advisor mit Profil‑Metadaten, SubjectTags und Topics.
+	
+	\subsection{Professor.java}
+	\begin{lstlisting}
+		// src/main/java/.../user_roles/domain_aggregates/professor/Professor.java
+		public class Professor implements ProfessorView {
+			private static final java.util.logging.Logger LOGGER = java.util.logging.Logger.getLogger(Professor.class.getName());
+			private final Long id;
+			@jakarta.validation.constraints.NotBlank(message = "Vorname ist erforderlich")
+			private final String firstName;
+			@jakarta.validation.constraints.NotBlank(message = "Name ist erforderlich")
+			private final String name;
+			private final Email email;
+			private final java.util.Set<SubjectTag> subjectTags;
+			private final java.util.Set<InformationFile> profileFiles;
+			private final java.util.Set<WebLink> profileLinks;
+			private final java.util.Set<Topic> topics;
+			// Konstruktoren, factory-Methoden, Getter, Sammlung-Accessors...
+		}
+	\end{lstlisting}
+	
+	\subsection{Topic.java}
+	\begin{lstlisting}
+		// src/main/java/.../professor/Topic.java
+		public class Topic {
+			private final Long id;
+			@jakarta.validation.constraints.NotBlank(message = "Topic title is required")
+			private final String title;
+			private final String description;
+			private final java.util.Set<String> requiredCourses;
+			private final java.util.Set<InformationFile> files;
+			private final java.util.Set<WebLink> links;
+			private final java.util.Set<SubjectTag> subjectTags;
+			// Konstruktoren, Getter, meetsRequirements, equals/hashCode...
+		}
+	\end{lstlisting}
+	
+	\subsection{Wichtige Value Objects (Auszug)}
+	\begin{lstlisting}
+		// SubjectTag (value object)
+		public record SubjectTag(@jakarta.validation.constraints.NotBlank String value) {
+			public SubjectTag { java.util.Objects.requireNonNull(value); if (value.isBlank()) throw new IllegalArgumentException("..."); }
+		}
+		
+		// InformationFile (value object record)
+		public record InformationFile(String title, String description, String fileName, String uploader, java.time.LocalDateTime uploadDate, InformationFile.FileType fileType) {
+			public enum FileType { PDF(".pdf"), ZIP(".zip"), MARKDOWN(".md"); /* ... */ }
+		}
+		
+		// Email (value object)
+		public record Email(@jakarta.validation.constraints.NotBlank String address) {
+			private static final java.util.regex.Pattern EMAIL_PATTERN = java.util.regex.Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
+			public Email { java.util.Objects.requireNonNull(address); if (!EMAIL_PATTERN.matcher(address).matches()) throw new IllegalArgumentException("Invalid email"); }
+		}
+		
+		// WebLink (value object)
+		public record WebLink(@jakarta.validation.constraints.NotBlank String url, @jakarta.validation.constraints.NotBlank String displayText) {
+			public WebLink { java.util.Objects.requireNonNull(url); if (url.isBlank()) throw new IllegalArgumentException("..."); }
+		}
+	\end{lstlisting}
+	
+	\section{Student}
+	\begin{lstlisting}
+		// legacy/java/aggregates/student/Student.java
+		@Deprecated(forRemoval = true)
+		class Student implements StudentView {
+			private String firstName;
+			private String lastName;
+			// factory, getter/setter ...
+		}
+		
+		// legacy/java/aggregates/student/AlleStudenten.java
+		@Deprecated(forRemoval = true)
+		public class AlleStudenten {
+			private java.util.LinkedList<Student> alleStudenten = new java.util.LinkedList<>();
+			public java.util.List<StudentView> getAlleStudenten() { return java.util.Collections.unmodifiableList(alleStudenten); }
+			// ...
+		}
+	\end{lstlisting}
+	
+	\section{Administrator Aggregate  (Legacy Aggregat) }
+	\begin{lstlisting}
+		// src/main/java/.../user_roles/administrator/Administrator.java
+		public class Administrator implements AdministratorView {
+			private String login;
+			private long id;
+			private String nodeId;
+			private String avatarUrl;
+			// viele Felder, Getter/Setter ...
+		}
+		
+		// src/main/java/.../user_roles/administrator/AlleAdministratoren.java
+		@Component
+		@ConfigurationProperties(prefix = "administrator")
+		public class AlleAdministratoren {
+			private java.util.Map<String, Administrator> administratoren = new java.util.HashMap<>();
+			public java.util.Map<String, AdministratorView> getAdministratoren() { /* ... */ }
+			public java.util.Optional<AdministratorView> findByLogin(String login) { /* ... */ }
+			// ...
+		}
+	\end{lstlisting}
+	
+	\section{Anmerkung zur Vollständigkeit}
+	Die im Dokument gezeigten Listings sind die aus dem Repository extrahierten Kernklassen und Value‑Objects. Falls du weitere Klassen (z. B. zusätzliche Domain‑POJOs oder Interfaces) vollständig eingebunden haben willst, ergänze ich das Dokument.
+	
+\end{document}

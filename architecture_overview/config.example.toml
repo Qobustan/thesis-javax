@@ -1,0 +1,27 @@
+# Example configuration file for Spring Boot Architecture Analyzer
+# Copy this file to config.toml and adjust the values as needed
+# All settings are optional - CLI arguments will override these values
+
+# Path to Java source files
+java_path = "./src/main/java"
+
+# Path to HTML/Thymeleaf templates
+html_path = "./src/main/resources/templates"
+
+# Output file path (without extension)
+output = "mapping"
+
+# Output format: "plantuml", "json", "markdown", "html", or "all"
+format = "plantuml"
+
+# Export statistics to a separate JSON file
+export_stats = false
+
+# Statistics file path (only used when export_stats is true)
+stats_file = "stats.json"
+
+# Include service layer analysis in the output
+include_services = false
+
+# Enable verbose output for debugging
+verbose = false

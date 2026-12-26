@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--> xmlns ist bei der Installation auf dem Server zu korrigieren! <!-->
+<xsd:schema targetNamespace="localhost:9999/sitemap.xml"
+            xmlns="localhost:9999"
+            elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <xsd:element name="urlset">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="url" maxOccurs="unbounded">
+          <xsd:complexType>
+            <xsd:sequence>
+              <xsd:element name="loc" type="xsd:anyURI"/>
+              <xsd:element name="priority" type="xsd:decimal" minOccurs="0"/>
+              <xsd:element name="lastmod" type="xsd:date" minOccurs="0"/>
+              <xsd:element name="changefreq" type="xsd:string" minOccurs="0"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:element>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+
+</xsd:schema>

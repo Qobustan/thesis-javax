@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game of Advisors – Vollständiges Flussdiagramm</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0d1117; color: #c9d1d9; overflow-x: auto; }
+        h1 { text-align: center; padding: 24px; font-size: 1.6em; color: #58a6ff; }
+        h2 { text-align: center; padding: 8px; font-size: 1.1em; color: #8b949e; font-weight: normal; }
+        .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; padding: 12px 20px 20px; }
+        .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.85em; }
+        .legend-color { width: 18px; height: 18px; border-radius: 4px; border: 1px solid #30363d; }
+        svg { display: block; margin: 0 auto; }
+        text { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        /* Tooltip */
+        .tooltip { display: none; position: absolute; background: #161b22; border: 1px solid #30363d;
+                   border-radius: 8px; padding: 12px 16px; font-size: 13px; max-width: 340px;
+                   color: #c9d1d9; box-shadow: 0 8px 24px rgba(0,0,0,0.4); z-index: 999; pointer-events: none; }
+        .tooltip .tt-title { color: #58a6ff; font-weight: 600; margin-bottom: 4px; }
+        .tooltip .tt-sub { color: #8b949e; font-size: 11px; }
+
+        /* Interaktivität */
+        .node { cursor: pointer; transition: filter 0.2s; }
+        .node:hover { filter: brightness(1.25) drop-shadow(0 0 8px rgba(88,166,255,0.4)); }
+
+        @media (max-width: 1200px) { svg { width: 100% !important; height: auto !important; } }
+    </style>
+</head>
+<body>
+
+<h1>🎓 Game of Advisors — Vollständiges Programmablauf-Flussdiagramm</h1>
+<h2>Onion Architecture · Alle Einstiegspunkte · Alle Komponenten · Alle Abläufe</h2>
+
+<div class="legend">
+    <div class="legend-item"><div class="legend-color" style="background:#1f6feb"></div> Einstiegspunkt / Boot</div>
+    <div class="legend-item"><div class="legend-color" style="background:#da3633"></div> Security / Auth</div>
+    <div class="legend-item"><div class="legend-color" style="background:#f0883e"></div> Controller (Web Adapter IN)</div>
+    <div class="legend-item"><div class="legend-color" style="background:#a371f7"></div> Application Service</div>
+    <div class="legend-item"><div class="legend-color" style="background:#3fb950"></div> Domain Model</div>
+    <div class="legend-item"><div class="legend-color" style="background:#56d364"></div> Port (Interface)</div>
+    <div class="legend-item"><div class="legend-color" style="background:#388bfd"></div> Persistence Adapter (OUT)</div>
+    <div class="legend-item"><div class="legend-color" style="background:#768390"></div> Config / Error</div>
+    <div class="legend-item"><div class="legend-color" style="background:#d2a8ff"></div> Thymeleaf Template / View</div>
+    <div class="legend-item"><div class="legend-color" style="background:#79c0ff"></div> Externe Systeme</div>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 2600" width="1700" height="2600">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#484f58"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#da3633"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#3fb950"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="10" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#a371f7"/>
+    </marker>
+    <filter id="glow"><feGaussianBlur stdDeviation="2" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- LAYER BACKGROUNDS                                          -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <rect x="20" y="18" width="1660" height="160" rx="12" fill="#161b22" stroke="#1f6feb" stroke-width="1.5"/>
+  <text x="40" y="44" fill="#1f6feb" font-size="13" font-weight="600">⬣ BOOT &amp; CONFIGURATION LAYER</text>
+
+  <rect x="20" y="195" width="1660" height="290" rx="12" fill="#1a1218" stroke="#da3633" stroke-width="1.5"/>
+  <text x="40" y="221" fill="#da3633" font-size="13" font-weight="600">🔐 SECURITY &amp; AUTHENTICATION LAYER (OAuth2 + Role Assignment)</text>
+
+  <rect x="20" y="500" width="1660" height="500" rx="12" fill="#1a1710" stroke="#f0883e" stroke-width="1.5"/>
+  <text x="40" y="526" fill="#f0883e" font-size="13" font-weight="600">🌐 ADAPTER LAYER — IN (Web Controllers · HTTP Endpoints)</text>
+
+  <rect x="20" y="1015" width="1660" height="240" rx="12" fill="#1a1128" stroke="#a371f7" stroke-width="1.5"/>
+  <text x="40" y="1041" fill="#a371f7" font-size="13" font-weight="600">⚙️ APPLICATION LAYER — Services &amp; Ports</text>
+
+  <rect x="20" y="1270" width="1660" height="220" rx="12" fill="#0d1f0d" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="40" y="1296" fill="#3fb950" font-size="13" font-weight="600">💎 DOMAIN LAYER — Entities &amp; Value Objects (Pure Java, No Framework)</text>
+
+  <rect x="20" y="1505" width="1660" height="260" rx="12" fill="#0d1520" stroke="#388bfd" stroke-width="1.5"/>
+  <text x="40" y="1531" fill="#388bfd" font-size="13" font-weight="600">🗄️ ADAPTER LAYER — OUT (Persistence Adapters · Spring Data JDBC)</text>
+
+  <rect x="20" y="1780" width="1660" height="180" rx="12" fill="#15121a" stroke="#d2a8ff" stroke-width="1.5"/>
+  <text x="40" y="1806" fill="#d2a8ff" font-size="13" font-weight="600">🖥️ VIEW LAYER — Thymeleaf Templates (HTML Pages)</text>
+
+  <rect x="20" y="1975" width="1660" height="140" rx="12" fill="#101820" stroke="#79c0ff" stroke-width="1.5"/>
+  <text x="40" y="2001" fill="#79c0ff" font-size="13" font-weight="600">☁️ EXTERNE SYSTEME</text>
+
+  <!-- ═════════���════════════════════════════════════════════════ -->
+  <!-- BOOT LAYER NODES                                           -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <g class="node" data-title="GameOfAdvistorsApplication" data-sub="@SpringBootApplication · main() Einstiegspunkt · Startet SpringApplication.run()">
+    <rect x="60" y="60" width="280" height="50" rx="8" fill="#1f6feb" fill-opacity="0.15" stroke="#1f6feb"/>
+    <text x="200" y="82" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="600">GameOfAdvistorsApplication</text>
+    <text x="200" y="98" text-anchor="middle" fill="#8b949e" font-size="10">main() → SpringApplication.run()</text>
+  </g>
+
+  <g class="node" data-title="ServletInitializer" data-sub="WAR-Deployment Unterstützung · SpringBootServletInitializer · configure()">
+    <rect x="380" y="60" width="240" height="50" rx="8" fill="#1f6feb" fill-opacity="0.15" stroke="#1f6feb"/>
+    <text x="500" y="82" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="600">ServletInitializer</text>
+    <text x="500" y="98" text-anchor="middle" fill="#8b949e" font-size="10">WAR Deploy · configure()</text>
+  </g>
+
+  <g class="node" data-title="SecurityConfig" data-sub="@Configuration · @EnableWebSecurity · filterChain() definiert URL-Zugangsregeln · OAuth2 Login · Logout">
+    <rect x="660" y="60" width="260" height="50" rx="8" fill="#768390" fill-opacity="0.15" stroke="#768390"/>
+    <text x="790" y="82" text-anchor="middle" fill="#768390" font-size="12" font-weight="600">SecurityConfig</text>
+    <text x="790" y="98" text-anchor="middle" fill="#8b949e" font-size="10">filterChain() · OAuth2 · Regeln</text>
+  </g>
+
+  <g class="node" data-title="DataConfig" data-sub="Datenbank- und Datenquelle-Konfiguration · Spring Data JDBC">
+    <rect x="960" y="60" width="200" height="50" rx="8" fill="#768390" fill-opacity="0.15" stroke="#768390"/>
+    <text x="1060" y="82" text-anchor="middle" fill="#768390" font-size="12" font-weight="600">DataConfig</text>
+    <text x="1060" y="98" text-anchor="middle" fill="#8b949e" font-size="10">DB Konfiguration</text>
+  </g>
+
+  <g class="node" data-title="FlowGenerator" data-sub="@Component · Scannt alle Controller-Beans · Erkennt @GetMapping/@PostMapping · Analysiert Thymeleaf-Templates">
+    <rect x="1200" y="60" width="230" height="50" rx="8" fill="#1f6feb" fill-opacity="0.15" stroke="#1f6feb"/>
+    <text x="1315" y="82" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="600">FlowGenerator</text>
+    <text x="1315" y="98" text-anchor="middle" fill="#8b949e" font-size="10">Scannt Controller &amp; Templates</text>
+  </g>
+
+  <!-- Boot → Security -->
+  <line x1="200" y1="110" x2="200" y2="240" stroke="#1f6feb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="790" y1="110" x2="790" y2="240" stroke="#768390" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECURITY LAYER                                              -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <g class="node" data-title="SecurityConfig.filterChain()" data-sub="URL Regeln: /, /index, /login, /register*, /bootstrap/**, /css/**, /js/**, /images/**, /webjars/**, /dokumentation/** → permitAll() · Alles andere → authenticated() · OAuth2 Login → defaultSuccessUrl('/post_login') · Logout → '/'">
+    <rect x="530" y="240" width="520" height="55" rx="8" fill="#da3633" fill-opacity="0.12" stroke="#da3633"/>
+    <text x="790" y="262" text-anchor="middle" fill="#da3633" font-size="12" font-weight="600">SecurityConfig.filterChain(HttpSecurity)</text>
+    <text x="790" y="280" text-anchor="middle" fill="#8b949e" font-size="10">permitAll: /, /index, /login, /css/**, /js/** … | anyRequest → authenticated | OAuth2 → /post_login</text>
+  </g>
+
+  <g class="node" data-title="AppUserService (OAuth2UserService)" data-sub="Implementiert OAuth2UserService · loadUser() wird bei jeder OAuth2-Anmeldung aufgerufen · getRole() bestimmt Rolle: 1. Admin (Properties), 2. Professor (DB), 3. Student (DB), 4. Neuer Student (auto-create)">
+    <rect x="60" y="320" width="620" height="55" rx="8" fill="#da3633" fill-opacity="0.12" stroke="#da3633"/>
+    <text x="370" y="342" text-anchor="middle" fill="#da3633" font-size="12" font-weight="600">AppUserService · OAuth2UserService&lt;OAuth2UserRequest, OAuth2User&gt;</text>
+    <text x="370" y="358" text-anchor="middle" fill="#8b949e" font-size="10">loadUser() → getRole(): 1.Admin(Props) → 2.Professor(DB) → 3.Student(DB) → 4.Auto-Create Student</text>
+  </g>
+
+  <g class="node" data-title="ManagedAuthorities" data-sub="Enum: ROLE_STUDENT, ROLE_PROFESSOR, ROLE_ADMIN, ROLE_UNKNOWN · Bestimmt die GrantedAuthority für Spring Security">
+    <rect x="720" y="320" width="320" height="55" rx="8" fill="#da3633" fill-opacity="0.12" stroke="#da3633"/>
+    <text x="880" y="342" text-anchor="middle" fill="#da3633" font-size="12" font-weight="600">ManagedAuthorities (Enum)</text>
+    <text x="880" y="358" text-anchor="middle" fill="#8b949e" font-size="10">ROLE_STUDENT | ROLE_PROFESSOR | ROLE_ADMIN | ROLE_UNKNOWN</text>
+  </g>
+
+  <g class="node" data-title="SecurityConfigManager" data-sub="sealed class · Basis für SecurityConfig · Verwaltet Logging-Einstellungen · permits SecurityConfig, SecurityConfigManagerTestAccess">
+    <rect x="1080" y="320" width="320" height="55" rx="8" fill="#768390" fill-opacity="0.12" stroke="#768390"/>
+    <text x="1240" y="342" text-anchor="middle" fill="#768390" font-size="12" font-weight="600">SecurityConfigManager (sealed)</text>
+    <text x="1240" y="358" text-anchor="middle" fill="#8b949e" font-size="10">Basis-Klasse · permits SecurityConfig</text>
+  </g>
+
+  <!-- Security → AppUserService -->
+  <line x1="790" y1="295" x2="680" y2="320" stroke="#da3633" stroke-width="1.2" marker-end="url(#arrow-red)"/>
+  <!-- AppUserService → ManagedAuthorities -->
+  <line x1="680" y1="347" x2="720" y2="347" stroke="#da3633" stroke-width="1.2" marker-end="url(#arrow-red)"/>
+  <!-- SecurityConfig → SecurityConfigManager -->
+  <line x1="1050" y1="265" x2="1240" y2="320" stroke="#768390" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="5,3"/>
+
+  <!-- Security → Controllers -->
+  <line x1="370" y1="375" x2="370" y2="430" stroke="#da3633" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="380" y="414" fill="#da3633" font-size="9">nach Auth → redirect</text>
+  <line x1="370" y1="430" x2="370" y2="550" stroke="#f0883e" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- CONTROLLER LAYER (Web Adapter IN)                           -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+
+  <!-- Login Controllers -->
+  <g class="node" data-title="LoginController" data-sub="GET /post_login → prüft Rolle → redirect zu Student/Professor/Admin/Unknown Seite&#10;POST /post_first_login_student (ROLE_STUDENT) → validiert → redirect /profiles/profilseite_student&#10;POST /post_first_login_professor (ROLE_PROFESSOR) → validiert → redirect /profiles/profilseite_professor&#10;POST /post_first_login_administrator (ROLE_ADMIN) → validiert → redirect /profiles/profilseite_admin&#10;Abhängigkeit: StudentApplicationService">
+    <rect x="60" y="550" width="360" height="80" rx="8" fill="#f0883e" fill-opacity="0.12" stroke="#f0883e"/>
+    <text x="240" y="572" text-anchor="middle" fill="#f0883e" font-size="12" font-weight="600">LoginController</text>
+    <text x="240" y="588" text-anchor="middle" fill="#c9d1d9" font-size="10">GET /post_login → Rollen-Routing</text>
+    <text x="240" y="602" text-anchor="middle" fill="#c9d1d9" font-size="10">POST /post_first_login_student</text>
+    <text x="240" y="616" text-anchor="middle" fill="#c9d1d9" font-size="10">POST /post_first_login_professor | _administrator</text>
+  </g>
+
+  <g class="node" data-title="LoginManagerController" data-sub="@Legacy · GET /login_failed → 'login_failed'&#10;GET /login_successed → 'login_successed!'&#10;UserDetailsService Beans (inactive)">
+    <rect x="460" y="550" width="280" height="80" rx="8" fill="#f0883e" fill-opacity="0.12" stroke="#f0883e"/>
+    <text x="600" y="572" text-anchor="middle" fill="#f0883e" font-size="12" font-weight="600">LoginManagerController</text>
+    <text x="600" y="588" text-anchor="middle" fill="#c9d1d9" font-size="10">GET /login_failed</text>
+    <text x="600" y="602" text-anchor="middle" fill="#c9d1d9" font-size="10">GET /login_successed</text>
+    <text x="600" y="616" text-anchor="middle" fill="#8b949e" font-size="10">@Legacy · @Configuration</text>
+  </g>
+
+  <g class="node" data-title="ErrorController" data-sub="@RestController&#10;/error_known → Bekannter Fehler&#10;/error_unknown → Unerwarteter Zustand&#10;/error_dos_ddos_overload → DDoS Schutz&#10;/not_registered → Nicht registriert">
+    <rect x="780" y="550" width="280" height="80" rx="8" fill="#f0883e" fill-opacity="0.12" stroke="#f0883e"/>
+    <text x="920" y="572" text-anchor="middle" fill="#f0883e" font-size="12" font-weight="600">ErrorController (@RestController)</text>
+    <text x="920" y="588" text-anchor="middle" fill="#c9d1d9" font-size="10">/error_known | /error_unknown</text>
+    <text x="920" y="602" text-anchor="middle" fill="#c9d1d9" font-size="10">/error_dos_ddos_overload</text>
+    <text x="920" y="616" text-anchor="middle" fill="#c9d1d9" font-size="10">/not_registered</text>
+  </g>
+
+  <g class="node" data-title="UnknownController" data-sub="GET /profiles/profilseite_unknown (ROLE_UNKNOWN) → redirect /error_unknown">
+    <rect x="1100" y="550" width="280" height="50" rx="8" fill="#f0883e" fill-opacity="0.12" stroke="#f0883e"/>
+    <text x="1240" y="572" text-anchor="middle" fill="#f0883e" font-size="12" font-weight="600">UnknownController</text>
+    <text x="1240" y="588" text-anchor="middle" fill="#c9d1d9" font-size="10">GET /profiles/profilseite_unknown → redirect /error_unknown</text>
+  </g>
+
+  <!-- UnknownController → ErrorController -->
+  <line x1="1100" y1="580" x2="1060" y2="580" stroke="#f0883e" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+
+  <!-- Profile Controllers -->
+  <g class="node" data-title="StudentController" data-sub="GET /profiles/profilseite_student (ROLE_STUDENT) → Template 'profiles/profilseite_student'&#10;GET /registrierung/registrierung_student (ROLE_STUDENT) → Template 'registrierung/registrierung_student'">
+    <rect x="60" y="665" width="310" height="65" rx="8" fill="#f0883e" fill-opacity="0.12" stroke="#f0883e"/>
+    <text x="215" y="687" text-anchor="middle" fill="#f0883e" font-size="12" font-weight="600">StudentController</text>
+    <text x="215" y="703" text-anchor="middle" fill="#c9d1d9" font-size="10">GET /profiles/profilseite_student</text>
+    <text x="215" y="717" text-anchor="middle" fill="#c9d1d9" font-size="10">GET /registrierung/registrierung_student</text>
+  </g>
+
+  <g class="node" data-title="ProfessorController" data-sub="GET /profiles/profilseite_professor (ROLE_PROFESSOR) → Template 'profiles/profilseite_professor'&#10;GET /registrierung/registrierung_professor (ROLE_PROFESSOR) → Template 'registrierung/registrierung_professor'">
+    <rect x="410" y="665" width="310" height="65" rx="8" fill="#f0883e" fill-opacity="0.12" stroke="#f0883e"/>
+    <text x="565" y="687" text-anchor="middle" fill="#f0883e" font-size="12" font-weight="600">ProfessorController</text>
+    <text x="565" y="703" text-anchor="middle" fill="#c9d1d9" font-size="10">GET /profiles/profilseite_professor</text>
+    <text x="565" y="717" text-anchor="middle" fill="#c9d1d9" font-size="10">GET /registrierung/registrierung_professor</text>
+  </g>
+
+  <g class="node" data-title="AdminController" data-sub="GET /profiles/profilseite_admin (ROLE_ADMIN) → Model: admin login&#10;GET /registrierung/registrierung_administrator (ROLE_ADMIN)&#10;findAdministrator() → AdministratorApplicationService&#10;Abhängigkeit: AdministratorApplicationService">
+    <rect x="760" y="665" width="340" height="65" rx="8" fill="#f0883e" fill-opacity="0.12" stroke="#f0883e"/>
+    <text x="930" y="687" text-anchor="middle" fill="#f0883e" font-size="12" font-weight="600">AdminController</text>
+    <text x="930" y="703" text-anchor="middle" fill="#c9d1d9" font-size="10">GET /profiles/profilseite_admin (Model: login)</text>
+    <text x="930" y="717" text-anchor="middle" fill="#c9d1d9" font-size="10">GET /registrierung/registrierung_administrator</text>
+  </g>
+
+  <!-- DTO -->
+  <g class="node" data-title="StudentRegistrationDto" data-sub="DTO für POST /post_first_login_student · Enthält Registrierungsdaten für Studenten">
+    <rect x="1140" y="665" width="260" height="40" rx="8" fill="#f0883e" fill-opacity="0.08" stroke="#484f58"/>
+    <text x="1270" y="690" text-anchor="middle" fill="#8b949e" font-size="11">StudentRegistrationDto (DTO)</text>
+  </g>
+
+  <!-- LoginController → redirect arrows to profile controllers -->
+  <path d="M 150 630 L 150 650 L 215 665" fill="none" stroke="#f0883e" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+  <path d="M 240 630 L 400 650 L 565 665" fill="none" stroke="#f0883e" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+  <path d="M 340 630 L 700 660 L 930 665" fill="none" stroke="#f0883e" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+
+  <!-- Error_controller (legacy wrapper in boot) -->
+  <g class="node" data-title="Error_controller (error package)" data-sub="Global Error Controller · /error → Custom Fehlerseiten · Part of boot/error package">
+    <rect x="60" y="770" width="310" height="45" rx="8" fill="#768390" fill-opacity="0.1" stroke="#484f58"/>
+    <text x="215" y="792" text-anchor="middle" fill="#768390" font-size="11">Error_controller (boot/error) · /error</text>
+    <text x="215" y="805" text-anchor="middle" fill="#484f58" font-size="9">Global MVC Error Handler</text>
+  </g>
+
+  <!-- Public pages (no auth needed) -->
+  <g class="node" data-title="Öffentliche Seiten (kein Auth)" data-sub="GET / → index.html · GET /index · GET /login · GET /register · GET /register_forward · GET /registrierung/** · Statische Ressourcen: /bootstrap/**, /css/**, /js/**, /images/**, /webjars/**, /dokumentation/**">
+    <rect x="420" y="770" width="580" height="45" rx="8" fill="#768390" fill-opacity="0.1" stroke="#484f58"/>
+    <text x="710" y="790" text-anchor="middle" fill="#768390" font-size="11">📂 Öffentliche Routen (permitAll): / · /index · /login · /register · /registrierung/** · /css/** · /js/** · /images/**</text>
+    <text x="710" y="805" text-anchor="middle" fill="#484f58" font-size="9">Statische Ressourcen · Dokumentation · Bootstrap · Webjars</text>
+  </g>
+
+  <!-- UserRolesApplicationService helper (used in LoginController for role checking) -->
+  <g class="node" data-title="UserRolesApplicationService" data-sub="Static Utility-Methoden für LoginController: checkIfStudentIfFirstLogin(), checkIfProfessorIfFirstLogin(), checkIfAdminIfFirstLogin(), finalCheckIfUnknown()">
+    <rect x="1140" y="770" width="310" height="45" rx="8" fill="#a371f7" fill-opacity="0.12" stroke="#a371f7"/>
+    <text x="1295" y="790" text-anchor="middle" fill="#a371f7" font-size="11" font-weight="600">UserRolesApplicationService</text>
+    <text x="1295" y="805" text-anchor="middle" fill="#8b949e" font-size="9">checkIfStudent/Professor/Admin · finalCheckIfUnknown</text>
+  </g>
+
+  <!-- LoginController uses UserRolesApplicationService static methods -->
+  <path d="M 420 600 L 440 600 L 440 790 L 1140 790" fill="none" stroke="#a371f7" stroke-width="1" marker-end="url(#arrow-purple)" stroke-dasharray="5,3"/>
+
+  <!-- Controller → DTO -->
+  <line x1="420" y1="600" x2="1140" y2="685" stroke="#484f58" stroke-width="0.8" marker-end="url(#arrow)" stroke-dasharray="3,3"/>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- CONTROLLERS → APPLICATION SERVICES                          -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- LoginController → StudentApplicationService -->
+  <path d="M 240 630 L 240 940 L 300 940 L 300 1060" fill="none" stroke="#a371f7" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+  <!-- AdminController → AdministratorApplicationService -->
+  <path d="M 930 730 L 930 940 L 1050 940 L 1050 1060" fill="none" stroke="#a371f7" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+  <!-- AppUserService → all 3 Application Services -->
+  <path d="M 180 375 L 180 450 L 180 980 L 300 1060" fill="none" stroke="#da3633" stroke-width="1" marker-end="url(#arrow-red)" stroke-dasharray="4,3"/>
+  <path d="M 370 375 L 370 460 L 660 460 L 660 1060" fill="none" stroke="#da3633" stroke-width="1" marker-end="url(#arrow-red)" stroke-dasharray="4,3"/>
+  <path d="M 550 375 L 550 470 L 1050 470 L 1050 1060" fill="none" stroke="#da3633" stroke-width="1" marker-end="url(#arrow-red)" stroke-dasharray="4,3"/>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- APPLICATION LAYER                                           -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <g class="node" data-title="StudentApplicationService" data-sub="@Service · createStudent(firstName, lastName) · loadStudent(id) → Optional&lt;Student&gt;&#10;Abhängigkeit: StudentRepository (Port)">
+    <rect x="60" y="1060" width="340" height="55" rx="8" fill="#a371f7" fill-opacity="0.15" stroke="#a371f7"/>
+    <text x="230" y="1082" text-anchor="middle" fill="#a371f7" font-size="12" font-weight="600">StudentApplicationService</text>
+    <text x="230" y="1098" text-anchor="middle" fill="#c9d1d9" font-size="10">createStudent(name) · loadStudent(id)</text>
+    <text x="230" y="1110" text-anchor="middle" fill="#8b949e" font-size="9">→ StudentRepository (Port)</text>
+  </g>
+
+  <g class="node" data-title="ProfessorApplicationService" data-sub="@Service · loadProfessor(id) → Optional&lt;Professor&gt;&#10;Abhängigkeit: ProfessorRepository (Port)">
+    <rect x="440" y="1060" width="340" height="55" rx="8" fill="#a371f7" fill-opacity="0.15" stroke="#a371f7"/>
+    <text x="610" y="1082" text-anchor="middle" fill="#a371f7" font-size="12" font-weight="600">ProfessorApplicationService</text>
+    <text x="610" y="1098" text-anchor="middle" fill="#c9d1d9" font-size="10">loadProfessor(id)</text>
+    <text x="610" y="1110" text-anchor="middle" fill="#8b949e" font-size="9">→ ProfessorRepository (Port)</text>
+  </g>
+
+  <g class="node" data-title="AdministratorApplicationService" data-sub="@Service · getAdministratoren() · findByKey() · findByLogin() · findById() · existiertMitLogin() · existiertMitId() · anzahl() · isEmpty()&#10;Abhängigkeit: AdministratorRepository (Port)">
+    <rect x="820" y="1060" width="370" height="55" rx="8" fill="#a371f7" fill-opacity="0.15" stroke="#a371f7"/>
+    <text x="1005" y="1082" text-anchor="middle" fill="#a371f7" font-size="12" font-weight="600">AdministratorApplicationService</text>
+    <text x="1005" y="1098" text-anchor="middle" fill="#c9d1d9" font-size="10">findByLogin() · findById() · existiert*() · anzahl()</text>
+    <text x="1005" y="1110" text-anchor="middle" fill="#8b949e" font-size="9">→ AdministratorRepository (Port)</text>
+  </g>
+
+  <!-- Ports (Interfaces) -->
+  <g class="node" data-title="StudentRepository (Port)" data-sub="Output Port Interface:&#10;save(Student): Student&#10;findById(Long): Optional&lt;Student&gt;&#10;existsById(Long): boolean&#10;deleteById(Long): void">
+    <rect x="60" y="1145" width="340" height="40" rx="6" fill="#3fb950" fill-opacity="0.1" stroke="#56d364" stroke-dasharray="6,3"/>
+    <text x="230" y="1170" text-anchor="middle" fill="#56d364" font-size="11">«interface» StudentRepository</text>
+  </g>
+
+  <g class="node" data-title="ProfessorRepository (Port)" data-sub="Output Port Interface:&#10;save(Professor): Professor&#10;findById(Long): Optional&lt;Professor&gt;&#10;existsById(Long): boolean&#10;deleteById(Long): void">
+    <rect x="440" y="1145" width="340" height="40" rx="6" fill="#3fb950" fill-opacity="0.1" stroke="#56d364" stroke-dasharray="6,3"/>
+    <text x="610" y="1170" text-anchor="middle" fill="#56d364" font-size="11">«interface» ProfessorRepository</text>
+  </g>
+
+  <g class="node" data-title="AdministratorRepository (Port)" data-sub="Output Port Interface:&#10;getAdministratoren(): Map&#10;findByKey/Login/Id(): Optional&lt;AdministratorView&gt;&#10;existiertMitLogin/Id(): boolean&#10;anzahl(): int · isEmpty(): boolean">
+    <rect x="820" y="1145" width="370" height="40" rx="6" fill="#3fb950" fill-opacity="0.1" stroke="#56d364" stroke-dasharray="6,3"/>
+    <text x="1005" y="1170" text-anchor="middle" fill="#56d364" font-size="11">«interface» AdministratorRepository</text>
+  </g>
+
+  <!-- Service → Port -->
+  <line x1="230" y1="1115" x2="230" y2="1145" stroke="#56d364" stroke-width="1.2" marker-end="url(#arrow-green)"/>
+  <line x1="610" y1="1115" x2="610" y2="1145" stroke="#56d364" stroke-width="1.2" marker-end="url(#arrow-green)"/>
+  <line x1="1005" y1="1115" x2="1005" y2="1145" stroke="#56d364" stroke-width="1.2" marker-end="url(#arrow-green)"/>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- DOMAIN LAYER                                                -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+
+  <!-- Student Aggregate -->
+  <g class="node" data-title="Student (Aggregate Root)" data-sub="Domain Entity · Pure POJO&#10;Value Objects: Name (record), Tag (record), CompletedCourse, StudentID, Interests&#10;Factory: fromPreaggregateData()">
+    <rect x="60" y="1310" width="320" height="70" rx="8" fill="#3fb950" fill-opacity="0.15" stroke="#3fb950"/>
+    <text x="220" y="1332" text-anchor="middle" fill="#3fb950" font-size="12" font-weight="600">Student (Aggregate Root)</text>
+    <text x="220" y="1348" text-anchor="middle" fill="#c9d1d9" font-size="10">Name · Tag · CompletedCourse</text>
+    <text x="220" y="1364" text-anchor="middle" fill="#c9d1d9" font-size="10">StudentID · Interests</text>
+  </g>
+
+  <!-- Professor Aggregate -->
+  <g class="node" data-title="Professor (Aggregate Root)" data-sub="Domain Entity · implements ProfessorView&#10;Value Objects: Email, WebLink, Topic, SubjectTag, InformationFile&#10;Factory: createNewProfessor(), createProfessorWithDetails(), reconstructFromPersistence()">
+    <rect x="440" y="1310" width="370" height="70" rx="8" fill="#3fb950" fill-opacity="0.15" stroke="#3fb950"/>
+    <text x="625" y="1332" text-anchor="middle" fill="#3fb950" font-size="12" font-weight="600">Professor (Aggregate Root)</text>
+    <text x="625" y="1348" text-anchor="middle" fill="#c9d1d9" font-size="10">Email · WebLink · Topic · SubjectTag</text>
+    <text x="625" y="1364" text-anchor="middle" fill="#c9d1d9" font-size="10">InformationFile · ProfessorView · AlleProfessoren</text>
+  </g>
+
+  <!-- Administrator Aggregate -->
+  <g class="node" data-title="Administrator" data-sub="Domain Entity · loaded from Properties&#10;AdministratorView (Interface) · Kein DB-Zugriff">
+    <rect x="870" y="1310" width="310" height="70" rx="8" fill="#3fb950" fill-opacity="0.15" stroke="#3fb950"/>
+    <text x="1025" y="1332" text-anchor="middle" fill="#3fb950" font-size="12" font-weight="600">Administrator</text>
+    <text x="1025" y="1348" text-anchor="middle" fill="#c9d1d9" font-size="10">AdministratorView (Interface)</text>
+    <text x="1025" y="1364" text-anchor="middle" fill="#c9d1d9" font-size="10">Geladen aus application.properties</text>
+  </g>
+
+  <!-- Service → Domain (usage) -->
+  <line x1="230" y1="1185" x2="220" y2="1310" stroke="#3fb950" stroke-width="1.2" marker-end="url(#arrow-green)" stroke-dasharray="4,3"/>
+  <line x1="610" y1="1185" x2="625" y2="1310" stroke="#3fb950" stroke-width="1.2" marker-end="url(#arrow-green)" stroke-dasharray="4,3"/>
+  <line x1="1005" y1="1185" x2="1025" y2="1310" stroke="#3fb950" stroke-width="1.2" marker-end="url(#arrow-green)" stroke-dasharray="4,3"/>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- PERSISTENCE ADAPTER LAYER (OUT)                             -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+
+  <!-- Student Persistence -->
+  <g class="node" data-title="StudentRepositoryAdapter" data-sub="@Repository · implements StudentRepository&#10;save() → StudentMapper.toEntity() → jdbcRepo.save() → StudentMapper.toDomain()&#10;findById() → jdbcRepo.findById().map(toDomain)&#10;existsById(), deleteById()">
+    <rect x="60" y="1550" width="340" height="65" rx="8" fill="#388bfd" fill-opacity="0.12" stroke="#388bfd"/>
+    <text x="230" y="1572" text-anchor="middle" fill="#388bfd" font-size="12" font-weight="600">StudentRepositoryAdapter</text>
+    <text x="230" y="1588" text-anchor="middle" fill="#c9d1d9" font-size="10">→ StudentMapper → StudentEntity</text>
+    <text x="230" y="1602" text-anchor="middle" fill="#c9d1d9" font-size="10">→ StudentJdbcRepository (CrudRepository)</text>
+  </g>
+
+  <g class="node" data-title="StudentEntity + StudentMapper" data-sub="@Table('student') · StudentEntity: id, firstName, lastName&#10;StudentMapper: toEntity(Student) ↔ toDomain(StudentEntity)&#10;StudentJdbcRepository extends CrudRepository">
+    <rect x="60" y="1635" width="340" height="45" rx="6" fill="#388bfd" fill-opacity="0.08" stroke="#484f58"/>
+    <text x="230" y="1655" text-anchor="middle" fill="#8b949e" font-size="10">StudentEntity · StudentMapper · StudentJdbcRepository</text>
+    <text x="230" y="1668" text-anchor="middle" fill="#484f58" font-size="9">@Table("student") · CrudRepository&lt;StudentEntity, Long&gt;</text>
+  </g>
+
+  <!-- Professor Persistence -->
+  <g class="node" data-title="ProfessorRepositoryAdapter" data-sub="@Repository · implements ProfessorRepository&#10;save() → ProfessorMapper.toEntity() → jdbcRepo.save() → ProfessorMapper.toDomain()&#10;findById() mit komplexem Mapping: Email, SubjectTag, InformationFile, WebLink, Topic">
+    <rect x="440" y="1550" width="370" height="65" rx="8" fill="#388bfd" fill-opacity="0.12" stroke="#388bfd"/>
+    <text x="625" y="1572" text-anchor="middle" fill="#388bfd" font-size="12" font-weight="600">ProfessorRepositoryAdapter</text>
+    <text x="625" y="1588" text-anchor="middle" fill="#c9d1d9" font-size="10">→ ProfessorMapper → ProfessorEntity</text>
+    <text x="625" y="1602" text-anchor="middle" fill="#c9d1d9" font-size="10">→ ProfessorJdbcRepository (CrudRepository)</text>
+  </g>
+
+  <g class="node" data-title="ProfessorEntity + nested DTOs" data-sub="@Table('professor') · id, firstName, name, emailAddress&#10;Sets: subjectTags (array column), profileFiles, profileLinks, topics&#10;Nested: PersistenceInformationFile, PersistenceWebLink, PersistenceTopic">
+    <rect x="440" y="1635" width="370" height="45" rx="6" fill="#388bfd" fill-opacity="0.08" stroke="#484f58"/>
+    <text x="625" y="1655" text-anchor="middle" fill="#8b949e" font-size="10">ProfessorEntity · ProfessorMapper · ProfessorJdbcRepo</text>
+    <text x="625" y="1668" text-anchor="middle" fill="#484f58" font-size="9">PersistenceInformationFile · PersistenceWebLink · PersistenceTopic</text>
+  </g>
+
+  <!-- Administrator Persistence -->
+  <g class="node" data-title="AdministratorRepositoryAdapter" data-sub="@Repository · @ConfigurationProperties(prefix='administrator')&#10;Lädt Administratoren aus application.properties · KEIN DB-Zugriff&#10;findByLogin(), findById(), existiert*(), anzahl(), isEmpty()">
+    <rect x="870" y="1550" width="370" height="65" rx="8" fill="#388bfd" fill-opacity="0.12" stroke="#388bfd"/>
+    <text x="1055" y="1572" text-anchor="middle" fill="#388bfd" font-size="12" font-weight="600">AdministratorRepositoryAdapter</text>
+    <text x="1055" y="1588" text-anchor="middle" fill="#c9d1d9" font-size="10">@ConfigurationProperties("administrator")</text>
+    <text x="1055" y="1602" text-anchor="middle" fill="#c9d1d9" font-size="10">Kein DB · Daten aus Properties-Datei</text>
+  </g>
+
+  <!-- Port → Adapter (implements) -->
+  <line x1="230" y1="1185" x2="230" y2="1550" stroke="#388bfd" stroke-width="1.5" marker-end="url(#arrow-blue)" stroke-dasharray="8,4"/>
+  <line x1="610" y1="1185" x2="625" y2="1550" stroke="#388bfd" stroke-width="1.5" marker-end="url(#arrow-blue)" stroke-dasharray="8,4"/>
+  <line x1="1005" y1="1185" x2="1055" y2="1550" stroke="#388bfd" stroke-width="1.5" marker-end="url(#arrow-blue)" stroke-dasharray="8,4"/>
+  <text x="120" y="1440" fill="#388bfd" font-size="9" transform="rotate(-90 120 1440)">«implements»</text>
+  <text x="500" y="1440" fill="#388bfd" font-size="9" transform="rotate(-90 500 1440)">«implements»</text>
+  <text x="890" y="1440" fill="#388bfd" font-size="9" transform="rotate(-90 890 1440)">«implements»</text>
+
+  <!-- Adapter internal -->
+  <line x1="230" y1="1615" x2="230" y2="1635" stroke="#484f58" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="625" y1="1615" x2="625" y2="1635" stroke="#484f58" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- VIEW LAYER (Thymeleaf Templates)                            -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+
+  <g class="node" data-title="profiles/profilseite_student.html" data-sub="Studenten-Profilseite · Zeigt persönliche Daten · Links-Tabelle · Hinzufügen/Löschen">
+    <rect x="60" y="1820" width="260" height="40" rx="6" fill="#d2a8ff" fill-opacity="0.12" stroke="#d2a8ff"/>
+    <text x="190" y="1845" text-anchor="middle" fill="#d2a8ff" font-size="11">profiles/profilseite_student.html</text>
+  </g>
+
+  <g class="node" data-title="profiles/profilseite_professor.html" data-sub="Professor-Profilseite · Kontaktdaten · Fachgebiete · Themen">
+    <rect x="350" y="1820" width="280" height="40" rx="6" fill="#d2a8ff" fill-opacity="0.12" stroke="#d2a8ff"/>
+    <text x="490" y="1845" text-anchor="middle" fill="#d2a8ff" font-size="11">profiles/profilseite_professor.html</text>
+  </g>
+
+  <g class="node" data-title="profiles/profilseite_admin.html" data-sub="Admin-Profilseite · Admin-Login anzeigen · Verwaltungsfunktionen">
+    <rect x="660" y="1820" width="270" height="40" rx="6" fill="#d2a8ff" fill-opacity="0.12" stroke="#d2a8ff"/>
+    <text x="795" y="1845" text-anchor="middle" fill="#d2a8ff" font-size="11">profiles/profilseite_admin.html</text>
+  </g>
+
+  <g class="node" data-title="registrierung/registrierung_student.html" data-sub="Studenten-Registrierungsseite">
+    <rect x="60" y="1878" width="260" height="35" rx="6" fill="#d2a8ff" fill-opacity="0.08" stroke="#484f58"/>
+    <text x="190" y="1900" text-anchor="middle" fill="#8b949e" font-size="10">registrierung/registrierung_student</text>
+  </g>
+
+  <g class="node" data-title="registrierung/registrierung_professor.html" data-sub="Professor-Registrierungsseite">
+    <rect x="350" y="1878" width="280" height="35" rx="6" fill="#d2a8ff" fill-opacity="0.08" stroke="#484f58"/>
+    <text x="490" y="1900" text-anchor="middle" fill="#8b949e" font-size="10">registrierung/registrierung_professor</text>
+  </g>
+
+  <g class="node" data-title="registrierung/registrierung_administrator.html" data-sub="Administrator-Registrierungsseite">
+    <rect x="660" y="1878" width="270" height="35" rx="6" fill="#d2a8ff" fill-opacity="0.08" stroke="#484f58"/>
+    <text x="795" y="1900" text-anchor="middle" fill="#8b949e" font-size="10">registrierung/registrierung_administrator</text>
+  </g>
+
+  <g class="node" data-title="index.html" data-sub="Startseite · Öffentlich zugänglich · Landing Page">
+    <rect x="970" y="1820" width="150" height="40" rx="6" fill="#d2a8ff" fill-opacity="0.12" stroke="#d2a8ff"/>
+    <text x="1045" y="1845" text-anchor="middle" fill="#d2a8ff" font-size="11">index.html</text>
+  </g>
+
+  <g class="node" data-title="login.html / register Seiten" data-sub="Login-Seite · Registrierung · Öffentlich zugänglich">
+    <rect x="1150" y="1820" width="200" height="40" rx="6" fill="#d2a8ff" fill-opacity="0.12" stroke="#d2a8ff"/>
+    <text x="1250" y="1845" text-anchor="middle" fill="#d2a8ff" font-size="11">login / register Seiten</text>
+  </g>
+
+  <!-- Controller → Template arrows -->
+  <path d="M 215 730 L 215 750 L 190 1820" fill="none" stroke="#d2a8ff" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+  <path d="M 565 730 L 565 750 L 490 1820" fill="none" stroke="#d2a8ff" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+  <path d="M 930 730 L 930 750 L 795 1820" fill="none" stroke="#d2a8ff" stroke-width="1" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- EXTERNE SYSTEME                                             -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+
+  <g class="node" data-title="GitHub OAuth2 Provider" data-sub="Externer OAuth2 Provider · Authentifizierung via GitHub&#10;Redirect nach Login → /post_login · AppUserService.loadUser() wird getriggert">
+    <rect x="60" y="2015" width="320" height="50" rx="8" fill="#79c0ff" fill-opacity="0.12" stroke="#79c0ff"/>
+    <text x="220" y="2037" text-anchor="middle" fill="#79c0ff" font-size="12" font-weight="600">🔗 GitHub OAuth2 Provider</text>
+    <text x="220" y="2053" text-anchor="middle" fill="#8b949e" font-size="10">Externer Auth-Provider · Redirect → /post_login</text>
+  </g>
+
+  <g class="node" data-title="PostgreSQL Database" data-sub="Relationale Datenbank · Tabellen: student, professor&#10;Flyway Migrationen: V1, V2, V3&#10;Zugriff über Spring Data JDBC">
+    <rect x="440" y="2015" width="320" height="50" rx="8" fill="#79c0ff" fill-opacity="0.12" stroke="#79c0ff"/>
+    <text x="600" y="2037" text-anchor="middle" fill="#79c0ff" font-size="12" font-weight="600">🗃️ PostgreSQL Datenbank</text>
+    <text x="600" y="2053" text-anchor="middle" fill="#8b949e" font-size="10">Tabellen: student, professor · Flyway Migrationen</text>
+  </g>
+
+  <g class="node" data-title="application.properties" data-sub="Administrator-Konfiguration · administrator.administratoren.*&#10;GitHub OAuth Client-ID/Secret · Server-Port · DB-Verbindung">
+    <rect x="820" y="2015" width="350" height="50" rx="8" fill="#79c0ff" fill-opacity="0.12" stroke="#79c0ff"/>
+    <text x="995" y="2037" text-anchor="middle" fill="#79c0ff" font-size="12" font-weight="600">📄 application.properties</text>
+    <text x="995" y="2053" text-anchor="middle" fill="#8b949e" font-size="10">Admin-Config · OAuth Secrets · DB-Connection</text>
+  </g>
+
+  <!-- Persistence → External Systems -->
+  <line x1="230" y1="1680" x2="600" y2="2015" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#arrow)" stroke-dasharray="5,3"/>
+  <line x1="625" y1="1680" x2="600" y2="2015" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#arrow)" stroke-dasharray="5,3"/>
+  <line x1="1055" y1="1615" x2="995" y2="2015" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#arrow)" stroke-dasharray="5,3"/>
+
+  <!-- Security → OAuth Provider -->
+  <path d="M 60 375 L 40 375 L 40 2040 L 60 2040" fill="none" stroke="#da3633" stroke-width="1.2" marker-end="url(#arrow-red)" stroke-dasharray="5,3"/>
+  <text x="42" y="1200" fill="#da3633" font-size="9" transform="rotate(-90 42 1200)">OAuth2 Authentication Flow</text>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- FLOW ANNOTATIONS                                            -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+
+  <!-- Main flow description box -->
+  <rect x="60" y="2140" width="1580" height="420" rx="12" fill="#161b22" stroke="#30363d"/>
+  <text x="850" y="2170" text-anchor="middle" fill="#58a6ff" font-size="14" font-weight="700">📋 Vollständige Programmabläufe – Alle Einstiegspunkte</text>
+
+  <text x="80" y="2200" fill="#f0883e" font-size="12" font-weight="600">🔸 Ablauf 1: Erstbesuch (nicht authentifiziert)</text>
+  <text x="100" y="2218" fill="#c9d1d9" font-size="11">Browser → GET / → SecurityConfig (permitAll) → index.html (Startseite)</text>
+  <text x="100" y="2234" fill="#c9d1d9" font-size="11">Browser → GET /login → SecurityConfig (permitAll) → OAuth2-Login-Seite → GitHub OAuth2 Provider</text>
+
+  <text x="80" y="2260" fill="#da3633" font-size="12" font-weight="600">🔸 Ablauf 2: OAuth2-Login &amp; Rollenermittlung</text>
+  <text x="100" y="2278" fill="#c9d1d9" font-size="11">GitHub Callback → AppUserService.loadUser() → getRole(): Admin(Props)? → Professor(DB)? → Student(DB)? → Auto-Create Student</text>
+  <text x="100" y="2294" fill="#c9d1d9" font-size="11">→ ManagedAuthorities (ROLE_*) → GrantedAuthority setzen →

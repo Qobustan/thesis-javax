@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="de" data-bs-theme="auto" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herzlich willkommen!</title>
+  <meta name="author" content="Yavuzâlp Dal">
+  <meta name="theme-color" content="#712cf9">
+
+  <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/sign-in.css" rel="stylesheet">
+  <script src="/bootstrap/js/color-modes.js"></script>
+  <link rel="icon" href="/bootstrap/images/bootstrap-logo.svg">
+</head>
+<body class="py-4 bg-body-tertiary">
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 px-3">
+  <a class="navbar-brand" href="/">Game of Advisors</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item"><a class="nav-link" href="/profiles/profilseite_professor">Mein Profil</a></li>
+      <li class="nav-item"><a class="nav-link" href="/professoren">Alle Betreuer</a></li>
+    </ul>
+    <a href="/logout" class="btn btn-outline-secondary btn-sm">Abmelden</a>
+  </div>
+</nav>
+
+<main class="container-fluid ps-3 pe-4">
+
+<h1>Herzlich willkommen im Betreuerportal!</h1>
+
+<p>
+  Diese Plattform soll Dir dabei helfen, Studenten f&uuml;r Bachelorarbeiten zu finden und zu betreuen.
+  Sollte es Dein erster Besuch sein, kannst Du gerne einen Blick in unsere
+  <a href="/dokumentation/projektdokumentation_arc42.html">Dokumentation</a> werfen.
+</p>
+
+<section aria-labelledby="kontakt">
+  <h2 id="kontakt">Ihre hinterlegten Kontaktdaten</h2>
+
+  <div role="group" aria-label="Kontaktdaten">
+    <h3>
+      <span class="fw-normal">Akademischer Titel:</span>
+      <span class="visually-hidden"> </span>
+      <span th:text="${title}">Prof. Dr.</span>
+    </h3>
+    <h3>
+      <span class="fw-normal">Vorname:</span>
+      <span class="visually-hidden"> </span>
+      <span th:text="${vorname}">Maxim</span>
+    </h3>
+    <h3>
+      <span class="fw-normal">Nachname:</span>
+      <span class="visually-hidden"> </span>
+      <span th:text="${nachname}">Ovsyannikov</span>
+    </h3>
+    <h3>
+      <span class="fw-normal">E-Mail:</span>
+      <span class="visually-hidden"> </span>
+      <a th:href="'mailto:' + ${email}" th:text="${email}">maxim@example.ua</a>
+    </h3>
+    <h3>
+      <span class="fw-normal">Lehrstuhl / Institut:</span>
+      <span class="visually-hidden"> </span>
+      <span th:text="${department}">Lehrstuhl für Theoretische Informatik</span>
+    </h3>
+    <h3>
+      <span class="fw-normal">Büro:</span>
+      <span class="visually-hidden"> </span>
+      <span th:text="${office}">S1.123</span>
+    </h3>
+    <h3>
+      <span class="fw-normal">Telefon:</span>
+      <span class="visually-hidden"> </span>
+      <span th:text="${phone}">+49 123 456789</span>
+    </h3>
+  </div>
+</section>
+
+<section aria-labelledby="research">
+  <h2 id="research">Forschung / Betreuungsschwerpunkte</h2>
+  <p th:text="${researchSummary}">Kurzbeschreibung Ihrer Forschung und Betreuungsinteressen...</p>
+</section>
+
+<section aria-labelledby="fachgebiete">
+  <h2 id="fachgebiete">Fachgebiete</h2>
+
+  <table class="table table-bordered">
+    <thead>
+    <tr>
+      <th scope="col">Fachgebiet</th>
+      <th scope="col">Aktion</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="f : ${fachgebiete}">
+      <td th:text="${f}">Korrektheitsbeweise</td>
+      <td>
+        <form th:action="@{/professor/removeFachgebiet}" method="post" class="d-inline">
+          <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+          <input type="hidden" name="fachgebiet" th:value="${f}"/>
+          <button class="btn btn-danger btn-sm" type="submit">Löschen</button>
+        </form>
+      </td>
+    </tr>
+    <tr th:if="${fachgebiete == null or #lists.isEmpty(fachgebiete)}">
+      <td colspan="2" class="text-muted">Keine Fachgebiete hinterlegt.</td>
+    </tr>
+    </tbody>
+
+    <tfoot>
+    <tr>
+      <td colspan="2">
+        <form th:action="@{/professor/addFachgebiet}" method="post" class="d-flex gap-2">
+          <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+          <label for="neues-fachgebiet" class="visually-hidden">Fachgebiet</label>
+          <input id="neues-fachgebiet" name="fachgebiet" type="text" class="form-control" required>
+          <button class="btn btn-primary btn-sm" type="submit">Hinzufügen</button>
+        </form>
+      </td>
+    </tr>
+    </tfoot>
+  </table>
+</section>
+
+<section aria-labelledby="schwerpunkte">
+  <h2 id="schwerpunkte">Ihre Schwerpunkte</h2>
+
+  <table class="table table-bordered">
+    <thead>
+    <tr>
+      <th scope="col">Schwerpunkt</th>
+      <th scope="col">Aktion</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="s : ${schwerpunkte}">
+      <td th:text="${s}">Komplexitätstheorie</td>
+      <td>
+        <form th:action="@{/professor/removeSchwerpunkt}" method="post" class="d-inline">
+          <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+          <input type="hidden" name="schwerpunkt" th:value="${s}"/>
+          <button class="btn btn-danger btn-sm" type="submit">Löschen</button>
+        </form>
+      </td>
+    </tr>
+    <tr th:if="${schwerpunkte == null or #lists.isEmpty(schwerpunkte)}">
+      <td colspan="2" class="text-muted">Keine Schwerpunkte hinterlegt.</td>
+    </tr>
+    </tbody>
+
+    <tfoot>
+    <tr>
+      <td colspan="2">
+        <form th:action="@{/professor/addSchwerpunkt}" method="post" class="d-flex gap-2">
+          <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+          <label for="neuer-schwerpunkt" class="visually-hidden">Schwerpunkt</label>
+          <input id="neuer-schwerpunkt" name="schwerpunkt" type="text" class="form-control" required>
+          <button class="btn btn-primary btn-sm" type="submit">Hinzufügen</button>
+        </form>
+      </td>
+    </tr>
+    </tfoot>
+  </table>
+</section>
+
+<section aria-labelledby="dateien">
+  <h2 id="dateien">Ihre hinterlegten Dateien</h2>
+
+  <div th:if="${cvFilename != null}">
+    <p>Hochgeladene Datei:
+      <a th:href="@{/files/professor/cv/{filename}(filename=${cvFilename})}" th:text="${cvFilename}">cv.pdf</a>
+    </p>
+  </div>
+
+  <form th:action="@{/professor/uploadCv}" method="post" enctype="multipart/form-data">
+    <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+    <label for="datei-upload" class="visually-hidden">Datei auswählen</label>
+    <input id="datei-upload" type="file" name="cv" class="form-control mb-2" accept=".pdf,.zip,.md,.doc,.docx">
+    <button type="submit" class="btn btn-success">Hochladen / Ersetzen</button>
+  </form>
+</section>
+
+<section aria-labelledby="themen">
+  <h2 id="themen">Ihre vorgeschlagenen Bachelorarbeitsthemen</h2>
+
+  <table class="table table-bordered">
+    <thead>
+    <tr>
+      <th scope="col">Thema</th>
+      <th scope="col">Aktion</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="t : ${topics}">
+      <td th:text="${t}">Brouwer'scher Fixpunktsatz</td>
+      <td>
+        <form th:action="@{/professor/removeTopic}" method="post" class="d-inline">
+          <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+          <input type="hidden" name="topic" th:value="${t}"/>
+          <button class="btn btn-danger btn-sm" type="submit">Löschen</button>
+        </form>
+      </td>
+    </tr>
+    <tr th:if="${topics == null or #lists.isEmpty(topics)}">
+      <td colspan="2" class="text-muted">Keine Themen hinterlegt.</td>
+    </tr>
+    </tbody>
+
+    <tfoot>
+    <tr>
+      <td colspan="2">
+        <form th:action="@{/professor/addTopic}" method="post" class="d-flex gap-2">
+          <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+          <label for="neues-thema" class="visually-hidden">Thema</label>
+          <input id="neues-thema" name="topic" type="text" class="form-control" required>
+          <button class="btn btn-primary btn-sm" type="submit">Hinzufügen</button>
+        </form>
+      </td>
+    </tr>
+    </tfoot>
+  </table>
+</section>
+
+<section aria-labelledby="links">
+  <h2 id="links">Ihre Profillinks</h2>
+
+  <table class="table table-bordered">
+    <thead>
+    <tr>
+      <th scope="col">Link</th>
+      <th scope="col">Aktion</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="link : ${profileLinks}">
+      <td>
+        <a th:href="${link.url()}" th:text="${link.displayText()}">Beispiel-Link</a>
+      </td>
+      <td>
+        <form th:action="@{/professor/removeLink}" method="post" class="d-inline">
+          <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+          <input type="hidden" name="url" th:value="${link.url()}"/>
+          <button class="btn btn-danger btn-sm" type="submit">Löschen</button>
+        </form>
+      </td>
+    </tr>
+    <tr th:if="${profileLinks == null or #lists.isEmpty(profileLinks)}">
+      <td colspan="2" class="text-muted">Keine Links hinterlegt.</td>
+    </tr>
+    </tbody>
+
+    <tfoot>
+    <tr>
+      <td colspan="2">
+        <form th:action="@{/professor/addLink}" method="post" class="d-flex gap-2">
+          <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+          <label for="neuer-link-url" class="visually-hidden">URL</label>
+          <input id="neuer-link-url" name="url" type="url" class="form-control" placeholder="https://..." required>
+          <label for="neuer-link-text" class="visually-hidden">Anzeigetext</label>
+          <input id="neuer-link-text" name="displayText" type="text" class="form-control" placeholder="Anzeigetext" required>
+          <button class="btn btn-primary btn-sm" type="submit">Hinzufügen</button>
+        </form>
+      </td>
+    </tr>
+    </tfoot>
+  </table>
+</section>
+
+</main>
+<script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

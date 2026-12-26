@@ -1,0 +1,77 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class AccessSecurityTests
+class AdminManagerController
+class AdministratorManager
+class AllTestsSuite
+class AppUserService
+class ArchUnitTests
+annotation ContextBootClassesConfigurator << annotation >>
+class DpkgHelper
+class ErrorControllerTest
+class Error_controller
+annotation Example << annotation >>
+annotation ExampleClass << annotation >>
+annotation External << annotation >>
+class FlowGenerator
+annotation ForIDE << annotation >>
+class FrontendPageDocumentGenerator
+annotation FrontendTests << annotation >>
+class GameOfAdvistorsApplication
+class GameOfAdvistorsApplicationTests
+annotation InactiveBean << annotation >>
+annotation LazyBean << annotation >>
+annotation LazyResource << annotation >>
+annotation Legacy << annotation >>
+class LoginHistoryLogger
+class LoginIndexElementsPresenceTests
+class LoginRegisterFrontendPresenceLoader
+class LoginRegisterFrontendPresenceTests
+class Login_manager
+enum ManagedAuthorities << enumeration >>
+annotation ProductiveExample << annotation >>
+class ProfessorManagerController
+class Register_manager
+class SecurityConfig
+class SecurityConfigManager
+annotation SemiDocumented << annotation >>
+class ServletInitializer
+annotation SpringBootApplicationDictionary << annotation >>
+class StudentManagerController
+class UnknownManagerController
+class UserRolesManagerController
+class UserRolesManagerService
+class UserRolesManagerServiceTest
+class build
+class settings
+class spotless
+
+ContextBootClassesConfigurator       -[#999900,dotted]-  SemiDocumented                      
+Example                              -[#999900,dotted]-  SemiDocumented                      
+ExampleClass                         -[#999900,dotted]-  SemiDocumented                      
+External                             -[#999900,dotted]-  SemiDocumented                      
+FlowGenerator                        -[#999900,dotted]-  Legacy                              
+ForIDE                               -[#999900,dotted]-  SemiDocumented                      
+FrontendPageDocumentGenerator        -[#999900,dotted]-  ContextBootClassesConfigurator      
+FrontendPageDocumentGenerator        -[#999900,dotted]-  SemiDocumented                      
+FrontendTests                        -[#999900,dotted]-  ContextBootClassesConfigurator      
+FrontendTests                        -[#999900,dotted]-  SemiDocumented                      
+GameOfAdvistorsApplication           -[#999900,dotted]-  SpringBootApplicationDictionary     
+LazyBean                             -[#999900,dotted]-  SemiDocumented                      
+LazyResource                         -[#999900,dotted]-  SemiDocumented                      
+Legacy                               -[#999900,dotted]-  SemiDocumented                      
+LoginIndexElementsPresenceTests      -[#999900,dotted]-  FrontendTests                       
+LoginIndexElementsPresenceTests      -[#000082,plain]-^  LoginRegisterFrontendPresenceLoader 
+LoginRegisterFrontendPresenceLoader  -[#999900,dotted]-  ContextBootClassesConfigurator      
+LoginRegisterFrontendPresenceLoader  -[#999900,dotted]-  SemiDocumented                      
+LoginRegisterFrontendPresenceTests   -[#999900,dotted]-  FrontendTests                       
+LoginRegisterFrontendPresenceTests   -[#000082,plain]-^  LoginRegisterFrontendPresenceLoader 
+Login_manager                        -[#999900,dotted]-  Legacy                              
+ManagedAuthorities                   -[#999900,dotted]-  SemiDocumented                      
+SecurityConfig                       -[#000082,plain]-^  SecurityConfigManager               
+UserRolesManagerService              -[#999900,dotted]-  SemiDocumented                      
+@enduml

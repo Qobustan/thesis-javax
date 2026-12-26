@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>GitHub Languages — vollständige Visualisierung</title>
+  <style>
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:20px;color:#111;background:#fff}
+    header{margin-bottom:12px}
+    input, button, select {font-size:14px;padding:6px;margin:4px 0}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:18px}
+    .panel{border:1px solid #e6e6e6;padding:12px;border-radius:8px;background:#fbfbfb}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+    th{background:#f4f6f8}
+    .small{font-size:13px;color:#666}
+    .note{background:#fff8db;border:1px solid #f0e1a3;padding:8px;border-radius:6px}
+    @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  </style>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Vollständige Sprachen‑Aufschlüsselung eines GitHub‑Repos</h1>
+    <p class="small">Zeigt alle Sprachen (Bytes & Prozent) — unabhängig davon, wie GitHub UI "Other" gruppiert.</p>
+  </header>
+
+  <div class="panel">
+    <label>Repository (owner/repo):</label><br/>
+    <input id="repoInput" type="text" value="hhu-propra2-ws25/thesis-javax" style="width:320px"/>
+    <div style="margin-top:8px">
+      <label>Optional: GitHub Personal Access Token (für private Repos / höhere Rate Limits)</label><br/>
+      <input id="tokenInput" type="password" placeholder="ghp_xxx (optional)" style="width:320px"/>
+    </div>
+    <div style="margin-top:8px">
+      <button id="fetchBtn">Sprachen laden</button>
+      <button id="demoBtn">Beispiel‑Curl anzeigen</button>
+    </div>
+    <div id="status" class="small" style="margin-top:8px"></div>
+  </div>
+
+  <div class="grid" style="margin-top:14px">
+    <div class="panel">
+      <h3>Diagramme</h3>
+      <canvas id="pieChart" style="max-height:360px"></canvas>
+      <canvas id="barChart" style="margin-top:14px;max-height:280px"></canvas>
+    </div>
+
+    <aside class="panel">
+      <h3>Details / Tabelle</h3>
+      <div id="summary" class="small"></div>
+      <table id="langTable">
+        <thead><tr><th>Sprache</th><th>Bytes</th><th>%</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div style="margin-top:10px" class="note">
+        Hinweis: Die GitHub API liefert die vollständige Liste aller Sprachen (Bytes). Diese Seite zeigt sie unverfälscht — ohne „Other“-Aggregation.
+      </div>
+    </aside>
+  </div>
+
+  <footer style="margin-top:14px" class="small">
+    API‑Endpoint: <code>GET https://api.github.com/repos/{owner}/{repo}/languages</code><br/>
+    Unauthenticated requests sind rate‑limitiert (60/h). Mit Token deutlich höher. Die Seite läuft lokal; kein Daten werden extern gespeichert.
+  </footer>
+
+<script>
+async function fetchLanguages(repo, token) {
+  const url = `https://api.github.com/repos/${repo}/languages`;
+  const headers = { "Accept": "application/vnd.github.v3+json" };
+  if (token) headers["Authorization"] = "token " + token;
+  const res = await fetch(url, { headers });
+  if (!res.ok) {
+    const txt = await res.text();
+    throw new Error(`GitHub API Fehler ${res.status}: ${txt}`);
+  }
+  const data = await res.json();
+  return data; // { "Java": 12345, "HTML": 2345, ... }
+}
+
+function formatBytes(n) {
+  if (n === null || n === undefined) return "";
+  if (n === 0) return "0 B";
+  const units = ["B","KB","MB","GB"];
+  const i = Math.floor(Math.log(n)/Math.log(1024));
+  return (n / Math.pow(1024, i)).toFixed(2) + " " + units[i];
+}
+
+function renderTableAndCharts(data) {
+  const tbody = document.querySelector("#langTable tbody");
+  tbody.innerHTML = "";
+  const entries = Object.entries(data).sort((a,b)=>b[1]-a[1]);
+  const total = entries.reduce((s, e)=> s + e[1], 0) || 1;
+  document.getElementById("summary").innerText = `Gesamt: ${total} Bytes (${entries.length} Sprachen)`;
+  const labels = entries.map(e=>e[0]);
+  const values = entries.map(e=>e[1]);
+  // fill table
+  for (const [lang, bytes] of entries) {
+    const tr = document.createElement("tr");
+    const pct = (bytes/total*100);
+    tr.innerHTML = `<td>${lang}</td><td>${bytes.toLocaleString()} (${formatBytes(bytes)})</td><td>${pct.toFixed(2)}%</td>`;
+    tbody.appendChild(tr);
+  }
+
+  // Chart.js: pie and bar
+  if (window._pieChart) window._pieChart.destroy();
+  if (window._barChart) window._barChart.destroy();
+
+  const ctxPie = document.getElementById("pieChart").getContext("2d");
+  window._pieChart = new Chart(ctxPie, {
+    type: 'pie',
+    data: {
+      labels,
+      datasets: [{
+        data: values,
+        backgroundColor: labels.map((_,i)=>`hsl(${i*37 % 360} 65% 55%)`)
+      }]
+    },
+    options: {
+      plugins: {
+        legend: { position: 'right' },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.label}: ${ctx.formattedValue} bytes (${(ctx.raw/total*100).toFixed(2)}%)`
+          }
+        }
+      }
+    }
+  });
+
+  const ctxBar = document.getElementById("barChart").getContext("2d");
+  window._barChart = new Chart(ctxBar, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Bytes',
+        data: values,
+        backgroundColor: labels.map((_,i)=>`hsl(${i*37 % 360} 65% 45%)`)
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      scales: { x: { beginAtZero:true } },
+      plugins: { legend: { display: false } }
+    }
+  });
+}
+
+document.getElementById("fetchBtn").addEventListener("click", async ()=>{
+  const repo = document.getElementById("repoInput").value.trim();
+  const token = document.getElementById("tokenInput").value.trim();
+  const status = document.getElementById("status");
+  status.innerText = "Lade ...";
+  try {
+    const data = await fetchLanguages(repo, token || null);
+    if (!data || Object.keys(data).length===0) {
+      status.innerText = "Keine Sprachen gefunden oder Repo leer.";
+      renderTableAndCharts({});
+      return;
+    }
+    status.innerText = "Erfolgreich geladen.";
+    renderTableAndCharts(data);
+  } catch (err) {
+    status.innerText = "Fehler: " + err.message;
+    console.error(err);
+  }
+});
+
+document.getElementById("demoBtn").addEventListener("click", ()=>{
+  const repo = document.getElementById("repoInput").value.trim();
+  alert(`Curl-Beispiel:\ncurl -H "Accept: application/vnd.github.v3+json" https://api.github.com/repos/${repo}/languages\n\nFür private Repos:\ncurl -H "Authorization: token <TOKEN>" -H "Accept: application/vnd.github.v3+json" https://api.github.com/repos/${repo}/languages`);
+});
+</script>
+</body>
+</html>

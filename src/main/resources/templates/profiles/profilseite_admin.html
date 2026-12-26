@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="'Profilseite von ' + ${admin}"></title>
+
+  <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <script src="/bootstrap/js/color-modes.js"></script>
+  <link rel="icon" href="/bootstrap/images/bootstrap-logo.svg">
+
+  <style>
+    body {
+      min-height: 100vh;
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 40px;
+      padding: 30px;
+    }
+
+    @media (max-width: 1200px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .debug-value {
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: monospace;
+      font-size: 0.85rem;
+      background: rgba(0,0,0,0.04);
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    .debug-null {
+      color: #dc3545;
+      font-style: italic;
+    }
+
+    .copy-btn {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+    }
+
+    .search-input {
+      max-width: 350px;
+    }
+
+  </style>
+</head>
+
+<body class="bg-body-tertiary">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3 mb-3">
+  <a class="navbar-brand" href="/">Game of Advisors</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item"><a class="nav-link" href="/profiles/profilseite_admin">Admin-Bereich</a></li>
+      <li class="nav-item"><a class="nav-link" href="/professoren">Alle Betreuer</a></li>
+    </ul>
+    <span class="navbar-text me-3 text-white" th:text="'Eingeloggt als: ' + ${admin}"></span>
+    <a href="/logout" class="btn btn-outline-light btn-sm">Abmelden</a>
+  </div>
+</nav>
+
+<div class="admin-layout">
+
+  <!-- LINKER ADMIN-BEREICH -->
+  <div>
+
+    <h2 class="h4 mb-4">Administratorbereich</h2>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+
+        <h5 class="mb-3">Betreuerrolle zuweisen</h5>
+
+        <form action="/administrator/giveProfessorRole" method="post">
+          <input th:name="${_csrf.parameterName}"
+                 th:value="${_csrf.token}" type="hidden"/>
+
+          <label>
+            <input type="text"
+                   name="betreuerID"
+                   class="form-control mb-3"
+                   placeholder="Betreuer-ID"
+                   required>
+          </label>
+
+          <button class="btn btn-primary w-100 mb-2">
+            Zuweisen
+          </button>
+
+          <button type="button"
+                  onclick="window.location.reload()"
+                  class="btn btn-secondary w-100">
+            Neu laden
+          </button>
+        </form>
+
+        <hr class="my-3">
+
+        <h5 class="mb-3">Betreuerrolle entziehen</h5>
+
+        <form action="/administrator/removeProfessorRole" method="post">
+          <input th:name="${_csrf.parameterName}"
+                 th:value="${_csrf.token}" type="hidden"/>
+
+          <label>
+            <input type="text"
+                   name="betreuerID"
+                   class="form-control mb-3"
+                   placeholder="Betreuer-ID"
+                   required>
+          </label>
+
+          <button class="btn btn-danger w-100">
+            Entziehen
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+
+        <h5 class="mb-3">Wartungszugriff</h5>
+
+        <a href="/registrierung/registrierung_student" class="btn btn-outline-primary w-100 mb-2">Student Registrierung</a>
+        <a href="/profiles/profilseite_student" class="btn btn-outline-primary w-100 mb-2">Student Profil</a>
+        <a href="/registrierung/registrierung_professor" class="btn btn-outline-primary w-100 mb-2">Professor Registrierung</a>
+        <a href="/profiles/profilseite_professor" class="btn btn-outline-primary w-100 mb-2">Professor Profil</a>
+        <a href="/registrierung/registrierung_administrator" class="btn btn-outline-primary w-100">Admin Registrierung</a>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RECHTER DEBUG-BEREICH -->
+  <div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 mb-0">Debug-Attribute</h2>
+
+      <label for="searchInput">
+
+      </label><input type="text"
+                                              id="searchInput"
+                                              class="form-control search-input"
+                                              placeholder="Attribute filtern...">
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+
+        <div class="table-responsive">
+          <table class="table table-striped mb-0"
+                 style="table-layout: fixed; width:100%;">
+
+            <thead class="table-light">
+            <tr>
+              <th style="width:25%;">Attribute</th>
+              <th style="width:75%;">Value</th>
+            </tr>
+            </thead>
+
+            <tbody id="debugTable">
+
+            <tr th:each="var : ${#vars.getVariableNames()}">
+              <td class="attr-name" th:text="${var}"></td>
+              <td>
+                <div class="d-flex justify-content-end mb-1">
+                  <button class="btn btn-sm btn-outline-secondary copy-btn">
+                    Copy
+                  </button>
+                </div>
+                <div class="debug-value format-json"
+                     th:text="${#vars.getVariable(var)}"></div>
+              </td>
+            </tr>
+
+            <!-- session -->
+            <tr class="table-warning"
+                data-bs-toggle="collapse"
+                data-bs-target="#sessionRow"
+                style="cursor:pointer;">
+              <td colspan="2"><strong>session (anzeigen/verbergen)</strong></td>
+            </tr>
+
+            <tr id="sessionRow" class="collapse">
+              <td>session</td>
+              <td>
+                <div class="debug-value format-json"
+                     th:text="${#vars.getVariable('session')}"></div>
+              </td>
+            </tr>
+
+            <!-- application -->
+            <tr class="table-warning"
+                data-bs-toggle="collapse"
+                data-bs-target="#applicationRow"
+                style="cursor:pointer;">
+              <td colspan="2"><strong>application (anzeigen/verbergen)</strong></td>
+            </tr>
+
+            <tr id="applicationRow" class="collapse">
+              <td>application</td>
+              <td>
+                <div class="debug-value format-json"
+                     th:text="${#vars.getVariable('application')}"></div>
+              </td>
+            </tr>
+
+            </tbody>
+
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // JSON formatieren + null markieren
+  document.querySelectorAll(".format-json").forEach(el => {
+    const text = el.innerText.trim();
+
+    if (!text || text === "null") {
+      el.innerHTML = "<span class='debug-null'>null</span>";
+      return;
+    }
+
+    try {
+      const obj = JSON.parse(text);
+      el.textContent = JSON.stringify(obj, null, 2);
+    } catch(e) {}
+  });
+
+  // Copy Buttons
+  document.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", function() {
+      const value = this.closest("td").querySelector(".debug-value").innerText;
+      navigator.clipboard.writeText(value);
+      this.innerText = "✓";
+      setTimeout(() => this.innerText = "Copy", 1000);
+    });
+  });
+
+  // Suchfunktion
+  document.getElementById("searchInput").addEventListener("keyup", function() {
+    const filter = this.value.toLowerCase();
+    document.querySelectorAll("#debugTable tr").forEach(row => {
+      const attr = row.querySelector(".attr-name");
+      if (!attr) return;
+      row.style.display = attr.innerText.toLowerCase().includes(filter)
+        ? ""
+        : "none";
+    });
+  });
+</script>
+
+</body>
+</html>

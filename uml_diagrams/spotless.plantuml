@@ -1,0 +1,59 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class AccessSecurityTests
+class AdminManagerController
+class AdministratorManager
+class AllTestsSuite
+class AppUserService
+class ArchUnitTests
+annotation ContextBootClassesConfigurator << annotation >>
+class DpkgHelper
+class ErrorControllerTest
+class Error_controller
+annotation External << annotation >>
+class FlowGenerator
+annotation ForIDE << annotation >>
+annotation FrontendTests << annotation >>
+class GameOfAdvistorsApplication
+class GameOfAdvistorsApplicationTests
+annotation InactiveBean << annotation >>
+class LoginHistoryLogger
+class Login_manager
+enum ManagedAuthorities << enumeration >>
+annotation ProductiveExample << annotation >>
+class ProfessorManagerController
+class Register_manager
+class SecurityConfig
+class SecurityConfigManager
+class ServletInitializer
+class StudentManagerController
+class UnknownManagerController
+class UserRolesManagerController
+class UserRolesManagerService
+class UserRolesManagerServiceTest
+class build
+class node3 as "package  de.hhu.javax.gameofadvistors.boot.annotations" << package >>
+class node20 as "package  de.hhu.javax.gameofadvistors.jsoup_html_tests.frontend_tests" << package >>
+class node39 as "package  de.hhu.javax.gameofadvistors.jsoup_html_tests.presence_loader_resources" << package >>
+class node36 as "package  de.hhu.javax.gameofadvistors.shared_resources.annotations" << package >>
+class node14 as "package  de.hhu.javax.gameofadvistors.test_annotations.example" << package >>
+class node13 as "package  static.bootstrap" << package >>
+class node45 as "package  static.css" << package >>
+class node42 as "package  static.dokumentation" << package >>
+class node46 as "package  static.jquery" << package >>
+class node41 as "package  static.js" << package >>
+class node0 as "package  templates.profiles" << package >>
+class node5 as "package  templates.registrierung" << package >>
+class node16 as "package  templates.thymeleaf_optical_templates" << package >>
+interface node30 as "package-info" << interface >>
+class settings
+class spotless
+
+ArchUnitTests                    -[#999900,dotted]-  ForIDE                          
+FrontendTests                    -[#999900,dotted]-  ContextBootClassesConfigurator  
+SecurityConfig                   -[#000082,plain]-^  SecurityConfigManager           
+@enduml

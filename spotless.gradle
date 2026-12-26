@@ -1,0 +1,44 @@
+spotless {
+   java {
+      target fileTree('.') {
+            include '**/*.java'
+            exclude '**/build/**', '**/build-*/**', '**/bin/**'
+            // Exclude files using _ as lambda parameter (Java 22+ feature not supported by google-java-format)
+            exclude '**/authentification/security/security_config/SecurityConfig.java'
+            exclude '**/config/SecurityConfig.java'
+      }
+      // toggleOffOn() - Disabled due to conflict with _ as lambda parameter in Java 22+
+      googleJavaFormat()
+      removeUnusedImports()
+      trimTrailingWhitespace()
+      endWithNewline()
+   }
+   groovyGradle {
+      target fileTree('.') {
+            include '**/*.gradle'
+            exclude '**/build/**', '**/build-*/**'
+      }
+      greclipse()
+       leadingTabsToSpaces(4)
+      trimTrailingWhitespace()
+      endWithNewline()
+   }
+   format 'xml', {
+      target fileTree('.') {
+            include '**/*.xml'
+            exclude '**/build/**', '**/build-*/**'
+      }
+      trimTrailingWhitespace()
+       leadingTabsToSpaces(2)
+      endWithNewline()
+   }
+   format 'misc', {
+      target fileTree('.') {
+            include '**/*.md', '**/.gitignore'
+            exclude '**/build/**', '**/build-*/**'
+      }
+      trimTrailingWhitespace()
+       leadingTabsToSpaces(2)
+      endWithNewline()
+   }
+}

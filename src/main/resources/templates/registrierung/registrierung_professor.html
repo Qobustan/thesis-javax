@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrierung (Professor)</title>
+  <meta name="author" content="Yavuzâlp Dal">
+  <meta name="theme-color" content="#712cf9">
+
+  <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/sign-in.css" rel="stylesheet">
+
+  <script src="/bootstrap/js/color-modes.js"></script>
+  <link rel="icon" href="/bootstrap/images/bootstrap-logo.svg">
+</head>
+<body class="d-flex align-items-center py-4 bg-body-tertiary">
+<main class="form-signin w-100 m-auto" style="max-width: 999px;">
+  <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+    <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center" id="bd-theme" type="button"
+            data-bs-toggle="dropdown" aria-expanded="false" aria-label="Designmodus wechseln">
+      <svg class="bi my-1 theme-icon-active" aria-hidden="true"><use href="#circle-half"/></svg>
+      <span class="visually-hidden" id="bd-theme-text">Designmodus wechseln</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+      <li>
+        <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light">
+          <img src="/bootstrap/images/sun-fill.svg" alt="Hellmodus" width="16" height="16">
+          &ensp; Hell
+          <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark">
+          <img src="/bootstrap/images/moon-stars-fill.svg" alt="Dunkelmodus" width="16" height="16">
+          &ensp; Dunkel
+          <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto">
+          <img src="/bootstrap/images/circle-half.svg" alt="Automatische Auswahl (Dunkel oder Hell)" width="16" height="16">
+          &ensp; Automatisch
+          <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <form action="/post_first_login_professor" method="post" enctype="multipart/form-data">
+    <!-- Thymeleaf CSRF template: -->
+    <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+
+    <h1 class="h3 mb-3 fw-normal text-center">Registrierung (Professor)</h1>
+
+    <div class="mb-3">
+      <label for="title" class="form-label">Akademischer Titel</label>
+      <input type="text" id="title" name="title" class="form-control" placeholder="z. B. Prof. Dr." />
+    </div>
+
+    <div class="row g-2">
+      <div class="col-md-6 mb-3">
+        <label for="firstname" class="form-label">Vorname</label>
+        <input type="text" id="firstname" name="firstname" class="form-control" required />
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="lastname" class="form-label">Nachname</label>
+        <input type="text" id="lastname" name="lastname" class="form-control" required />
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">E-Mail</label>
+      <input type="email" id="email" name="email" class="form-control" placeholder="name@uni.de" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="password" class="form-label">Passwort</label>
+      <input type="password" id="password" name="password" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="department" class="form-label">Lehrstuhl / Institut</label>
+      <input type="text" id="department" name="department" class="form-control" />
+    </div>
+
+    <div class="row g-2">
+      <div class="col-md-6 mb-3">
+        <label for="office" class="form-label">Büro</label>
+        <input type="text" id="office" name="office" class="form-control" />
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="phone" class="form-label">Telefon</label>
+        <input type="tel" id="phone" name="phone" class="form-control" />
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="research-summary" class="form-label">Kurzbeschreibung der Forschung / Betreuungsschwerpunkte</label>
+      <textarea id="research-summary" name="researchSummary" rows="4" class="form-control" placeholder="Kurz über Ihre Forschung und Betreuungsinteressen..." required></textarea>
+    </div>
+
+    <fieldset class="mb-3">
+      <legend class="form-label">Fachgebiete (Auswahl)</legend>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="fg1" name="fachgebiete" value="Theoretische Informatik">
+        <label class="form-check-label" for="fg1">Theoretische Informatik</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="fg2" name="fachgebiete" value="Algorithmen">
+        <label class="form-check-label" for="fg2">Algorithmen</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="fg3" name="fachgebiete" value="Formale Verifikation">
+        <label class="form-check-label" for="fg3">Formale Verifikation</label>
+      </div>
+      <div class="mt-2">
+        <label for="other-fachgebiet" class="visually-hidden">Weiteres Fachgebiet</label>
+        <input id="other-fachgebiet" name="otherFachgebiet" type="text" class="form-control" placeholder="Weiteres Fachgebiet hinzufügen" />
+      </div>
+    </fieldset>
+
+    <div class="mb-3">
+      <label for="topics" class="form-label">Vorgeschlagene Bachelorarbeitsthemen (Kommagetrennt)</label>
+      <input id="topics" name="topics" type="text" class="form-control" placeholder="Beispielthema 1, Beispielthema 2" />
+    </div>
+
+    <div class="mb-3">
+      <label for="cv" class="form-label">Lebenslauf / Lehrstuhldokument (PDF, DOCX)</label>
+      <input id="cv" name="cv" type="file" class="form-control" accept=".pdf,.doc,.docx" />
+    </div>
+
+    <div class="mb-3 form-text">
+      Hinweis: Pflichtfelder sind mit einem Stern (*) gekennzeichnet.
+    </div>
+
+    <div class="d-grid">
+      <button type="submit" class="btn btn-primary btn-lg">Registrieren</button>
+    </div>
+  </form>
+</main>
+
+<script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

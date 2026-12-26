@@ -1,0 +1,14 @@
+Zur Sicherheit hier sämtliche Codequellen, an die wir uns während der Entwicklung dieses Projektes angelehnt haben (nicht KI):
+- Teile vom Bootstrap-Code sowie Code aus einigen Bootstrap-Beispielen
+- Einige Beispiele aus W3Schools sowie den Links aus den Wochenblättern
+- wpilib
+- Eslint (Dokumentation)
+- Stylelint (Dokumentation)
+- Mockito's Dokumentation
+- Offizielle robots.txt von Google
+- Formatierungseinstellungsdatei angelehnt an die von Penpot (Quellcode)
+- Eine Hand voll zufällig gefundener, öffentliche Repositories hier auf GitHub (siehe Versionsgeschichte)
+- Einzelne kleinere Templates (yml und Markdown von GitHub selber) abgewandelt und übernommen
+- Ferner auch Code aus dem Repository was ich (Yavuzâlp) für das Master-Seminar "Angewandte Statistik" entworfen hatte, wiederverwendet...
+-> aus Versehen mit @ in den Commit-Nachrichten annotiert; später inspiriert...
+- Zwei eigene (private) Repositories von mir (Yavuzâlp), die ich für andere Zwecken wie bspw. dem Master-Seminar "Angewandte Statistik" angelegt hatte...

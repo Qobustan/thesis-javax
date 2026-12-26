@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de" data-bs-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alle Betreuer</title>
+  <meta name="description" content="Übersicht aller Betreuer und ihrer Bachelorarbeitsthemen">
+  <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/sign-in.css" rel="stylesheet">
+  <script src="/bootstrap/js/color-modes.js"></script>
+  <link rel="icon" href="/bootstrap/images/bootstrap-logo.svg">
+</head>
+<body class="py-4 bg-body-tertiary">
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 px-3">
+  <a class="navbar-brand" href="/">Game of Advisors</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item"><a class="nav-link active" href="/professoren">Alle Betreuer</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+  <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+          id="bd-theme" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+          aria-label="Designmodus wechseln">
+    <svg class="bi my-1 theme-icon-active" aria-hidden="true"><use href="#circle-half"/></svg>
+    <span class="visually-hidden" id="bd-theme-text">Designmodus wechseln</span>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+    <li>
+      <button type="button" class="dropdown-item d-flex align-items-center"
+              data-bs-theme-value="light">
+        <img src="/bootstrap/images/sun-fill.svg" alt="Hellmodus" width="16" height="16">
+        &ensp; Hell
+        <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+      </button>
+    </li>
+    <li>
+      <button type="button" class="dropdown-item d-flex align-items-center"
+              data-bs-theme-value="dark">
+        <img src="/bootstrap/images/moon-stars-fill.svg" alt="Dunkelmodus" width="16" height="16">
+        &ensp; Dunkel
+        <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+      </button>
+    </li>
+    <li>
+      <button type="button" class="dropdown-item d-flex align-items-center active"
+              data-bs-theme-value="auto">
+        <img src="/bootstrap/images/circle-half.svg"
+             alt="Automatische Auswahl (Dunkel oder Hell)" width="16" height="16">
+        &ensp; Automatisch
+        <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+      </button>
+    </li>
+  </ul>
+</div>
+
+<main class="container-fluid ps-3 pe-4" style="max-width: 1400px;">
+
+  <h1>Alle Betreuer</h1>
+
+  <p>Hier findest Du eine Übersicht aller Betreuer, die Bachelorarbeitsthemen anbieten.</p>
+
+  <section aria-labelledby="filter-section">
+    <h2 id="filter-section" class="visually-hidden">Suche und Filter</h2>
+    <form method="get" action="/professoren" class="mb-4 d-flex gap-2 align-items-end">
+      <div>
+        <label for="tagFilter" class="form-label">Nach Fachgebiet filtern</label>
+        <input type="text" id="tagFilter" name="tag" class="form-control"
+               th:value="${tagFilter}" placeholder="z.B. Compilerbau">
+      </div>
+      <button type="submit" class="btn btn-primary">Filtern</button>
+      <a href="/professoren" class="btn btn-outline-secondary">Zurücksetzen</a>
+    </form>
+  </section>
+
+  <section aria-labelledby="professoren-liste">
+    <h2 id="professoren-liste" class="visually-hidden">Betreuer-Liste</h2>
+
+    <div th:if="${#lists.isEmpty(professoren)}" class="alert alert-info" role="alert">
+      Keine Betreuer gefunden.
+      <span th:if="${tagFilter != null}">
+        Versuche einen anderen Suchbegriff oder
+        <a href="/professoren">alle Betreuer anzeigen</a>.
+      </span>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="col" th:each="prof : ${professoren}">
+        <article class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title h5" th:text="${prof.firstName + ' ' + prof.name}">
+              Prof. Dr. Max Mustermann
+            </h3>
+
+            <p class="card-text text-muted" th:if="${prof.emailAddress != null}"
+               th:text="${prof.emailAddress}">
+              email@example.de
+            </p>
+
+            <div th:if="${!prof.subjectTagValues.isEmpty()}" class="mb-2">
+              <strong>Fachgebiete:</strong>
+              <ul class="list-unstyled mb-0">
+                <li th:each="tag : ${prof.subjectTagValues}">
+                  <span class="badge bg-secondary" th:text="${tag}">Tag</span>
+                </li>
+              </ul>
+            </div>
+
+            <div th:if="${!prof.topicTitles.isEmpty()}" class="mb-2">
+              <strong>Themen (<span th:text="${prof.topicTitles.size()}">0</span>):</strong>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item px-0 py-1"
+                    th:each="title : ${prof.topicTitles}"
+                    th:text="${title}">
+                  Thema
+                </li>
+              </ul>
+            </div>
+
+            <p th:if="${prof.topicTitles.isEmpty()}" class="text-muted fst-italic">
+              Noch keine Themen hinterlegt.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

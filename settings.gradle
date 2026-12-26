@@ -1,0 +1,24 @@
+// ------------------------------------------------------------
+// settings.gradle für unser Projekt "gameofadvistors"
+// ------------------------------------------------------------
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        google()
+    }
+    plugins {
+        id("java")
+    }
+}
+
+rootProject.name = "gameofadvistors"
+
+// ------------------------------------------------------------
+// Build-Cache (optional, für schnellere Builds)
+// ------------------------------------------------------------
+buildCache {
+    local {
+        enabled = true
+    }
+}

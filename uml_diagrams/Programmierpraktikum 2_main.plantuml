@@ -1,0 +1,259 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype polyline
+
+class node58 as "Registrierung/registrierung.html"
+class node49 as "Registrierung/registrierung_student.html"
+class node0 as "bootstrap-logo.svg"
+class node24 as "bootstrap.bundle.min.js"
+class node51 as "bootstrap.css"
+class node15 as "bootstrap.min.css"
+class node55 as "circle-half.svg"
+class node39 as "color-modes.js"
+class core
+class core
+class node22 as "css/arc42_doc.css"
+class node29 as "css/arc42_doc.css"
+class node13 as "css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700"
+class node27 as "dokumentation/projektdokumentation_arc42.html"
+class node35 as "dokumentation/projektdokumentation_arc42.html"
+class node16 as "font-awesome.min.css"
+class node9 as "html/index.html"
+class node1 as "images/arc42-logo.png"
+class node7 as "images/arc42-logo.png"
+class node3 as "jquery-3.7.1.min.js"
+class node10 as "js/bootstrap.esm.js" {
+   Popper: 
+}
+class node25 as "js/bootstrap.esm.js" {
+   Popper: 
+}
+class node45 as "js/bootstrap.esm.js" {
+   Popper: 
+}
+class node14 as "js/bootstrap.esm.min.js" {
+   Popper: 
+}
+class node34 as "js/bootstrap.esm.min.js" {
+   Popper: 
+}
+class node53 as "js/bootstrap.esm.min.js" {
+   Popper: 
+}
+class node5 as "js/bootstrap.js" {
+   core: 
+}
+class node28 as "js/bootstrap.js" {
+   core: 
+}
+class node41 as "js/bootstrap.js" {
+   core: 
+}
+class node11 as "js/bootstrap.min.js" {
+   core: 
+}
+class node43 as "js/bootstrap.min.js" {
+   core: 
+}
+class node48 as "js/bootstrap.min.js" {
+   core: 
+}
+class node2 as "moon-stars-fill.svg"
+class node36 as "node:fs"
+class node50 as "node:path"
+class node20 as "profiles/profilseite_admin.html"
+class node17 as "profiles/profilseite_professor.html"
+class node31 as "profiles/profilseite_student.html"
+class node44 as "profiles/profilseite_student.html"
+class node4 as "registrierung/registrierung.html"
+class node57 as "registrierung/registrierung_administrator.html"
+class node23 as "registrierung/registrierung_professor.html"
+class node38 as "registrierung/registrierung_student.html"
+class node56 as "registrierung/registrierung_student.html"
+class node52 as "sass-true"
+class node21 as "sass-true/register.js" {
+   path: 
+}
+class node33 as "sass-true/register.js" {
+   path: 
+}
+class node32 as "sass-true/runner.js" {
+   fs: 
+   path: 
+   sass-true: 
+}
+class node59 as "sass-true/runner.js" {
+   fs: 
+   path: 
+   sass-true: 
+}
+class node37 as "sign-in.css"
+class node47 as "sun-fill.svg"
+class node6 as "templates/error.html"
+class node46 as "templates/error.html"
+class node26 as "templates/index.html"
+class node42 as "templates/index.html"
+class node18 as "templates/thymeleaf_debug.html"
+class node30 as "tests/jasmine.js" {
+   path: 
+}
+class node40 as "tests/jasmine.js" {
+   path: 
+}
+class node8 as "thymeleaf_optical_templates/dark_mode_template.html"
+class node19 as "thymeleaf_optical_templates/meta_template.html"
+
+node58  <-[#595959,plain]-  node0  
+node58  <-[#595959,plain]-  node24 
+node58  <-[#595959,plain]-  node15 
+node58  <-[#595959,plain]-  node55 
+node58  <-[#595959,plain]-  node39 
+node58  <-[#595959,plain]-  node2  
+node58  <-[#595959,plain]-  node37 
+node58  <-[#595959,plain]-  node47 
+node49  <-[#595959,plain]-  node0  
+node49  <-[#595959,plain]-  node24 
+node49  <-[#595959,plain]-  node15 
+node49  <-[#595959,plain]-  node55 
+node49  <-[#595959,plain]-  node39 
+node49  <-[#595959,plain]-  node2  
+node49  <-[#595959,plain]-  node37 
+node49  <-[#595959,plain]-  node47 
+node27  <-[#595959,plain]-  node22 
+node35  <-[#595959,plain]-  node29 
+node27  <-[#595959,plain]-  node13 
+node35  <-[#595959,plain]-  node13 
+node35  <-[#595959,plain]-  node16 
+node27  <-[#595959,plain]-  node16 
+node27  <-[#595959,plain]-  node7  
+node35  <-[#595959,plain]-  node1  
+node9   <-[#595959,plain]-  node0  
+node9   <-[#595959,plain]-  node24 
+node9   <-[#595959,plain]-  node15 
+node9   <-[#595959,plain]-  node55 
+node9   <-[#595959,plain]-  node39 
+node9   <-[#595959,plain]-  node2  
+node9   <-[#595959,plain]-  node37 
+node9   <-[#595959,plain]-  node47 
+node10  <-[#595959,plain]-  core   
+node45  <-[#595959,plain]-  core   
+node25  <-[#595959,plain]-  core   
+node53  <-[#595959,plain]-  core   
+node34  <-[#595959,plain]-  core   
+node14  <-[#595959,plain]-  core   
+node5   <-[#595959,plain]-  core   
+node41  <-[#595959,plain]-  core   
+node28  <-[#595959,plain]-  core   
+node48  <-[#595959,plain]-  core   
+node11  <-[#595959,plain]-  core   
+node43  <-[#595959,plain]-  core   
+node20  <-[#595959,plain]-  node0  
+node20  <-[#595959,plain]-  node24 
+node20  <-[#595959,plain]-  node15 
+node20  <-[#595959,plain]-  node55 
+node20  <-[#595959,plain]-  node39 
+node20  <-[#595959,plain]-  node2  
+node20  <-[#595959,plain]-  node37 
+node20  <-[#595959,plain]-  node47 
+node17  <-[#595959,plain]-  node0  
+node17  <-[#595959,plain]-  node24 
+node17  <-[#595959,plain]-  node15 
+node17  <-[#595959,plain]-  node55 
+node17  <-[#595959,plain]-  node39 
+node17  <-[#595959,plain]-  node2  
+node17  <-[#595959,plain]-  node37 
+node17  <-[#595959,plain]-  node47 
+node44  <-[#595959,plain]-  node0  
+node31  <-[#595959,plain]-  node0  
+node31  <-[#595959,plain]-  node24 
+node44  <-[#595959,plain]-  node24 
+node44  <-[#595959,plain]-  node15 
+node31  <-[#595959,plain]-  node15 
+node44  <-[#595959,plain]-  node39 
+node31  <-[#595959,plain]-  node39 
+node31  <-[#595959,plain]-  node37 
+node44  <-[#595959,plain]-  node37 
+node4   <-[#595959,plain]-  node0  
+node4   <-[#595959,plain]-  node24 
+node4   <-[#595959,plain]-  node15 
+node4   <-[#595959,plain]-  node55 
+node4   <-[#595959,plain]-  node39 
+node4   <-[#595959,plain]-  node2  
+node4   <-[#595959,plain]-  node37 
+node4   <-[#595959,plain]-  node47 
+node57  <-[#595959,plain]-  node0  
+node57  <-[#595959,plain]-  node24 
+node57  <-[#595959,plain]-  node15 
+node57  <-[#595959,plain]-  node55 
+node57  <-[#595959,plain]-  node39 
+node57  <-[#595959,plain]-  node2  
+node57  <-[#595959,plain]-  node37 
+node57  <-[#595959,plain]-  node47 
+node23  <-[#595959,plain]-  node0  
+node23  <-[#595959,plain]-  node24 
+node23  <-[#595959,plain]-  node15 
+node23  <-[#595959,plain]-  node55 
+node23  <-[#595959,plain]-  node39 
+node23  <-[#595959,plain]-  node2  
+node23  <-[#595959,plain]-  node37 
+node23  <-[#595959,plain]-  node47 
+node38  <-[#595959,plain]-  node0  
+node56  <-[#595959,plain]-  node0  
+node56  <-[#595959,plain]-  node24 
+node38  <-[#595959,plain]-  node24 
+node56  <-[#595959,plain]-  node15 
+node38  <-[#595959,plain]-  node15 
+node56  <-[#595959,plain]-  node55 
+node38  <-[#595959,plain]-  node55 
+node38  <-[#595959,plain]-  node39 
+node56  <-[#595959,plain]-  node39 
+node56  <-[#595959,plain]-  node2  
+node38  <-[#595959,plain]-  node2  
+node38  <-[#595959,plain]-  node37 
+node56  <-[#595959,plain]-  node37 
+node56  <-[#595959,plain]-  node47 
+node38  <-[#595959,plain]-  node47 
+node21  <-[#595959,plain]-  node50 
+node33  <-[#595959,plain]-  node50 
+node32  <-[#595959,plain]-  node36 
+node59  <-[#595959,plain]-  node36 
+node59  <-[#595959,plain]-  node50 
+node32  <-[#595959,plain]-  node50 
+node32  <-[#595959,plain]-  node52 
+node59  <-[#595959,plain]-  node52 
+node46  <-[#595959,plain]-  node51 
+node6   <-[#595959,plain]-  node51 
+node26  <-[#595959,plain]-  node0  
+node42  <-[#595959,plain]-  node0  
+node26  <-[#595959,plain]-  node24 
+node42  <-[#595959,plain]-  node24 
+node42  <-[#595959,plain]-  node15 
+node26  <-[#595959,plain]-  node15 
+node42  <-[#595959,plain]-  node55 
+node26  <-[#595959,plain]-  node55 
+node42  <-[#595959,plain]-  node39 
+node26  <-[#595959,plain]-  node39 
+node26  <-[#595959,plain]-  node3  
+node42  <-[#595959,plain]-  node2  
+node26  <-[#595959,plain]-  node2  
+node42  <-[#595959,plain]-  node37 
+node26  <-[#595959,plain]-  node37 
+node26  <-[#595959,plain]-  node47 
+node42  <-[#595959,plain]-  node47 
+node18  <-[#595959,plain]-  node0  
+node18  <-[#595959,plain]-  node15 
+node18  <-[#595959,plain]-  node39 
+node18  <-[#595959,plain]-  node37 
+node30  <-[#595959,plain]-  node50 
+node40  <-[#595959,plain]-  node50 
+node8   <-[#595959,plain]-  node24 
+node8   <-[#595959,plain]-  node55 
+node8   <-[#595959,plain]-  node2  
+node8   <-[#595959,plain]-  node47 
+node19  <-[#595959,plain]-  node0  
+node19  <-[#595959,plain]-  node15 
+node19  <-[#595959,plain]-  node39 
+node19  <-[#595959,plain]-  node37 
+@enduml

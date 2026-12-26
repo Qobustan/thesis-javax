@@ -1,0 +1,95 @@
+# Sie dürfen KI in Ihrem Projekt verwenden. Wir raten aber von der Verwendung ab, da Sie dabei weniger lernen.
+# Falls Sie KI nutzen, müssen Sie hier alle benutzten KI-Werkzeuge auflisten.
+
+# JSON-Profil (von ChatGPT generiert):
+{
+  "login": "ChatGPTIstDoof",
+  "id": 3445,
+  "node_id": "abcd1234",
+  "email": "chatgpt@example.com",
+  "name": "Chat GPT",
+  "roles": ["student", "admin"]
+}
+
+# Die Logindaten für den Administrator (im Test) sind zufallsgeneriert von GitHub Pro Copilot Premium und manuell angepasst...
+
+# Wir haben uns dafür entschieden, keine KI zu nutzen; jedoch wollen wir zur Sicherheit die 1-Zeilen-Ergänzung der IDE benennen, um diese nicht stets zwangläufig in jedem Schritt in der IDE deaktivieren zu müssen.
+
+# (Lediglich als es mir zu unübersichtlich wurde hatte ich (Yavuzâlp) versucht, über Perplexity Pro einen Crawler generieren zu lassen, der einen Überblick über die Controller verschaffen sollte.)
+# (Hat aber auch nicht wirklich funktioniert... Das wäre ein weiteres Projekt, was ich (Yavuzâlp) jetzt nicht angehen möchte...)
+
+# Zur Sicherheit sei auch erwähnt, dass GitHub Copilot mir (Yavuzâlp) in manchen Commits eine Commitnachricht automatisch vorgeschlagen hat...
+
+# Ferner habe ich (Yavuzâlp), Testcode für @Deprecated(forRemoval=true) mit GitHub Pro Copilot Premium Claude Sonnet 4.5 generiert, um Zeit zu sparen, da dieser Code nicht sehr streng geprüft werden muss, und in Zukunft vermutlich auch gelöscht wird...
+
+# Zudem hat mir (Yavuzâlp) derselbe Bot geholfen, Fehler im Professor-Aggregat zu beheben...
+
+# Versucht (erfolglos) auch mit GitHub-Copilot + Rust den Überblick wiederzugewinnen...
+
+# Später dabei die Tests neu zu strukturieren, und den leider gebrochenen einheitlichen Codeformatierungsstandard zu retten...
+
+# Am Ende, als der Zeitdruck zunahm, hat mir (Yavuzâlp) Sonnet dabei geholfen, die Onion-Architektur zu retten sowie die Dokumentation zu aktualisieren.
+
+# Analog auch bei der Fehlersuche bei den HTML-Profilseiten...
+# (Nebenläufig hat es auch geholfen, nach einzelnen Attributen zu suchen...)
+# (Da Browser ja bekanntlich extrem fehlertolerant sind, und sie ja praktisch nie Fehlermeldungen ausgeben...)
+
+# Gleiches gelte auch für einige Tests mit GitHub Actions (diese sind zwar für das Projektergebnis weitestgehend bedeutungslos; sei aber zur Sicherheit trotzdem erwähnt)...
+
+# Werfen Sie ebenfalls gerne einen Blick in unsere inspiration.txt - Datei für weitere Informationen bezüglich unserer Quellen.
+
+# Analoges, was im Nachfolgenden für Qodana gilt, gilt übrigens auch für Dependabot (wird von GitHub angeboten).
+
+# (Ich persönlich (Yavuzâlp) verwende gelegentlich Qodana lokal, also ohne die Qodana-Cloud (in IntelliJ verfügbar, und eingebettet), um nach Fehlern in meinem geschriebenen Code zu suchen; ist aber selber kein KI-System.
+Dies sei hier nur sicherheitshalber angegeben, für den Fall, dass jemand irgendwann einmal irgendwas behaupten sollte...)
+
+# Meine Qodana-Konfiguration (für die Reproduzierbarkeit):
+#-------------------------------------------------------------------------------#
+#               Qodana analysis is configured by qodana.yaml file               #
+#             https://www.jetbrains.com/help/qodana/qodana-yaml.html            #
+#-------------------------------------------------------------------------------#
+
+#################################################################################
+#              WARNING: Do not store sensitive information in this file,        #
+#               as its contents will be included in the Qodana report.          #
+#################################################################################
+version: "1.0"
+
+#Specify inspection profile for code analysis
+profile:
+  name: qodana.starter
+
+#Enable inspections
+#include:
+#  - name: <SomeEnabledInspectionId>
+
+#Disable inspections
+#exclude:
+#  - name: <SomeDisabledInspectionId>
+#    paths:
+#      - <path/where/not/run/inspection>
+
+projectJDK: "25" #(Applied in CI/CD pipeline)
+
+#Execute shell command before Qodana execution (Applied in CI/CD pipeline)
+#bootstrap: sh ./prepare-qodana.sh
+
+#Install IDE plugins before Qodana execution (Applied in CI/CD pipeline)
+#plugins:
+#  - id: <plugin.id> #(plugin id can be found at https://plugins.jetbrains.com)
+
+# Quality gate. Will fail the CI/CD pipeline if any condition is not met
+# severityThresholds - configures maximum thresholds for different problem severities
+# testCoverageThresholds - configures minimum code coverage on a whole project and newly added code
+# Code Coverage is available in Ultimate and Ultimate Plus plans
+#failureConditions:
+#  severityThresholds:
+#    any: 15
+#    critical: 5
+#  testCoverageThresholds:
+#    fresh: 70
+#    total: 50
+
+#Specify Qodana linter for analysis (Applied in CI/CD pipeline)
+linter: jetbrains/qodana-jvm:2025.2
+

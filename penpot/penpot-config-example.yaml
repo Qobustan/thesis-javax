@@ -1,0 +1,104 @@
+# Penpot Generator Configuration File
+#
+# This file allows you to customize the behavior of the penpot.py script
+# Copy this file to penpot-config.yaml in your project root and modify as needed
+
+# Output settings
+output:
+  # Default output file name (can be overridden with --output)
+  default_name: "project-visualization.penpot"
+  
+  # Statistics file name
+  stats_file: "project-stats.json"
+  
+  # HTML report file name
+  html_file: "project-analysis.html"
+  
+  # SVG visualization ZIP file name (for svg.py)
+  svg_file: "penpot-prototype.zip"
+  
+  # Comparison report file name (for compare.py)
+  comparison_file: "comparison-report.md"
+
+# Features to enable by default
+features:
+  # Include entity/model classes
+  include_entities: true
+  
+  # Include CSS classes and static resources
+  include_css: true
+  
+  # Export statistics to JSON
+  export_stats: true
+  
+  # Export analysis as HTML report
+  export_html: false
+  
+  # Verbose output
+  verbose: false
+
+# Parsing options
+parsing:
+  # Maximum number of entities to show per page
+  max_entities_per_page: 20
+  
+  # Maximum number of fields to show per entity
+  max_fields_per_entity: 8
+  
+  # Maximum number of UI elements to show per template
+  max_elements_per_template: 12
+  
+  # Maximum number of CSS classes to show
+  max_css_classes: 50
+  
+  # Maximum number of static resources to show
+  max_static_resources: 10
+
+# Directories to search (relative to project root)
+directories:
+  # Java source directory
+  java_src: "src/main/java"
+  
+  # Template directory
+  templates: "src/main/resources/templates"
+  
+  # Static resources directory
+  static: "src/main/resources/static"
+
+# File patterns to include/exclude
+filters:
+  # Include only these controller patterns (empty = all)
+  controller_patterns: []
+    # - "*Controller.java"
+  
+  # Exclude these files
+  exclude_files:
+    - "*Test.java"
+    - "*Tests.java"
+  
+  # Template file extensions
+  template_extensions:
+    - ".html"
+    - ".htm"
+
+# Visual styling for Penpot output
+styling:
+  # Controller flow colors
+  controller:
+    fill: "#4CAF50"
+    stroke: "#388E3C"
+  
+  # Template colors
+  template:
+    fill: "#E3F2FD"
+    stroke: "#2196F3"
+  
+  # Entity colors
+  entity:
+    fill: "#E1BEE7"
+    stroke: "#9C27B0"
+  
+  # CSS/Resources colors
+  resources:
+    fill: "#FFCCBC"
+    stroke: "#FF5722"

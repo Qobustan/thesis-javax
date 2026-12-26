@@ -1,0 +1,27 @@
+[package]
+name = "architecture_overview"
+version = "0.2.0"
+edition = "2021"
+
+[[bin]]
+name = "architecture_overview"
+path = "src/main.rs"
+
+[[bin]]
+name = "compare"
+path = "src/compare.rs"
+
+[dependencies]
+walkdir = "2.5"
+regex = "1"
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+anyhow = "1.0"
+log = "0.4"
+env_logger = "0.11"
+chrono = "0.4"
+
+[dev-dependencies]
+tempfile = "3.13"

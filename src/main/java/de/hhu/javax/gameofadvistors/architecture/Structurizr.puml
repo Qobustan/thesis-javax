@@ -1,0 +1,61 @@
+=== SystemContext ===
+@startuml
+set separator none
+title Game of Advisors - System Context
+
+top to bottom direction
+
+!include <C4/C4>
+!include <C4/C4_Context>
+
+Person(Student, "Student", $descr="Ein Studierender, der sich für Abschlussarbeiten registriert und seine Daten verwaltet.", $tags="", $link="")
+Person(Professor, "Professor", $descr="Ein Professor, der Abschlussarbeiten betreut und Studierende verwaltet.", $tags="", $link="")
+Person(Administrator, "Administrator", $descr="Ein Administrator, der das System verwaltet und konfiguriert.", $tags="", $link="")
+System(GameofAdvisors, "Game of Advisors", $descr="Web-Anwendung zur Verwaltung von Studierenden, Professoren und Abschlussarbeiten.", $tags="", $link="")
+System(OAuth2Provider, "OAuth2 Provider", $descr="Externer OAuth2-Provider für die Authentifizierung.", $tags="", $link="")
+System(PostgreSQLDatabase, "PostgreSQL Database", $descr="Speichert alle persistenten Daten der Anwendung.", $tags="", $link="")
+
+Rel(GameofAdvisors, OAuth2Provider, "Authentifiziert Benutzer über OAuth2", $techn="", $tags="", $link="")
+Rel(GameofAdvisors, PostgreSQLDatabase, "Liest und schreibt Daten", $techn="", $tags="", $link="")
+Rel(Student, GameofAdvisors, "Registriert sich, verwaltet persönliche Daten", $techn="", $tags="", $link="")
+Rel(Professor, GameofAdvisors, "Verwaltet Studierende und Abschlussarbeiten", $techn="", $tags="", $link="")
+Rel(Administrator, GameofAdvisors, "Verwaltet das System", $techn="", $tags="", $link="")
+
+SHOW_LEGEND(true)
+@enduml
+
+=== Containers ===
+@startuml
+set separator none
+title Game of Advisors - Containers
+
+top to bottom direction
+
+!include <C4/C4>
+!include <C4/C4_Context>
+!include <C4/C4_Container>
+
+Person(Student, "Student", $descr="Ein Studierender, der sich für Abschlussarbeiten registriert und seine Daten verwaltet.", $tags="", $link="")
+Person(Professor, "Professor", $descr="Ein Professor, der Abschlussarbeiten betreut und Studierende verwaltet.", $tags="", $link="")
+Person(Administrator, "Administrator", $descr="Ein Administrator, der das System verwaltet und konfiguriert.", $tags="", $link="")
+System(OAuth2Provider, "OAuth2 Provider", $descr="Externer OAuth2-Provider für die Authentifizierung.", $tags="", $link="")
+System(PostgreSQLDatabase, "PostgreSQL Database", $descr="Speichert alle persistenten Daten der Anwendung.", $tags="", $link="")
+
+System_Boundary("GameofAdvisors_boundary", "Game of Advisors", $tags="") {
+  Container(GameofAdvisors.WebApplication, "Web Application", $techn="Spring Boot / Spring MVC", $descr="Stellt die Benutzeroberfläche bereit und verarbeitet HTTP-Anfragen.", $tags="", $link="")
+  Container(GameofAdvisors.DomainLayer, "Domain Layer", $techn="Java", $descr="Enthält die Kerngeschäftslogik und Domain-Entitäten (Student, Professor, Administrator).", $tags="", $link="")
+  Container(GameofAdvisors.ApplicationLayer, "Application Layer", $techn="Spring", $descr="Enthält die Use Cases und Application Services (StudentApplicationService, ProfessorApplicationService).", $tags="", $link="")
+  Container(GameofAdvisors.AdapterLayer, "Adapter Layer", $techn="Spring MVC / Spring Data JDBC", $descr="Enthält Input-Adapter (Web Controllers) und Output-Adapter (Repository Implementations).", $tags="", $link="")
+}
+
+Rel(Student, GameofAdvisors.WebApplication, "Nutzt die Web-Oberfläche", $techn="HTTPS", $tags="", $link="")
+Rel(Professor, GameofAdvisors.WebApplication, "Nutzt die Web-Oberfläche", $techn="HTTPS", $tags="", $link="")
+Rel(Administrator, GameofAdvisors.WebApplication, "Nutzt die Web-Oberfläche", $techn="HTTPS", $tags="", $link="")
+Rel(GameofAdvisors.WebApplication, GameofAdvisors.AdapterLayer, "Delegiert Anfragen an Controller", $techn="", $tags="", $link="")
+Rel(GameofAdvisors.AdapterLayer, GameofAdvisors.ApplicationLayer, "Ruft Application Services auf", $techn="", $tags="", $link="")
+Rel(GameofAdvisors.ApplicationLayer, GameofAdvisors.DomainLayer, "Verwendet Domain-Entitäten und Geschäftslogik", $techn="", $tags="", $link="")
+Rel(GameofAdvisors.AdapterLayer, PostgreSQLDatabase, "Liest und schreibt Daten", $techn="JDBC", $tags="", $link="")
+Rel(GameofAdvisors.WebApplication, OAuth2Provider, "Authentifiziert", $techn="HTTPS/OAuth2", $tags="", $link="")
+
+SHOW_LEGEND(true)
+@enduml

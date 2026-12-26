@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de" data-bs-theme="auto" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herzlich willkommen!</title>
+  <meta name="author" content="Yavuzâlp Dal">
+  <meta name="theme-color" content="#712cf9">
+  <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/sign-in.css" rel="stylesheet">
+  <script src="/bootstrap/js/color-modes.js"></script>
+  <link rel="icon" href="/bootstrap/images/bootstrap-logo.svg">
+</head>
+<body class="py-4 bg-body-tertiary">
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 px-3">
+  <a class="navbar-brand" href="/">Game of Advisors</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item"><a class="nav-link" href="/profiles/profilseite_student">Mein Profil</a></li>
+      <li class="nav-item"><a class="nav-link" href="/matching">Betreuer finden</a></li>
+      <li class="nav-item"><a class="nav-link" href="/professoren">Alle Betreuer</a></li>
+    </ul>
+    <a href="/logout" class="btn btn-outline-secondary btn-sm">Abmelden</a>
+  </div>
+</nav>
+
+<main class="container-fluid ps-3 pe-4">
+  <div style="max-width: 1400px;" class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+    <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center" id="bd-theme" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Designmodus wechseln">
+      <svg class="bi my-1 theme-icon-active" aria-hidden="true"><use href="#circle-half"/></svg>
+      <span class="visually-hidden" id="bd-theme-text">Designmodus wechseln</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+      <li>
+        <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light">
+          <img src="/bootstrap/images/sun-fill.svg" alt="Hellmodus" width="16" height="16">
+          &ensp; Hell
+          <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark">
+          <img src="/bootstrap/images/moon-stars-fill.svg" alt="Dunkelmodus" width="16" height="16">
+          &ensp; Dunkel
+          <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto">
+          <img src="/bootstrap/images/circle-half.svg" alt="Automatische Auswahl (Dunkel oder Hell)" width="16" height="16">
+          &ensp; Automatisch
+          <svg class="bi ms-auto d-none"><use href="#check2"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <h1>Herzlich willkommen im Studentenportal!</h1>
+
+  <p>
+    Diese Plattform soll Dir dabei helfen, einen geeigneten Professor für Deine Bachelorarbeit zu finden.
+    Sollte es Dein erster Besuch sein, kannst Du gerne einen Blick in unsere
+    <a href="/dokumentation/projektdokumentation_arc42.html">Dokumentation</a> werfen.
+  </p>
+
+  <section aria-labelledby="kontakt">
+    <h2 id="kontakt">Kontaktdaten</h2>
+
+    <div role="group" aria-label="Kontaktdaten">
+      <h3>
+        <span class="fw-normal">Vorname:</span>
+        <span class="visually-hidden"> </span>
+        <span th:text="${vorname}">Max</span>
+      </h3>
+      <h3>
+        <span class="fw-normal">Nachname:</span>
+        <span class="visually-hidden"> </span>
+        <span th:text="${nachname}">Mustermann</span>
+      </h3>
+    </div>
+  </section>
+
+  <section aria-labelledby="interessen">
+    <h2 id="interessen">Interessen / Fachgebiete</h2>
+
+    <table class="table table-bordered">
+      <thead>
+      <tr>
+        <th scope="col">Interesse</th>
+        <th scope="col">Aktion</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr th:each="i : ${interessen}">
+        <td th:text="${i}">Theoretische Informatik</td>
+        <td>
+          <form th:action="@{/student/removeInteresse}" method="post" class="d-inline">
+            <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+            <input type="hidden" name="interesse" th:value="${i}"/>
+            <button class="btn btn-danger btn-sm" type="submit">Löschen</button>
+          </form>
+        </td>
+      </tr>
+      <tr th:if="${interessen == null or #lists.isEmpty(interessen)}">
+        <td colspan="2" class="text-muted">Keine Interessen hinterlegt.</td>
+      </tr>
+      </tbody>
+
+      <tfoot>
+      <tr>
+        <td colspan="2">
+          <form th:action="@{/student/addInteresse}" method="post" class="d-flex gap-2">
+            <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+            <label for="neues-interesse" class="visually-hidden">Interesse</label>
+            <input id="neues-interesse" name="interesse" type="text" class="form-control" required>
+            <button class="btn btn-primary btn-sm" type="submit">Hinzufügen</button>
+          </form>
+        </td>
+      </tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <section aria-labelledby="module">
+    <h2 id="module">Bestandene Wahlpflichtmodule</h2>
+
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th scope="col">Modulname</th>
+          <th scope="col">Aktion</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr th:each="m : ${module}">
+          <td th:text="${m}">Compilerbau</td>
+          <td>
+            <form th:action="@{/student/removeModule}" method="post" class="d-inline">
+              <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+              <input type="hidden" name="modul" th:value="${m}"/>
+              <button class="btn btn-danger btn-sm" type="submit">Löschen</button>
+            </form>
+          </td>
+        </tr>
+        <tr th:if="${module == null or #lists.isEmpty(module)}">
+          <td colspan="2" class="text-muted">Keine Module hinterlegt.</td>
+        </tr>
+      </tbody>
+
+      <tfoot>
+        <tr>
+          <td colspan="2">
+            <form th:action="@{/student/addModule}" method="post" class="d-flex gap-2">
+              <input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden"/>
+              <label for="neues-modul" class="visually-hidden">Modulname</label>
+              <input id="neues-modul" name="modul" type="text" class="form-control" required>
+              <button class="btn btn-primary btn-sm" type="submit">Hinzufügen</button>
+            </form>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <div class="mt-4">
+    <a href="/matching" class="btn btn-primary">Passende Betreuer finden</a>
+    <a href="/professoren" class="btn btn-outline-primary ms-2">Alle Betreuer anzeigen</a>
+  </div>
+
+</main>
+<script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

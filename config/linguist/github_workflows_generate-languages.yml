@@ -1,0 +1,45 @@
+name: Generate Languages HTML
+
+on:
+  push:
+    branches:
+      - '**'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Get repository languages (GitHub API)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Fetching languages for repo: $GITHUB_REPOSITORY"
+          curl -s -H "Authorization: token $GITHUB_TOKEN" \
+               -H "Accept: application/vnd.github.v3+json" \
+               "https://api.github.com/repos/${GITHUB_REPOSITORY}/languages" \
+               > languages.json
+          echo "Saved languages.json (size: $(wc -c < languages.json) bytes)"
+          cat languages.json || true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Generate HTML (embed languages.json into template)
+        run: |
+          node tools/generate_languages_html.js languages.json templates/languages-visualization-template.html languages-visualization.html
+        shell: bash
+
+      - name: Upload languages HTML artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: languages-visualization
+          path: languages-visualization.html
